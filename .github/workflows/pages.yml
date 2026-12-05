@@ -22,6 +22,7 @@ jobs:
         with:
           node-version: 22
       - run: npm test
+      - run: node tools/validate-content.mjs   # 신문 검사가 실패하면 배포하지 않음
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
