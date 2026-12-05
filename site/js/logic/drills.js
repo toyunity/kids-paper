@@ -1,0 +1,113 @@
+// 연산 문제 생성기. 같은 seed면 같은 문제가 나온다.
+export function makeRng(seed) {           // mulberry32
+  let t = seed >>> 0;
+  return () => {
+    t = (t + 0x6D2B79F5) >>> 0;
+    let x = Math.imul(t ^ (t >>> 15), 1 | t);
+    x ^= x + Math.imul(x ^ (x >>> 7), 61 | x);
+    return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
+  };
+}
+const int = (rng, lo, hi) => lo + Math.floor(rng() * (hi - lo + 1));
+const shuffle = (xs, rng) => { const a = [...xs]; for (let i = a.length - 1; i > 0; i--) { const j = int(rng, 0, i); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+export const MUL_LEVELS = ['2x1', '2x1c', '3x1', '3x1c', '2x2'];
+export const DIV_LEVELS = ['fact', 'd2', 'd2r'];
+
+const carries = (a, b) => String(a).split('').some(d => d * b >= 10);
+
+export function mulProblem(level, rng) {
+  for (;;) {
+    let a, b;
+    if (level === '2x2') { a = int(rng, 11, 99); b = int(rng, 11, 99); }
+    else { a = level.startsWith('3') ? int(rng, 100, 999) : int(rng, 10, 99); b = int(rng, 2, 9); }
+    if (level !== '2x2' && carries(a, b) !== level.endsWith('c')) continue;
+    return { a, b, answer: a * b };
+  }
+}
+
+export function divProblem(level, rng) {
+  for (;;) {
+    const b = int(rng, 2, 9);
+    let q, r = 0;
+    if (level === 'fact') q = int(rng, 1, 9);
+    else if (level === 'd2') q = int(rng, 10, Math.floor(99 / b));
+    else { q = int(rng, 2, Math.floor(98 / b)); r = int(rng, 1, b - 1); }
+    const a = b * q + r;
+    if (level !== 'fact' && (a < 10 || a > 99)) continue;
+    return { a, b, answer: { q, r } };
+  }
+}
+
+export function nextLevel(levels, current, history) {
+  const i = levels.indexOf(current);
+  const last2 = history.slice(-2);
+  if (last2.length === 2 && last2.every(x => x >= 0.9) && i < levels.length - 1) return levels[i + 1];
+  return current;
+}
+
+const timesWeight = s => !s ? 1 : 1 + 3 * Math.min(s.wrong, 3) + (s.lastMs > 3000 ? 2 : 0) + (s.lastOk === false ? 2 : 0);
+
+export function pickTimesFact(stats, rng) {
+  const facts = [];
+  for (let a = 2; a <= 9; a++) for (let b = 1; b <= 9; b++) facts.push({ a, b, key: `${a}x${b}`, w: timesWeight(stats[`${a}x${b}`]) });
+  let x = rng() * facts.reduce((s, f) => s + f.w, 0);
+  const f = facts.find(f => (x -= f.w) < 0) ?? facts[facts.length - 1];
+  return { a: f.a, b: f.b, key: f.key };
+}
+
+export function recordTimes(stats, key, ok, ms) {
+  const s = stats[key] ?? { n: 0, wrong: 0 };
+  return { ...stats, [key]: { n: s.n + 1, wrong: s.wrong + (ok ? 0 : 1), lastOk: ok, lastMs: ms } };
+}
+
+export function isMastered(stats, dan) {
+  for (let b = 1; b <= 9; b++) {
+    const s = stats[`${dan}x${b}`];
+    if (!s || s.lastOk !== true || s.lastMs > 3000) return false;
+  }
+  return true;
+}
+
+// 받침이 있는 숫자 뒤에는 '은/과', 없으면 '는/와' (0 영, 1 일, 3 삼, 6 육, 7 칠, 8 팔, 10 십)
+const batchim = n => [0, 1, 3, 6, 7, 8].includes(n % 10);
+const eun = n => `${n}${batchim(n) ? '은' : '는'}`;
+const gwa = n => `${n}${batchim(n) ? '과' : '와'}`;
+
+export function grade1Problem(kind, rng) {
+  if (kind === 'count50') { const n = int(rng, 1, 49); return { kind, prompt: `${n} 바로 다음 수는?`, answer: n + 1 }; }
+  if (kind === 'split') { const n = int(rng, 2, 10), a = int(rng, 1, n - 1); return { kind, prompt: `${eun(n)} ${gwa(a)} 몇으로 가를 수 있을까요?`, answer: n - a }; }
+  if (kind === 'make10') { const a = int(rng, 1, 9); return { kind, prompt: `${gwa(a)} 몇을 모으면 10이 될까요?`, answer: 10 - a }; }
+  if (kind === 'add') { const a = int(rng, 1, 9), b = int(rng, 1, 9); return { kind, prompt: `${a} + ${b} = ?`, answer: a + b }; }
+  const a = int(rng, 2, 18), b = int(rng, 1, Math.min(9, a));
+  return { kind: 'sub', prompt: `${a} - ${b} = ?`, answer: a - b };
+}
+
+const THINGS = ['🍎', '🐟', '⭐', '🚗', '🌷', '🐥'];
+const SHAPES = ['동그라미', '세모', '네모'];
+
+export function preschoolProblem(kind, rng) {
+  const thing = THINGS[int(rng, 0, THINGS.length - 1)];
+  if (kind === 'count') {
+    const n = int(rng, 1, 10);
+    const choices = shuffle([...new Set([n, Math.max(1, n - 1), Math.min(10, n + 1)])], rng);
+    return { kind, prompt: '몇 개일까요?', answer: n, visual: Array(n).fill(thing), choices };
+  }
+  if (kind === 'moreLess') {
+    const a = int(rng, 1, 9); let b; do b = int(rng, 1, 9); while (b === a);
+    return { kind, prompt: '어느 쪽이 더 많을까요?', answer: a > b ? 0 : 1, visual: [Array(a).fill(thing), Array(b).fill(thing)], choices: ['왼쪽', '오른쪽'] };
+  }
+  const i = int(rng, 0, SHAPES.length - 1);
+  return { kind: 'shape', prompt: '이 모양의 이름은?', answer: i, visual: SHAPES[i], choices: SHAPES };
+}
+
+export function sessionPlan(kidLevel, drillsRec, rng) {
+  if (kidLevel === 'grade3') {
+    const mul = Array.from({ length: 10 }, () => ({ kind: 'mul', ...mulProblem(drillsRec.mul?.level ?? MUL_LEVELS[0], rng) }));
+    const div = Array.from({ length: 5 }, () => ({ kind: 'div', ...divProblem(drillsRec.div?.level ?? DIV_LEVELS[0], rng) }));
+    return [...mul, ...div];
+  }
+  if (kidLevel === 'grade1') return shuffle(['count50', 'split', 'make10', 'add', 'sub'].flatMap(k => [grade1Problem(k, rng), grade1Problem(k, rng)]), rng);
+  const kinds = ['count', 'count', 'count', 'count', 'count', 'count', 'moreLess', 'moreLess', 'shape', 'shape'];
+  return shuffle(kinds.map(k => preschoolProblem(k, rng)), rng);
+}
