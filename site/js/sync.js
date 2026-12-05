@@ -1,7 +1,7 @@
 // 드라이브로 올리기. 상태는 main.js가 갖고(initSync), 동기화는 보내는 순간의 최신 상태를 읽는다.
 // 끝나면 최신 상태에서 이번에 보낸 항목만 빼므로, 올리는 동안 아이가 한 일은 사라지지 않는다.
 import { enqueue, flush, settle, stateItem, dayItem, mediaItem, toRequest } from './logic/queue.js';
-import { exportBackup, importBackup } from './logic/backup.js';
+import { exportBackup, restoreKid } from './logic/backup.js';
 import { getMedia } from './store.js';
 
 let app = null;   // { get(): state, save(state): Promise<boolean>, timeoutMs? }
@@ -84,10 +84,10 @@ async function run(state) {
   return next;
 }
 
-// 드라이브의 그 아이 state.json으로 이 기기를 되살린다(백업 가져오기와 같은 규칙)
+// 드라이브의 그 아이 state.json에서 그 아이의 설정과 기록만 되살린다(이 기기의 다른 아이는 그대로)
 export async function restoreFromDrive(state, kid) {
   const { family } = state;
   const res = await post(family.relayUrl, { action: 'get', code: family.code, family: family.id, kid, path: 'state.json' });
   if (!res.ok) return { ok: false, error: res.error };
-  return importBackup(res.data, state);
+  return restoreKid(res.data, state, kid);
 }

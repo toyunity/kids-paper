@@ -358,7 +358,7 @@ function deviceTab(box, ctx, redraw) {
     let r;
     try { r = await restoreFromDrive(ctx.state, $('#restore-kid').value); } catch { r = { ok: false, error: 'offline' }; }
     if (!r.ok) return void (c.innerHTML = `<p class="err">드라이브에서 가져오지 못했어요 (${esc(r.error)}).</p>`);
-    c.innerHTML = `<div class="note stack" style="max-width:none"><p>이 기기의 기록을 드라이브 내용으로 바꿔요. 아이 ${r.state.kids.map(k => esc(k.name)).join(', ')}.</p>
+    c.innerHTML = `<div class="note stack" style="max-width:none"><p>${esc(r.kid.name)}의 설정과 기록을 드라이브에 있는 내용으로 바꿔요. 이 기기의 다른 아이 기록은 그대로예요.</p>
       <div class="row"><button type="button" class="stamp-btn" id="do-import">바꾸기</button><button type="button" id="cancel-import">그만두기</button></div></div>`;
     $('#cancel-import').onclick = () => { c.innerHTML = ''; };
     $('#do-import').onclick = async () => { if (await ctx.save(r.state)) { view.kidId = null; redraw(); } };

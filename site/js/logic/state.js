@@ -39,7 +39,9 @@ export function addKidToDevice(state, { name, level }) {
   if (onDevice(state, name)) return { ok: false, error: 'on-device' };
   const known = state.kids.some(k => k.id === name);   // 예전에 이 기기에서 뺀 아이: 기록과 설정 그대로
   const next = known ? state : addKid(state, { name, level });
-  return { ok: true, state: { ...next, deviceKids: [...next.deviceKids, name] } };
+  // 새로 만든 아이: 드라이브 확인 표시를 지워, 드라이브에 기록이 있으면 덮어쓰지 않고 [드라이브에서 복원]을 먼저 안내받게 한다
+  const driveSeen = known ? next.driveSeen : (next.driveSeen ?? []).filter(id => id !== name);
+  return { ok: true, state: { ...next, deviceKids: [...next.deviceKids, name], ...(driveSeen ? { driveSeen } : {}) } };
 }
 
 export function renameKid(state, id, name) {

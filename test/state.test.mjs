@@ -77,3 +77,10 @@ test('이 기기에서 빼기: 기록은 남고, 마지막 아이는 못 뺌', (
   assert.deepEqual(r.state.deviceKids, ['바다']); assert.ok(r.state.kids.some(k => k.id === '하늘')); assert.ok(r.state.records['하늘']);
   assert.equal(removeFromDevice(r.state, '바다').error, 'last');
 });
+test('새로 만든 아이는 드라이브 확인 표시를 지워 [드라이브에서 복원] 안내를 다시 받음', () => {
+  const s = { ...addKidToDevice(emptyState(), { name: '바다', level: 'grade1' }).state, driveSeen: ['바다', '하늘'] };   // 하늘은 기록이 사라진 채 확인 표시만 남음
+  const r = addKidToDevice(s, { name: '하늘', level: 'grade3' });
+  assert.deepEqual(r.state.driveSeen, ['바다']);
+  const kept = addKidToDevice({ ...r.state, driveSeen: ['바다', '하늘'], deviceKids: ['바다'] }, { name: '하늘', level: 'grade3' });   // 이 기기에 기록이 있는 아이는 그대로
+  assert.deepEqual(kept.state.driveSeen, ['바다', '하늘']);
+});
