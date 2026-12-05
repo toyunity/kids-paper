@@ -1,0 +1,38 @@
+import test from 'node:test'; import assert from 'node:assert/strict';
+import { localDateStr, weekday, addDays } from '../site/js/logic/dates.js';
+import { defaultSchedule, tasksFor, openDates, bookPagesFor } from '../site/js/logic/schedule.js';
+import { addKid, emptyState } from '../site/js/logic/state.js';
+
+test('현지 날짜 (Review Focus 1)', () => {
+  assert.equal(localDateStr(new Date(2027, 0, 11, 7, 0)), '2027-01-11');
+  assert.equal(weekday('2027-01-11'), 1); assert.equal(addDays('2027-01-01', -1), '2026-12-31');
+});
+test('기본 스케줄', () => {
+  const k = (level, books = []) => ({ level, schedule: defaultSchedule(level), books });
+  assert.deepEqual(tasksFor(k('grade3'), '2027-01-11'), ['paper','times','muldiv','recorder','reading']);
+  assert.deepEqual(tasksFor(k('grade3'), '2027-01-12'), ['paper','times','recorder','reading']);
+  assert.deepEqual(tasksFor(k('grade3'), '2027-01-16'), ['reading','review']);
+  assert.deepEqual(tasksFor(k('grade1'), '2027-01-11'), ['paper','trace','calc','reading']);
+  assert.deepEqual(tasksFor(k('grade1'), '2027-01-16'), ['reading','review']);
+  assert.deepEqual(tasksFor(k('preschool'), '2027-01-11'), ['paper','trace','calc','reading']);
+  assert.deepEqual(tasksFor(k('preschool'), '2027-01-16'), ['reading']);
+  assert.deepEqual(tasksFor(k('grade3'), '2027-01-17'), []);
+  const kor = { id:'kor', weekdays:[1,2,3,4,5], from:1, to:80, start:'2027-01-04', end:'2027-01-29', doneTo:0 };
+  assert.ok(tasksFor(k('grade3', [kor]), '2027-01-12').includes('book:kor'));
+  assert.ok(!tasksFor(k('grade3', [{ ...kor, from:null }]), '2027-01-12').includes('book:kor'));
+});
+test('addKid가 기본 스케줄을 채움', () => {
+  const kid = addKid(emptyState(), { name:'하늘', level:'grade3' }).kids[0];
+  assert.deepEqual(kid.schedule, defaultSchedule('grade3'));
+});
+test('openDates', () => assert.deepEqual(openDates('2027-01-12'), ['2027-01-11','2027-01-12']));
+test('교재 진도 나누기', () => {
+  const b = { weekdays:[1,2,3,4,5], from:1, to:80, start:'2027-01-04', end:'2027-01-29', doneTo:0 };
+  assert.deepEqual(bookPagesFor(b, '2027-01-04'), { from:1, to:4 });
+  assert.deepEqual(bookPagesFor({ ...b, doneTo:40 }, '2027-01-18'), { from:41, to:44 });
+  assert.deepEqual(bookPagesFor(b, '2027-01-25'), { from:1, to:16 });   // 밀리면 남은 날로 다시 나눔
+  assert.equal(bookPagesFor(b, '2027-01-30'), null);
+  assert.equal(bookPagesFor({ ...b, doneTo:80 }, '2027-01-20'), null);
+  assert.equal(bookPagesFor(b, '2027-01-09'), null);                    // 토요일
+  assert.equal(bookPagesFor(b, '2027-01-01'), null);                    // 시작 전
+});

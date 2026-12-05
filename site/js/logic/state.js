@@ -1,4 +1,5 @@
 // 앱 상태 모양과 가족 설정. 순수 함수만 둔다(Node 테스트 대상).
+import { defaultSchedule } from './schedule.js';
 export const NAME_RE = /^[A-Za-z0-9가-힣_-]{1,20}$/;   // 중계 스크립트와 같은 규칙
 export const LEVELS = ['grade3', 'grade1', 'preschool'];
 export const LEVEL_LABEL = { grade3: '3학년', grade1: '1학년', preschool: '유아' };
@@ -22,7 +23,7 @@ const BOOKS = {
 };
 
 export function addKid(state, { name, level }) {
-  const kid = { id: name, name, level, input: 'pen', recorder: 'german', schedule: {}, books: BOOKS[level](), rewards: [] };
+  const kid = { id: name, name, level, input: 'pen', recorder: 'german', schedule: defaultSchedule(level), books: BOOKS[level](), rewards: [] };
   return {
     ...state,
     kids: [...state.kids, kid],
