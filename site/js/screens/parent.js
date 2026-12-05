@@ -1,5 +1,5 @@
 // 부모 모드 (PIN 4자리): 하루 확인과 도장, 리워드, 아이 설정, 책, 다음 주 신문, 기기·백업
-import { checkPin, LEVELS, LEVEL_LABEL, setupFromLink } from '../logic/state.js';
+import { checkPin, LEVELS, LEVEL_LABEL, setupFromLink, addKidToDevice, renameKid, removeFromDevice } from '../logic/state.js';
 import { dayTasks } from '../logic/schedule.js';
 import { applyStamp, markRedo, weekComplete, addBonus, dayComplete, stampCount } from '../logic/stamps.js';
 import { issueFor, loadIndex, loadIssue, levelView, getJson } from '../logic/content.js';
@@ -10,7 +10,7 @@ import { getMedia } from '../store.js';
 import { flushNow, enqueueState, enqueueDay, restoreFromDrive } from '../sync.js';
 import { resetPenSeen } from '../ui/pad.js';
 import { rewardEditor } from '../ui/rewards.js';
-import { esc } from '../ui/dom.js';
+import { esc, eul } from '../ui/dom.js';
 
 const DAY = ['일', '월', '화', '수', '목', '금', '토'];
 const WEEK = [1, 2, 3, 4, 5, 6, 0];
@@ -184,6 +184,9 @@ function kidsTab(box, ctx, redraw) {
   const radios = (name, list, cur) => `<div class="choice">${list.map(([v, l]) => `<input type="radio" name="${name}" id="${name}-${v}" value="${v}" ${v === cur ? 'checked' : ''}><label for="${name}-${v}">${l}</label>`).join('')}</div>`;
   box.innerHTML = `<div class="row">${kidPicker(ctx)}</div>
     <section class="sheet stack" style="max-width:900px">
+      <h3>이름</h3>
+      <form class="row" id="rename"><input id="new-name" value="${esc(kid.name)}" maxlength="20" autocomplete="off" aria-label="새 이름"><button type="submit">이름 바꾸기</button></form>
+      <p class="small">기록과 드라이브 폴더는 그대로예요. 화면에 보이는 이름만 바뀌어요.</p>
       <h3>수준</h3>${radios('level', LEVELS.map(l => [l, LEVEL_LABEL[l]]), kid.level)}
       <h3>쓰기 방법 (처음에 고를 것)</h3>${radios('input', INPUTS, kid.input)}
       <h3>리코더 종류</h3>${radios('recorder', RECORDERS, kid.recorder)}
@@ -192,8 +195,51 @@ function kidsTab(box, ctx, redraw) {
       <div class="table-wrap"><table class="sched"><thead><tr><th></th>${WEEK.map(d => `<th>${DAY[d]}</th>`).join('')}</tr></thead>
         <tbody>${Object.entries(TASK_NAME).map(([t, n]) => `<tr><th>${n}</th>${WEEK.map(d => `<td><input type="checkbox" data-t="${t}" data-d="${d}" aria-label="${DAY[d]}요일 ${n}" ${(kid.schedule[d] ?? []).includes(t) ? 'checked' : ''}></td>`).join('')}</tr>`).join('')}</tbody></table></div>
       <div class="row"><button type="button" class="primary" id="save">저장</button><span class="small" id="msg" aria-live="polite"></span></div>
-    </section>`;
+      <div class="row" id="remove-row">${myKids(ctx).length > 1 ? `<button type="button" id="remove">${esc(kid.name)}${eul(kid.name)} 이 기기에서 빼기</button>` : '<span class="small">아이가 한 명뿐이라 뺄 수 없어요.</span>'}</div>
+    </section>
+    <section class="sheet stack" style="max-width:900px">
+      <h2>아이 추가</h2>
+      <form class="stack" id="add-kid">
+        <label>이름 <input id="add-name" maxlength="20" autocomplete="off"></label>
+        ${radios('add-level', LEVELS.map(l => [l, LEVEL_LABEL[l]]), 'grade3')}
+        <div class="row"><button type="submit" class="primary">아이 추가</button></div>
+        <p class="small">예전에 이 기기에서 뺀 아이 이름을 다시 넣으면 기록이 그대로 돌아와요. 드라이브에 기록이 있으면 '기기·백업'에서 복원하라는 안내가 떠요.</p>
+      </form>
+    </section>
+    <p class="err" id="kid-err" aria-live="polite"></p>`;
   onKid(box, redraw);
+  const KID_ERR = { 'bad-name': '이름은 한글, 영문, 숫자로 20자까지 쓸 수 있어요.', 'on-device': '이 기기에 이미 있는 이름이에요.', last: '아이가 한 명뿐이라 뺄 수 없어요.' };
+  const fail = r => { box.querySelector('#kid-err').textContent = KID_ERR[r.error]; };
+  box.querySelector('#rename').onsubmit = async e => {
+    e.preventDefault();
+    const r = renameKid(ctx.state, kid.id, box.querySelector('#new-name').value.trim());
+    if (!r.ok) return fail(r);
+    await ctx.save(enqueueState(r.state, kid.id));
+    redraw();
+  };
+  box.querySelector('#add-kid').onsubmit = async e => {
+    e.preventDefault();
+    const name = box.querySelector('#add-name').value.trim();
+    const r = addKidToDevice(ctx.state, { name, level: box.querySelector('[name=add-level]:checked').value });
+    if (!r.ok) return fail(r);
+    await ctx.save(enqueueState(r.state, name));
+    view.kidId = name;
+    redraw();
+    flushNow();
+  };
+  box.querySelector('#remove')?.addEventListener('click', () => {
+    box.querySelector('#remove-row').innerHTML = `<span>${esc(kid.name)}${eul(kid.name)} 이 기기 목록에서 뺄까요? 기록은 지워지지 않아요. 다시 추가하면 돌아와요.</span>
+      <button type="button" id="remove-yes">빼기</button><button type="button" id="remove-no">그만두기</button>`;
+    box.querySelector('#remove-no').onclick = redraw;
+    box.querySelector('#remove-yes').onclick = async () => {
+      const r = removeFromDevice(ctx.state, kid.id);
+      if (!r.ok) return fail(r);
+      await ctx.save(r.state);
+      if (localStorage.getItem('kid') === kid.id) localStorage.removeItem('kid');
+      view.kidId = r.state.deviceKids[0];
+      redraw();
+    };
+  });
   box.querySelector('#save').onclick = async () => {
     const val = n => box.querySelector(`[name=${n}]:checked`).value;
     const schedule = Object.fromEntries(WEEK.map(d => [d, Object.keys(TASK_NAME).filter(t => box.querySelector(`[data-t="${t}"][data-d="${d}"]`).checked)]));

@@ -31,6 +31,28 @@ export function addKid(state, { name, level }) {
   };
 }
 
+// 부모 화면 '아이 설정': 이 기기에 아이 넣기·이름 바꾸기·빼기. 기록(records)은 지우지 않는다.
+const onDevice = (state, name, except) => state.deviceKids.some(id => id !== except && (id === name || state.kids.find(k => k.id === id)?.name === name));
+
+export function addKidToDevice(state, { name, level }) {
+  if (!NAME_RE.test(name ?? '')) return { ok: false, error: 'bad-name' };
+  if (onDevice(state, name)) return { ok: false, error: 'on-device' };
+  const known = state.kids.some(k => k.id === name);   // 예전에 이 기기에서 뺀 아이: 기록과 설정 그대로
+  const next = known ? state : addKid(state, { name, level });
+  return { ok: true, state: { ...next, deviceKids: [...next.deviceKids, name] } };
+}
+
+export function renameKid(state, id, name) {
+  if (!NAME_RE.test(name ?? '')) return { ok: false, error: 'bad-name' };
+  if (onDevice(state, name, id)) return { ok: false, error: 'on-device' };
+  return { ok: true, state: { ...state, kids: state.kids.map(k => (k.id === id ? { ...k, name } : k)) } };   // id는 기록·드라이브 폴더 이름이라 그대로
+}
+
+export function removeFromDevice(state, id) {
+  if (state.deviceKids.length <= 1) return { ok: false, error: 'last' };
+  return { ok: true, state: { ...state, deviceKids: state.deviceKids.filter(x => x !== id) } };
+}
+
 export async function hashPin(pin) {
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(pin)));
   return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
