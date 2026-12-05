@@ -289,3 +289,16 @@ a.tile:focus-visible { outline: 3px solid var(--news); outline-offset: 3px; }
 .rec { flex: 1; min-height: 52px; text-align: left; }
 .rec-row { padding: 10px 0; border-bottom: 1px dashed #C9CFDB; }
 .rec-row p { margin: 4px 0 0; }
+
+/* 앱 책장 읽기 (2단계 4.8) */
+.book-page { max-width: 920px; margin: 0 auto; display: grid; gap: 16px; }
+.book-sheet { display: grid; gap: 14px; padding: 24px 28px; min-height: 360px; align-content: start; }
+.book-emoji { font-size: 96px; text-align: center; line-height: 1.2; }
+.book-text { margin: 0; font-size: 28px; line-height: 1.75; white-space: pre-line; }
+.book-text.lv-grade3 { font-size: 24px; }
+.book-text.lv-preschool { font-size: 34px; text-align: center; }
+.progress { height: 12px; border: 1.5px solid var(--ink); border-radius: 6px; overflow: hidden; background: #fff; }
+.progress i { display: block; height: 100%; background: var(--marker); }
+.book-nav { justify-content: space-between; }
+.book-nav button { min-width: 160px; min-height: 60px; font-size: 22px; }
+.book-end { text-align: center; justify-items: center; }

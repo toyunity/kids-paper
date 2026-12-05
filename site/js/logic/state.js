@@ -27,7 +27,7 @@ export function addKid(state, { name, level }) {
   return {
     ...state,
     kids: [...state.kids, kid],
-    records: { ...state.records, [name]: { days: {}, stamps: [], drills: {}, reading: [] } },
+    records: { ...state.records, [name]: { days: {}, stamps: [], drills: {}, reading: [], bookmarks: {} } },
   };
 }
 

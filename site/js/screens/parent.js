@@ -116,7 +116,7 @@ async function dayTab(box, ctx, redraw) {
     if (t === 'study') return { text: `${d.correct}/${d.total}개 맞힘`, more: (d.wrong ?? []).map(q => `<div class="ans"><span class="small">${esc(q.subject)} · 틀린 문제</span>${esc(q.q)}<span>정답: ${esc(answerText(q))}</span><span class="small">풀이: ${esc(q.explain)}</span></div>`).join('') };
     if (t === 'recorder') return { text: `${d.minutes ?? 5}분 연습`, more: '' };
     if (t === 'review') return { text: `${d.correct}/${d.total}${d.perfect ? ' 만점 (보너스)' : ''}`, more: '' };
-    if (t === 'reading') return { text: '', more: rec.reading.filter(x => x.date === date).map(x => `<div class="ans"><span class="j">${esc(x.title || '제목 없음')}</span> ${x.finished ? '다 읽음' : x.pages ? `${x.pages}쪽` : ''}${x.bonus ? ' (보너스)' : ''} ${x.face ? FACE[x.face] : ''} ${x.cover ? answerHtml(x.cover) : ''} ${x.feeling ? answerHtml(x.feeling) : ''}</div>`).join('') };
+    if (t === 'reading') return { text: '', more: rec.reading.filter(x => x.date === date).map(x => `<div class="ans"><span class="j">${esc(x.title || '제목 없음')}</span> ${x.library ? `앱 책장 ${x.from}~${x.to}쪽 ` : ''}${x.finished ? '다 읽음' : x.pages ? `${x.pages}쪽` : ''}${x.bonus ? ' (보너스)' : ''} ${x.face ? FACE[x.face] : ''} ${x.cover ? answerHtml(x.cover) : ''} ${x.feeling ? answerHtml(x.feeling) : ''}</div>`).join('') };
     if (t.startsWith('book:')) { const b = kid.books.find(x => `book:${x.id}` === t); return { text: `${esc(b?.title ?? '')} ${d.from}~${d.to}쪽${d.confirmed ? ' (확인함)' : ''}`, more: '' }; }
     return { text: '', more: '' };
   }

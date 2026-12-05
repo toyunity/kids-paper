@@ -1,6 +1,7 @@
 // 독서 기록: 제목, 읽은 쪽 또는 다 읽었어요, 느낌(3학년은 한 줄 쓰기, 유아·1학년은 표지 사진과 표정 스티커)
 import { addReading } from '../logic/extras.js';
 import { booksFor, finishedTitles, loadBooks } from '../logic/books.js';
+import { getJson } from '../logic/content.js';
 import { todayStr } from '../logic/dates.js';
 import { renderActivity } from '../ui/activities.js';
 import { complete, wireDone } from '../ui/complete.js';
@@ -24,6 +25,7 @@ export function render(el, ctx) {
   el.innerHTML = `
     <header class="topbar"><button id="home">홈으로</button><h1 style="font-size:28px">책 읽기</h1><span></span></header>
     <div class="page reading-page">
+      <section class="sheet stack" id="shelf" style="max-width:none" hidden></section>
       <section class="sheet stack" id="book" style="max-width:none">
         <details class="recs" id="recs" hidden><summary>📚 추천 책에서 고르기</summary><ul class="rec-list"></ul></details>
         <label>책 제목 <input id="title" autocomplete="off" maxlength="60"></label>
@@ -41,6 +43,15 @@ export function render(el, ctx) {
     </div>`;
   const $ = s => el.querySelector(s);
   $('#home').onclick = () => ctx.go('#/');
+  getJson('content/library/index.json').then(({ books = [] }) => {   // 이어 읽기(읽다 만 책)와 앱 책장(그 학년 책)
+    const box = $('#shelf'); if (!box) return;
+    const marks = ctx.state.records[kid.id].bookmarks ?? {}, mine = books.filter(b => b.levels?.includes(kid.level));
+    const going = books.filter(b => marks[b.id] && marks[b.id].page < b.pages - 1);
+    const card = (b, sub) => `<a class="tile" href="#/book/${encodeURIComponent(b.id)}"><span class="ico" aria-hidden="true">${esc(b.emoji ?? '📖')}</span><span><span class="j tname">${esc(b.title)}</span><span class="tsub">${sub}</span></span></a>`;
+    box.innerHTML = (going.length ? `<h2>이어 읽기</h2><div class="tiles">${going.map(b => card(b, `${marks[b.id].page + 1}쪽째부터 · 모두 ${b.pages}쪽`)).join('')}</div>` : '')
+      + (mine.length ? `<h2>앱 책장</h2><div class="tiles">${mine.map(b => card(b, `${esc(b.author)} · ${b.pages}쪽`)).join('')}</div>` : '');
+    box.hidden = !box.innerHTML;
+  }, () => {});
   loadBooks().then(all => {   // 추천 책: 고르면 제목을 채운다. 교과서 책 표시, 다 읽은 책 ✔, 책장 책은 앱에서 읽기
     const box = $('#recs'); if (!box) return;
     const list = booksFor(all, kid.level), done = finishedTitles(ctx.state.records[kid.id]);

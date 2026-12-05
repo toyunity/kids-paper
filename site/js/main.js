@@ -15,6 +15,7 @@ const SCREENS = {
   recorder: () => import('./screens/recorder.js'),
   review: () => import('./screens/review.js'),
   study: () => import('./screens/study.js'),
+  book: () => import('./screens/book.js'),
   parent: () => import('./screens/parent.js'),
 };
 

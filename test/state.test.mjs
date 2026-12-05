@@ -17,7 +17,7 @@ test('addKid 기본값', () => {
   assert.deepEqual(addKid(emptyState(), { name:'구름', level:'grade1' }).kids[0].books.map(b => [b.id, b.title, b.weekdays.join('')]),
     [['kor','만점왕 국어','12345']]);
   assert.deepEqual(k.rewards, []);                                   // 리워드 기본값 없음
-  assert.deepEqual(s.records['하늘'], { days:{}, stamps:[], drills:{}, reading:[] });
+  assert.deepEqual(s.records['하늘'], { days:{}, stamps:[], drills:{}, reading:[], bookmarks:{} });
 });
 test('PIN', async () => {
   const s = { ...emptyState(), pinHash: await hashPin('1234') };
