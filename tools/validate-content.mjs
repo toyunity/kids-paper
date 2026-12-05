@@ -1,12 +1,16 @@
 // 신문 파일 검사기. 사람이 보기 전에 자동으로 나가므로, 하나라도 틀리면 내보내지 않는다(스펙 4.3).
-// 직접 실행하면 site/content/ 아래 모든 파일과 index.json을 검사한다: node tools/validate-content.mjs
+// 직접 실행하면 site/content/ 아래 모든 파일(신문·교과 문제·도서·책장)과 tools/curriculum.json을 검사한다: node tools/validate-content.mjs
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { SECTION_OF_DAY } from '../site/js/logic/content.js';
-import { weekday } from '../site/js/logic/dates.js';
+import { STUDY_MIX } from '../site/js/logic/study.js';
+import { weekday, addDays } from '../site/js/logic/dates.js';
+import { LEVELS } from '../site/js/logic/state.js';
 
 export const BANNED = ['살해', '살인', '사망자', '시신', '폭행', '총격', '전쟁', '테러', '자살', '성범죄', '마약', '학대', '납치'];
-const SECTIONS = ['뉴스', '속담', '과학', '마음돌봄'];
+const SECTIONS = ['뉴스', '속담', '책', '위인', '과학', '마음돌봄'];
+const BOOK_KINDS = ['그림책', '동화', '위인전', '수필', '시', '지식책'];
+const PAGE_MAX = { grade3: 300, grade1: 80, preschool: 40 };   // 책장 한 쪽 글자 수 상한 (2단계 4.8)
 const RULES = {
   grade3: { quiz: [4, 4], acts: [2, 2], chars: [900, 1200], kinds: { fact: 2, word: 1, think: 1 } },   // 실물 신문 수준 (2단계 4.10)
   grade1: { quiz: [2, 2], acts: [1, 1], sentences: [3, 5] },
@@ -16,6 +20,37 @@ const RULES = {
 const str = v => typeof v === 'string' && v.trim().length > 0;
 const sentences = body => body.split(/(?<=[.!?])\s+/).filter(s => s.trim()).length;
 const inRange = (n, [lo, hi]) => n >= lo && n <= hi;
+const https = v => typeof v === 'string' && /^https:\/\/\S+$/.test(v);
+const banned = (v, at, errs) => { const texts = []; walkText(v, at, texts); for (const [p, t] of texts) for (const b of BANNED) if (t.includes(b)) errs.push(`금지 낱말: ${b} (${p})`); };
+
+// 사진: 위키미디어 공용만 (2단계 4.6)
+function checkImage(img, at, errs) {
+  const host = u => { try { return new URL(u).protocol === 'https:' && new URL(u).host; } catch { return null; } };
+  if (host(img?.src) !== 'upload.wikimedia.org' || host(img?.page) !== 'commons.wikimedia.org' || !str(img?.credit)) errs.push(`${at}: src는 upload.wikimedia.org, page는 commons.wikimedia.org, credit이 필요`);
+}
+
+// 계산식: 숫자와 + - × ÷ * / ( ) . 만. 계산이 안 되거나 끝없는 수면 null.
+export function evalCheck(expr) {
+  if (typeof expr !== 'string' || !/^[\d\s+\-×÷*/().]+$/.test(expr) || /\*\*|\/\/|\/\*/.test(expr)) return null;
+  try {
+    const v = Function(`"use strict"; return (${expr.replace(/×/g, '*').replace(/÷/g, '/')});`)();
+    return typeof v === 'number' && Number.isFinite(v) ? v : null;
+  } catch { return null; }
+}
+
+// 보기 글에서 값 읽기. 시간은 가장 작은 단위(분·초)로, 분수·대분수는 소수로.
+export function answerValue(text) {
+  const t = String(text ?? '').replace(/(\d),(?=\d{3})/g, '$1');
+  let m;
+  if ((m = t.match(/(\d+)시간\s*(\d+)분/))) return +m[1] * 60 + +m[2];
+  if ((m = t.match(/(\d+)분\s*(\d+)초/))) return +m[1] * 60 + +m[2];
+  if ((m = t.match(/(\d+)시간/))) return +m[1] * 60;
+  if ((m = t.match(/(\d+)(분|초)/))) return +m[1];
+  if ((m = t.match(/(\d+)\s*[과와]\s*(\d+)\/(\d+)/))) return +m[1] + m[2] / m[3];
+  if ((m = t.match(/(\d+)\/(\d+)/))) return m[1] / m[2];
+  if ((m = t.match(/\d+(\.\d+)?/))) return +m[0];
+  return null;
+}
 
 function checkQuiz(q, body, at, errs) {
   if (!str(q?.q)) errs.push(`${at}.q: 질문이 없음`);
@@ -44,10 +79,13 @@ function walkText(v, at, out) {
   else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) walkText(x, at ? `${at}.${k}` : k, out);
 }
 
-export function validateIssue(issue) {
+export function validateIssue(issue, { bookIds = new Set() } = {}) {
   const errs = [];
   if (!SECTIONS.includes(issue.section)) errs.push(`section: ${issue.section}은 없는 분야`);
-  if (issue.date && SECTION_OF_DAY[weekday(issue.date)] !== issue.section) errs.push(`section: ${issue.date}은 ${SECTION_OF_DAY[weekday(issue.date)] ?? '쉬는 날'} 날`);
+  const daySections = issue.date && SECTION_OF_DAY[weekday(issue.date)];
+  if (issue.date && !daySections?.includes(issue.section)) errs.push(`section: ${issue.date}은 ${daySections?.join('·') ?? '쉬는 날'} 날`);
+  if (issue.section === '책' && !bookIds.has(issue.book)) errs.push(`book: 책 신문은 books.json에 있는 책 id가 필요 (${issue.book})`);
+  if (issue.image != null) checkImage(issue.image, 'image', errs);
   if (!str(issue.title)) errs.push('title: 없음');
   if (!str(issue.emoji)) errs.push('emoji: 없음');
   if (issue.video != null && !/^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//.test(issue.video)) errs.push('video: youtube 주소가 아님');
@@ -89,11 +127,138 @@ export function validateIssue(issue) {
   return errs;
 }
 
-export function validateAll(root = 'site/content') {
+const DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+// 교과 문제 한 주: { week, levels: { grade3: { <날짜>: [문제] }, grade1: {...} } } (2단계 4.4)
+export function validateProblems(file, curriculum, name) {
+  const errs = [];
+  if (file?.week !== name) errs.push(`week: 파일 이름(${name})과 같아야 함`);
+  const plan = (curriculum?.weeks ?? []).find(w => w.monday === name);
+  if (!plan) return [...errs, `weeks: 교육과정 계획에 ${name} 주가 없음`];
+  const weekdays = [0, 1, 2, 3, 4].map(n => addDays(name, n));
+  for (const [level, mix] of Object.entries(STUDY_MIX)) {
+    const days = file?.levels?.[level];
+    if (!days || typeof days !== 'object') { errs.push(`levels.${level}: 없음`); continue; }
+    for (const [date, items] of Object.entries(days)) {
+      const at = `levels.${level}.${date}`;
+      if (!weekdays.includes(date)) { errs.push(`${at}: 그 주 평일(월~금)이 아님`); continue; }
+      const list = Array.isArray(items) ? items : [];
+      for (const [sub, n] of Object.entries(mix)) {
+        const got = list.filter(q => q?.subject === sub).length;
+        if (got !== n) errs.push(`${at}: ${sub} ${n}문제여야 함 (지금 ${got})`);
+      }
+      list.forEach((q, i) => {
+        const qa = `${at}[${i}]`;
+        if (!(q?.subject in mix)) return void errs.push(`${qa}.subject: ${q?.subject}은 ${level} 과목이 아님`);
+        if (q.unit !== plan[level]?.[q.subject]) errs.push(`${qa}.unit: 이번 주 ${q.subject} 단원은 ${plan[level]?.[q.subject]}`);
+        if (!str(q.q)) errs.push(`${qa}.q: 질문이 없음`);
+        if (!str(q.explain)) errs.push(`${qa}.explain: 풀이가 없음`);
+        if (q.type === 'ox') { if (typeof q.answer !== 'boolean') errs.push(`${qa}.answer: true/false여야 함`); }
+        else if (q.type === 'choice') {
+          if (!Array.isArray(q.options) || q.options.length < 2 || !q.options.every(str)) errs.push(`${qa}.options: 2개 이상 필요`);
+          else if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer >= q.options.length) errs.push(`${qa}.answer: options 범위 밖`);
+        } else errs.push(`${qa}.type: ox나 choice여야 함`);
+        if (q.check != null) {
+          const want = evalCheck(q.check), got = q.type === 'choice' ? answerValue(q.options?.[q.answer]) : null;
+          if (want == null || got == null || Math.abs(want - got) > 1e-9) errs.push(`${qa}.check: ${q.check} = ${want}인데 정답 보기는 ${q.options?.[q.answer]}`);
+        }
+      });
+    }
+  }
+  banned(file?.levels, 'levels', errs);
+  return errs;
+}
+
+// 추천 도서 목록: { books: [...] } (2단계 4.2)
+export function validateBooks(data) {
+  const errs = [];
+  if (!Array.isArray(data?.books)) return ['books: 목록이 없음'];
+  const seen = new Set();
+  data.books.forEach((b, i) => {
+    const at = `books[${i}](${b?.id})`;
+    if (!str(b?.id) || seen.has(b.id)) errs.push(`${at}.id: 없거나 겹침`);
+    seen.add(b?.id);
+    for (const k of ['title', 'author', 'summary']) if (!str(b?.[k])) errs.push(`${at}.${k}: 없음`);
+    if (!Array.isArray(b?.levels) || !b.levels.length || !b.levels.every(l => LEVELS.includes(l))) errs.push(`${at}.levels: ${LEVELS.join('/')} 중에서`);
+    if (!BOOK_KINDS.includes(b?.kind)) errs.push(`${at}.kind: ${BOOK_KINDS.join('/')} 중 하나`);
+    if (b?.textbook != null && !str(b.textbook)) errs.push(`${at}.textbook: 글이거나 null`);
+    if (!Array.isArray(b?.questions) || b.questions.length !== 2 || !b.questions.every(str)) errs.push(`${at}.questions: 2개 필요`);
+    if (!https(b?.source)) errs.push(`${at}.source: 책이 실재함을 확인한 https 주소가 필요`);
+    if (b?.library != null && !str(b.library)) errs.push(`${at}.library: 책장 id여야 함`);
+  });
+  banned(data.books, 'books', errs);
+  return errs;
+}
+
+// 책장 책 한 권 (2단계 4.8). 쪽 글자 수는 책이 맞춘 학년 가운데 가장 낮은 학년 기준.
+export function validateLibraryBook(book) {
+  const errs = [];
+  for (const k of ['id', 'title', 'author', 'kind']) if (!str(book?.[k])) errs.push(`${k}: 없음`);
+  const levels = Array.isArray(book?.levels) && book.levels.length && book.levels.every(l => LEVELS.includes(l)) ? book.levels : null;
+  if (!levels) errs.push(`levels: ${LEVELS.join('/')} 중에서`);
+  const sources = Array.isArray(book?.sources) ? book.sources : null;
+  if (!sources || !sources.every(https)) errs.push('sources: https 주소 목록이어야 함');
+  else if (book.kind === '위인전' && sources.length < 2) errs.push('sources: 위인전은 사실을 확인한 출처가 2개 이상 필요');
+  const max = Math.min(...(levels ?? LEVELS).map(l => PAGE_MAX[l]));
+  const chapters = Array.isArray(book?.chapters) ? book.chapters : [];
+  if (!chapters.length) errs.push('chapters: 장이 하나 이상 필요');
+  chapters.forEach((c, ci) => {
+    if (!str(c?.title)) errs.push(`chapters[${ci}].title: 없음`);
+    const pages = Array.isArray(c?.pages) ? c.pages : [];
+    if (!pages.length) errs.push(`chapters[${ci}].pages: 쪽이 하나 이상 필요`);
+    pages.forEach((p, pi) => {
+      const at = `chapters[${ci}].pages[${pi}]`;
+      if (!str(p?.text)) errs.push(`${at}.text: 없음`);
+      else if (p.text.length > max) errs.push(`${at}.text: 한 쪽은 ${max}자까지 (지금 ${p.text.length}자)`);
+      if (p?.image != null) checkImage(p.image, `${at}.image`, errs);
+    });
+  });
+  banned({ title: book?.title, chapters }, '', errs);
+  return errs;
+}
+
+export const pageCount = book => (book?.chapters ?? []).reduce((n, c) => n + (c?.pages?.length ?? 0), 0);
+
+// 교육과정 계획 tools/curriculum.json (2단계 4.1)
+export function validateCurriculum(cur) {
+  const errs = [], ids = new Set(), unitsOf = {};
+  for (const [level, mix] of Object.entries(STUDY_MIX)) for (const sub of Object.keys(mix)) {
+    const s = cur?.levels?.[level]?.[sub], at = `levels.${level}.${sub}`;
+    if (!s) { errs.push(`${at}: 없음`); continue; }
+    if (!Array.isArray(s.sources) || s.sources.filter(https).length < 2) errs.push(`${at}.sources: https 출처가 2개 이상 필요`);
+    const units = Array.isArray(s.units) ? s.units : [];
+    if (!units.length) errs.push(`${at}.units: 없음`);
+    unitsOf[`${level}.${sub}`] = new Set(units.map(u => u?.id));
+    units.forEach((u, i) => {
+      if (!str(u?.id) || ids.has(u.id)) errs.push(`${at}.units[${i}].id: 없거나 겹침 (${u?.id})`);
+      ids.add(u?.id);
+      if (!str(u?.title)) errs.push(`${at}.units[${i}].title: 없음`);
+      if (!Array.isArray(u?.concepts) || !u.concepts.length || !u.concepts.every(str)) errs.push(`${at}.units[${i}].concepts: 하나 이상 필요`);
+    });
+  }
+  const weeks = Array.isArray(cur?.weeks) ? cur.weeks : [];
+  if (!weeks.length) errs.push('weeks: 없음');
+  weeks.forEach((w, i) => {
+    if (!DATE.test(w?.monday ?? '') || weekday(w.monday) !== 1) errs.push(`weeks[${i}].monday: 월요일 날짜여야 함 (${w?.monday})`);
+    if (i && !(w?.monday > weeks[i - 1]?.monday)) errs.push(`weeks[${i}].monday: 날짜 차례가 맞지 않음`);
+    for (const [level, mix] of Object.entries(STUDY_MIX)) for (const sub of Object.keys(mix))
+      if (!unitsOf[`${level}.${sub}`]?.has(w?.[level]?.[sub])) errs.push(`weeks[${i}].${level}.${sub}: ${w?.[level]?.[sub]}은 단원 목록에 없음`);
+  });
+  return errs;
+}
+
+export function validateAll(root = 'site/content', curPath = 'tools/curriculum.json') {
   const errs = [];
   const read = p => { try { return JSON.parse(readFileSync(p, 'utf8')); } catch (e) { errs.push(`${p}: JSON을 읽을 수 없음 (${e.message})`); return null; } };
-  const index = read(`${root}/index.json`) ?? { issues: [], spares: [] };
   const list = dir => existsSync(`${root}/${dir}`) ? readdirSync(`${root}/${dir}`).filter(f => f.endsWith('.json')).map(f => f.slice(0, -5)).sort() : [];
+  const tag = (where, list) => { for (const e of list) errs.push(`${where}: ${e}`); };
+  // 아직 만들지 않은 파일(교육과정·도서·책장)은 건너뛴다.
+  const cur = existsSync(curPath) ? read(curPath) : null;
+  if (cur) tag(curPath, validateCurriculum(cur));
+  const books = existsSync(`${root}/books.json`) ? read(`${root}/books.json`) : null;
+  if (books) tag('books.json', validateBooks(books));
+  const bookIds = new Set((books?.books ?? []).map(b => b?.id));
+  const index = read(`${root}/index.json`) ?? { issues: [], spares: [] };
   for (const [key, dir] of [['issues', 'issues'], ['spares', 'spares']]) {
     const files = list(dir), listed = [...(index[key] ?? [])].sort();
     for (const f of files) if (!listed.includes(f)) errs.push(`index.json: ${dir}/${f}.json이 목록에 없음`);
@@ -102,9 +267,32 @@ export function validateAll(root = 'site/content') {
       const issue = read(`${root}/${dir}/${f}.json`);
       if (!issue) continue;
       if (dir === 'issues' && issue.date !== f) errs.push(`${dir}/${f}.json: date가 파일 이름과 다름`);
-      for (const e of validateIssue(issue)) errs.push(`${dir}/${f}.json: ${e}`);
+      tag(`${dir}/${f}.json`, validateIssue(issue, { bookIds }));
     }
   }
+  for (const f of list('problems')) {
+    if (!DATE.test(f)) { errs.push(`problems/${f}.json: 이름은 그 주 월요일 날짜여야 함`); continue; }
+    if (!cur) { errs.push(`problems/${f}.json: 교육과정 계획(${curPath})이 없어 검사할 수 없음`); continue; }
+    const file = read(`${root}/problems/${f}.json`);
+    if (file) tag(`problems/${f}.json`, validateProblems(file, cur, f));
+  }
+  if (existsSync(`${root}/library/index.json`)) {
+    const lib = read(`${root}/library/index.json`);
+    const entries = Array.isArray(lib?.books) ? lib.books : [];
+    if (!Array.isArray(lib?.books)) errs.push('library/index.json: books 목록이 없음');
+    const files = list('library').filter(f => f !== 'index'), ids = entries.map(e => e?.id);
+    for (const f of files) if (!ids.includes(f)) errs.push(`library/index.json: library/${f}.json이 목록에 없음`);
+    for (const e of entries) {
+      if (!files.includes(e?.id)) { errs.push(`library/index.json: ${e?.id}의 파일이 없음`); continue; }
+      const book = read(`${root}/library/${e.id}.json`);
+      if (!book) continue;
+      tag(`library/${e.id}.json`, validateLibraryBook(book));
+      for (const k of ['id', 'title', 'author', 'kind']) if (book[k] !== e[k]) errs.push(`library/index.json: ${e.id}의 ${k}가 책 파일과 다름`);
+      if (JSON.stringify(book.levels) !== JSON.stringify(e.levels)) errs.push(`library/index.json: ${e.id}의 levels가 책 파일과 다름`);
+      if (e.pages !== pageCount(book)) errs.push(`library/index.json: ${e.id}의 pages ${e.pages}, 실제 ${pageCount(book)}쪽`);
+    }
+    for (const b of books?.books ?? []) if (b?.library != null && !ids.includes(b.library)) errs.push(`books.json: ${b.id}의 library ${b.library}이 책장에 없음`);
+  } else for (const b of books?.books ?? []) if (b?.library != null) errs.push(`books.json: ${b.id}의 library ${b.library}이 책장에 없음`);
   return errs;
 }
 

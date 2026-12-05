@@ -53,6 +53,26 @@ test('날짜별 고르기 (Review Focus 3)', () => {
   assert.deepEqual(issueFor('2027-01-12', idx), a);                        // 같은 날은 같은 비축 주제
   assert.equal(issueFor('2027-01-12', { issues: [], spares: [] }), null);
 });
+test('화요일은 속담·책·위인, 화요일 뉴스는 거절', () => {
+  assert.deepEqual(mut(c => { c.date = '2026-12-08'; c.section = '위인'; }), []);
+  assert.ok(mut(c => { c.date = '2026-12-08'; c.section = '뉴스'; }).some(e => e.includes('section')));
+  assert.ok(mut(c => { c.date = '2026-12-09'; c.section = '위인'; }).some(e => e.includes('section')));   // 수요일은 과학
+});
+test('책 신문은 books.json에 있는 book이 필요', () => {
+  const issue = { ...structuredClone(ok), date: '2026-12-15', section: '책', book: 'b-dog' };
+  assert.deepEqual(validateIssue(issue, { bookIds: new Set(['b-dog']) }), []);
+  assert.ok(validateIssue(issue, { bookIds: new Set() }).some(e => e.includes('book')));
+  assert.ok(validateIssue(issue).some(e => e.includes('book')));
+  assert.ok(validateIssue({ ...issue, book: undefined }, { bookIds: new Set(['b-dog']) }).some(e => e.includes('book')));
+});
+test('image는 위키미디어 주소와 credit·page가 필요', () => {
+  const img = { src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/X.jpg/640px-X.jpg', credit: '작가 / CC BY-SA 4.0', page: 'https://commons.wikimedia.org/wiki/File:X.jpg' };
+  assert.deepEqual(mut(c => c.image = img), []);
+  assert.ok(mut(c => c.image = { ...img, src: 'https://evil.example/x.jpg' }).some(e => e.includes('image')));
+  assert.ok(mut(c => c.image = { ...img, src: 'https://upload.wikimedia.org.evil.example/x.jpg' }).some(e => e.includes('image')));
+  assert.ok(mut(c => c.image = { ...img, page: 'https://evil.example/File:X.jpg' }).some(e => e.includes('image')));
+  assert.ok(mut(c => c.image = { ...img, credit: '' }).some(e => e.includes('image')));
+});
 test('날짜와 분야가 맞아야 함', () => {
   assert.deepEqual(mut(c => c.date = '2027-01-12'), []);                          // 화요일 = 속담
   assert.ok(mut(c => c.date = '2027-01-13').some(e => e.includes('section')));  // 수요일은 과학

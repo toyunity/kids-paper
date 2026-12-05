@@ -1,7 +1,7 @@
 // 날짜별 신문 고르기. 그날 신문이 없으면 비축 주제, 그것도 없으면 null(쉬는 날).
 import { weekday } from './dates.js';
 
-export const SECTION_OF_DAY = { 1: '뉴스', 2: '속담', 3: '과학', 4: '뉴스', 5: '마음돌봄' };
+export const SECTION_OF_DAY = { 1: ['뉴스'], 2: ['속담', '책', '위인'], 3: ['과학'], 4: ['뉴스'], 5: ['마음돌봄'] };   // 화요일은 속담·책·위인을 돌아가며 (2단계 4.3)
 
 const dayNumber = date => { const [y, m, d] = date.split('-').map(Number); return Math.round(Date.UTC(y, m - 1, d) / 86400000); };
 
