@@ -1,38 +1,1082 @@
 [
-  { "section": "속담", "topic": "티끌 모아 태산", "used": "2026-12-08" },
-  { "section": "속담", "topic": "가는 말이 고와야 오는 말이 곱다", "used": null },
-  { "section": "속담", "topic": "천 리 길도 한 걸음부터", "used": null },
-  { "section": "속담", "topic": "백지장도 맞들면 낫다", "used": null },
-  { "section": "속담", "topic": "원숭이도 나무에서 떨어진다", "used": null },
-  { "section": "속담", "topic": "세 살 버릇 여든까지 간다", "used": null },
-  { "section": "속담", "topic": "우물 안 개구리", "used": null },
-  { "section": "속담", "topic": "낮말은 새가 듣고 밤말은 쥐가 듣는다", "used": null },
-  { "section": "속담", "topic": "소 잃고 외양간 고친다", "used": null },
-  { "section": "속담", "topic": "콩 심은 데 콩 나고 팥 심은 데 팥 난다", "used": null },
-  { "section": "속담", "topic": "등잔 밑이 어둡다", "used": null },
-  { "section": "속담", "topic": "발 없는 말이 천 리 간다", "used": null },
-  { "section": "과학", "topic": "자석은 어떤 물건에 붙을까", "used": "2026-12-09" },
-  { "section": "과학", "topic": "나침반 바늘은 왜 북쪽을 가리킬까", "used": null },
-  { "section": "과학", "topic": "배추흰나비의 한살이 (알, 애벌레, 번데기, 어른벌레)", "used": null },
-  { "section": "과학", "topic": "올챙이가 개구리가 되기까지", "used": null },
-  { "section": "과학", "topic": "알을 낳는 동물과 새끼를 낳는 동물", "used": null },
-  { "section": "과학", "topic": "나무, 쇠, 플라스틱: 물질마다 다른 성질", "used": null },
-  { "section": "과학", "topic": "얼음, 물, 수증기: 물의 세 가지 모습", "used": null },
-  { "section": "과학", "topic": "지구는 둥글고 바다가 더 넓다", "used": null },
-  { "section": "과학", "topic": "달 표면의 구덩이와 달의 모양 바뀜", "used": null },
-  { "section": "과학", "topic": "흙은 어떻게 만들어질까", "used": null },
-  { "section": "과학", "topic": "소리는 어떻게 귀까지 올까 (떨림)", "used": null },
-  { "section": "과학", "topic": "사막과 바닷속에 사는 동물의 생김새", "used": null },
-  { "section": "마음돌봄", "topic": "새 학년이 두근두근: 긴장될 때", "used": "2026-12-11" },
-  { "section": "마음돌봄", "topic": "새 친구에게 먼저 말 걸기", "used": null },
-  { "section": "마음돌봄", "topic": "실수해도 괜찮아", "used": null },
-  { "section": "마음돌봄", "topic": "학교 규칙은 왜 있을까", "used": null },
-  { "section": "마음돌봄", "topic": "화가 날 때 숨 고르기", "used": null },
-  { "section": "마음돌봄", "topic": "도와 달라고 말하는 용기", "used": null },
-  { "section": "마음돌봄", "topic": "친구와 다퉜을 때 화해하기", "used": null },
-  { "section": "마음돌봄", "topic": "내 물건은 내가 챙기기", "used": null },
-  { "section": "마음돌봄", "topic": "차례를 기다리는 힘", "used": null },
-  { "section": "마음돌봄", "topic": "고맙다는 말의 힘", "used": null },
-  { "section": "마음돌봄", "topic": "잘 못하는 것도 연습하면 늘어요", "used": null },
-  { "section": "마음돌봄", "topic": "혼자 있는 친구에게 다가가기", "used": null }
+  {
+    "section": "속담",
+    "topic": "티끌 모아 태산",
+    "used": "2026-12-08",
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "국어",
+    "unit": null
+  },
+  {
+    "section": "속담",
+    "topic": "가는 말이 고와야 오는 말이 곱다",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "국어",
+    "unit": null
+  },
+  {
+    "section": "속담",
+    "topic": "천 리 길도 한 걸음부터",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "국어",
+    "unit": null
+  },
+  {
+    "section": "속담",
+    "topic": "백지장도 맞들면 낫다",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "국어",
+    "unit": null
+  },
+  {
+    "section": "속담",
+    "topic": "원숭이도 나무에서 떨어진다",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "국어",
+    "unit": null
+  },
+  {
+    "section": "속담",
+    "topic": "세 살 버릇 여든까지 간다",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "국어",
+    "unit": null
+  },
+  {
+    "section": "속담",
+    "topic": "우물 안 개구리",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "국어",
+    "unit": null
+  },
+  {
+    "section": "속담",
+    "topic": "낮말은 새가 듣고 밤말은 쥐가 듣는다",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "국어",
+    "unit": null
+  },
+  {
+    "section": "속담",
+    "topic": "소 잃고 외양간 고친다",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "국어",
+    "unit": null
+  },
+  {
+    "section": "속담",
+    "topic": "콩 심은 데 콩 나고 팥 심은 데 팥 난다",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "국어",
+    "unit": null
+  },
+  {
+    "section": "속담",
+    "topic": "등잔 밑이 어둡다",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "국어",
+    "unit": null
+  },
+  {
+    "section": "속담",
+    "topic": "발 없는 말이 천 리 간다",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "국어",
+    "unit": null
+  },
+  {
+    "section": "과학",
+    "topic": "자석은 어떤 물건에 붙을까",
+    "used": "2026-12-09",
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "과학",
+    "unit": null
+  },
+  {
+    "section": "과학",
+    "topic": "나침반 바늘은 왜 북쪽을 가리킬까",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "과학",
+    "unit": null
+  },
+  {
+    "section": "과학",
+    "topic": "배추흰나비의 한살이 (알, 애벌레, 번데기, 어른벌레)",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "과학",
+    "unit": "s3-4"
+  },
+  {
+    "section": "과학",
+    "topic": "올챙이가 개구리가 되기까지",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "과학",
+    "unit": "s3-4"
+  },
+  {
+    "section": "과학",
+    "topic": "알을 낳는 동물과 새끼를 낳는 동물",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "과학",
+    "unit": "s3-4"
+  },
+  {
+    "section": "과학",
+    "topic": "나무, 쇠, 플라스틱: 물질마다 다른 성질",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "과학",
+    "unit": null
+  },
+  {
+    "section": "과학",
+    "topic": "얼음, 물, 수증기: 물의 세 가지 모습",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "과학",
+    "unit": null
+  },
+  {
+    "section": "과학",
+    "topic": "지구는 둥글고 바다가 더 넓다",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "과학",
+    "unit": null
+  },
+  {
+    "section": "과학",
+    "topic": "달 표면의 구덩이와 달의 모양 바뀜",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "과학",
+    "unit": null
+  },
+  {
+    "section": "과학",
+    "topic": "흙은 어떻게 만들어질까",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "과학",
+    "unit": null
+  },
+  {
+    "section": "과학",
+    "topic": "소리는 어떻게 귀까지 올까 (떨림)",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "과학",
+    "unit": null
+  },
+  {
+    "section": "과학",
+    "topic": "사막과 바닷속에 사는 동물의 생김새",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "과학",
+    "unit": "s3-2"
+  },
+  {
+    "section": "마음돌봄",
+    "topic": "새 학년이 두근두근: 긴장될 때",
+    "used": "2026-12-11",
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": null,
+    "unit": null
+  },
+  {
+    "section": "마음돌봄",
+    "topic": "새 친구에게 먼저 말 걸기",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": null,
+    "unit": null
+  },
+  {
+    "section": "마음돌봄",
+    "topic": "실수해도 괜찮아",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": null,
+    "unit": null
+  },
+  {
+    "section": "마음돌봄",
+    "topic": "학교 규칙은 왜 있을까",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": null,
+    "unit": null
+  },
+  {
+    "section": "마음돌봄",
+    "topic": "화가 날 때 숨 고르기",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": null,
+    "unit": null
+  },
+  {
+    "section": "마음돌봄",
+    "topic": "도와 달라고 말하는 용기",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": null,
+    "unit": null
+  },
+  {
+    "section": "마음돌봄",
+    "topic": "친구와 다퉜을 때 화해하기",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": null,
+    "unit": null
+  },
+  {
+    "section": "마음돌봄",
+    "topic": "내 물건은 내가 챙기기",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": null,
+    "unit": null
+  },
+  {
+    "section": "마음돌봄",
+    "topic": "차례를 기다리는 힘",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": null,
+    "unit": null
+  },
+  {
+    "section": "마음돌봄",
+    "topic": "고맙다는 말의 힘",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": null,
+    "unit": null
+  },
+  {
+    "section": "마음돌봄",
+    "topic": "잘 못하는 것도 연습하면 늘어요",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": null,
+    "unit": null
+  },
+  {
+    "section": "마음돌봄",
+    "topic": "혼자 있는 친구에게 다가가기",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": null,
+    "unit": null
+  },
+  {
+    "section": "과학",
+    "topic": "밀고 당기는 힘: 우리 주변에서 힘 찾기",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "과학",
+    "unit": "s3-1"
+  },
+  {
+    "section": "과학",
+    "topic": "시소로 무게 비교하기: 수평 잡기",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "과학",
+    "unit": "s3-1"
+  },
+  {
+    "section": "과학",
+    "topic": "용수철저울은 어떻게 무게를 잴까",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "과학",
+    "unit": "s3-1"
+  },
+  {
+    "section": "과학",
+    "topic": "지레와 빗면: 힘을 덜 들이는 방법",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "과학",
+    "unit": "s3-1"
+  },
+  {
+    "section": "과학",
+    "topic": "땅속에 사는 동물: 두더지와 지렁이",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "과학",
+    "unit": "s3-2"
+  },
+  {
+    "section": "과학",
+    "topic": "물속 동물은 어떻게 숨을 쉴까",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "과학",
+    "unit": "s3-2"
+  },
+  {
+    "section": "과학",
+    "topic": "추운 극지방에 사는 동물의 비밀",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "과학",
+    "unit": "s3-2"
+  },
+  {
+    "section": "과학",
+    "topic": "물에 사는 식물: 연꽃과 부레옥잠",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "과학",
+    "unit": "s3-3"
+  },
+  {
+    "section": "과학",
+    "topic": "사막의 선인장은 물을 어떻게 아낄까",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "과학",
+    "unit": "s3-3"
+  },
+  {
+    "section": "과학",
+    "topic": "식물을 닮은 발명품: 도꼬마리와 찍찍이",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "과학",
+    "unit": "s3-3"
+  },
+  {
+    "section": "과학",
+    "topic": "씨가 싹 트려면 무엇이 필요할까",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "과학",
+    "unit": "s3-4"
+  },
+  {
+    "section": "과학",
+    "topic": "강낭콩이 자라는 과정: 식물의 한살이",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "과학",
+    "unit": "s3-4"
+  },
+  {
+    "section": "위인",
+    "topic": "세종대왕: 백성을 위해 한글을 만든 임금",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "사회",
+    "unit": null
+  },
+  {
+    "section": "위인",
+    "topic": "마리 퀴리: 노벨상을 두 번 받은 과학자",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "사회",
+    "unit": null
+  },
+  {
+    "section": "위인",
+    "topic": "장영실: 물시계 자격루를 만든 과학자",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "사회",
+    "unit": null
+  },
+  {
+    "section": "위인",
+    "topic": "헬렌 켈러: 보지도 듣지도 못했지만 배우기를 멈추지 않은 사람",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "사회",
+    "unit": null
+  },
+  {
+    "section": "위인",
+    "topic": "정약용: 거중기를 고안하고 책 500여 권을 쓴 학자",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "사회",
+    "unit": null
+  },
+  {
+    "section": "위인",
+    "topic": "토머스 에디슨: 오래 켜지는 전구와 축음기를 만든 발명가",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "사회",
+    "unit": null
+  },
+  {
+    "section": "위인",
+    "topic": "김정호: 대동여지도를 만든 지리학자",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "사회",
+    "unit": null
+  },
+  {
+    "section": "위인",
+    "topic": "라이트 형제: 처음으로 동력 비행기를 띄운 형제",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "사회",
+    "unit": null
+  },
+  {
+    "section": "위인",
+    "topic": "신사임당: 풀과 벌레를 그린 화가",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "사회",
+    "unit": null
+  },
+  {
+    "section": "위인",
+    "topic": "루이 브라유: 점자를 만든 사람",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "사회",
+    "unit": null
+  },
+  {
+    "section": "위인",
+    "topic": "허준: 동의보감을 쓴 의사",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "사회",
+    "unit": null
+  },
+  {
+    "section": "위인",
+    "topic": "레오나르도 다빈치: 그림과 발명을 함께 한 사람",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "사회",
+    "unit": null
+  },
+  {
+    "section": "위인",
+    "topic": "김만덕: 굶주린 제주 사람들에게 쌀을 나눈 상인",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "사회",
+    "unit": null
+  },
+  {
+    "section": "위인",
+    "topic": "아이작 뉴턴: 떨어지는 사과에서 힘을 생각한 과학자",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "사회",
+    "unit": null
+  },
+  {
+    "section": "위인",
+    "topic": "방정환: 어린이날을 만든 사람",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "사회",
+    "unit": null
+  },
+  {
+    "section": "위인",
+    "topic": "루트비히 판 베토벤: 듣지 못하게 된 뒤에도 곡을 쓴 음악가",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "사회",
+    "unit": null
+  },
+  {
+    "section": "위인",
+    "topic": "주시경: 한글을 연구하고 이름을 붙인 학자",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "사회",
+    "unit": null
+  },
+  {
+    "section": "위인",
+    "topic": "찰스 다윈: 생물이 어떻게 달라져 왔는지 연구한 과학자",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "사회",
+    "unit": null
+  },
+  {
+    "section": "위인",
+    "topic": "문익점: 목화씨를 들여온 사람",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "사회",
+    "unit": null
+  },
+  {
+    "section": "위인",
+    "topic": "루이 파스퇴르: 우유를 상하지 않게 하는 방법을 찾은 과학자",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "사회",
+    "unit": null
+  },
+  {
+    "section": "위인",
+    "topic": "김홍도: 서민의 생활을 그린 화가",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "사회",
+    "unit": null
+  },
+  {
+    "section": "위인",
+    "topic": "알베르트 슈바이처: 아프리카에서 환자를 돌본 의사",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "사회",
+    "unit": null
+  },
+  {
+    "section": "위인",
+    "topic": "정선: 우리 산천을 직접 보고 그린 화가",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "사회",
+    "unit": null
+  },
+  {
+    "section": "위인",
+    "topic": "갈릴레오 갈릴레이: 망원경으로 하늘을 관찰한 과학자",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "사회",
+    "unit": null
+  },
+  {
+    "section": "위인",
+    "topic": "석주명: 우리 나비를 연구한 나비 박사",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "사회",
+    "unit": null
+  },
+  {
+    "section": "위인",
+    "topic": "한스 크리스티안 안데르센: 미운 아기 오리를 쓴 동화 작가",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "사회",
+    "unit": null
+  },
+  {
+    "section": "위인",
+    "topic": "우장춘: 우리 땅에 맞는 씨앗을 연구한 과학자",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "사회",
+    "unit": null
+  },
+  {
+    "section": "위인",
+    "topic": "제인 구달: 침팬지와 함께 지내며 연구한 과학자",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "사회",
+    "unit": null
+  },
+  {
+    "section": "위인",
+    "topic": "지석영: 종두법을 널리 알린 의사",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "사회",
+    "unit": null
+  },
+  {
+    "section": "위인",
+    "topic": "알렉산더 그레이엄 벨: 전화기를 발명한 사람",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "사회",
+    "unit": null
+  },
+  {
+    "section": "위인",
+    "topic": "장기려: 가난한 환자를 돌본 의사",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "사회",
+    "unit": null
+  },
+  {
+    "section": "위인",
+    "topic": "장 앙리 파브르: 곤충을 오래 관찰해 곤충기를 쓴 사람",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "사회",
+    "unit": null
+  },
+  {
+    "section": "위인",
+    "topic": "황희: 청렴하고 너그러웠던 재상",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "사회",
+    "unit": null
+  },
+  {
+    "section": "위인",
+    "topic": "볼프강 아마데우스 모차르트: 어릴 때부터 곡을 쓴 음악가",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "사회",
+    "unit": null
+  },
+  {
+    "section": "위인",
+    "topic": "허난설헌: 아름다운 시를 남긴 시인",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "사회",
+    "unit": null
+  },
+  {
+    "section": "위인",
+    "topic": "레이철 카슨: 환경을 지키자고 알린 과학자",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "사회",
+    "unit": null
+  },
+  {
+    "section": "위인",
+    "topic": "이중섭: 소와 가족을 그린 화가",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "사회",
+    "unit": null
+  },
+  {
+    "section": "위인",
+    "topic": "알베르트 아인슈타인: 빛과 시간을 새롭게 생각한 과학자",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "사회",
+    "unit": null
+  },
+  {
+    "section": "위인",
+    "topic": "백남준: 텔레비전으로 예술을 한 작가",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "사회",
+    "unit": null
+  },
+  {
+    "section": "위인",
+    "topic": "닐 암스트롱: 처음으로 달에 발을 디딘 사람",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "사회",
+    "unit": null
+  },
+  {
+    "section": "위인",
+    "topic": "손기정: 올림픽 마라톤에서 우승한 선수",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "사회",
+    "unit": null
+  },
+  {
+    "section": "위인",
+    "topic": "테레사 수녀: 가난하고 아픈 사람을 돌본 수녀",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "사회",
+    "unit": null
+  }
 ]
