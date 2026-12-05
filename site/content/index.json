@@ -2,5 +2,16 @@
   "issues": [
     "2026-12-08"
   ],
-  "spares": []
+  "spares": [
+    "spare-01",
+    "spare-02",
+    "spare-03",
+    "spare-04",
+    "spare-05",
+    "spare-06",
+    "spare-07",
+    "spare-08",
+    "spare-09",
+    "spare-10"
+  ]
 }
