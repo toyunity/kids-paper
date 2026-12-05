@@ -142,6 +142,7 @@ function renderPaper(wrap, ctx, v, issue, date) {
     if (level === 'preschool') readAll();   // 유아는 열면 바로 읽어 준다
   });
 
+  if (ctx.params.view) { $('.finish').hidden = true; $('#read-rec').hidden = true; }   // 부모님 미리보기: 기록하지 않음
   wireDone(wrap, ctx, () => {
     if (!quiz.result) return { text: '퀴즈를 먼저 채점해요.', at: '.quiz' };
     const miss = acts.findIndex(a => !a.filled());

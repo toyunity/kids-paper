@@ -237,3 +237,36 @@ a.tile:focus-visible { outline: 3px solid var(--news); outline-offset: 3px; }
 .faces label { min-height: 72px; gap: 10px; }
 .face-emoji { font-size: 36px; }
 .read-list { margin: 0; padding-left: 22px; display: grid; gap: 6px; }
+
+/* 부모 모드 */
+.topbar.parent .btn { border-color: #fff; background: transparent; color: #fff; }
+.seg.dark { background: transparent; border-color: #fff; flex-wrap: wrap; }
+.seg.dark button { color: #fff; font-size: 19px; padding: 0 18px; min-height: 44px; }
+.seg.dark [aria-selected=true] { background: #fff; color: var(--ink); }
+.banner { margin: 16px 28px 0; }
+.parent-day { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 32px; align-items: start; }
+.parent-day .col { display: grid; gap: 22px; }
+@media (max-width: 900px) { .parent-day { grid-template-columns: minmax(0, 1fr); } }
+.press { display: grid; animation: press .55s cubic-bezier(.2, .9, .3, 1.3) .2s both; }
+@keyframes press { from { transform: scale(1.7) rotate(-14deg); opacity: 0; } to { transform: scale(1) rotate(-6deg); opacity: 1; } }
+.done-list { display: grid; gap: 2px; padding: 18px 22px; }
+.done-row { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 52px; border-bottom: 1px solid var(--grid); font-size: 18px; }
+.done-row .mark-cell { color: var(--stamp); font-size: 22px; text-align: center; }
+.done-row button { min-height: 44px; font-size: 16px; padding: 0 16px; }
+.done-row .more { grid-column: 2 / 4; display: grid; gap: 8px; padding-bottom: 10px; }
+.ans { display: grid; gap: 4px; }
+.ans q { font-family: var(--hand); font-size: 26px; quotes: none; }
+.thumb-sm { max-width: 260px; max-height: 180px; border: 1.5px solid var(--rule); border-radius: 6px; display: block; }
+.rw-list { display: grid; gap: 10px; }
+.rw { display: grid; grid-template-columns: 110px minmax(0, 1fr) auto auto; gap: 10px; align-items: center; }
+.rw.add { grid-template-columns: 110px minmax(0, 1fr) auto; margin-top: 8px; }
+.rw.given { grid-template-columns: 110px minmax(0, 1fr) auto; color: var(--muted); }
+.due { display: flex; gap: 12px; margin-bottom: 10px; }
+.table-wrap { overflow-x: auto; }
+.sched { border-collapse: collapse; }
+.sched th, .sched td { padding: 6px 10px; border-bottom: 1px solid var(--grid); text-align: center; }
+.sched tbody th { text-align: left; font-weight: 400; }
+.sched input, .day-chk input { width: 26px; height: 26px; min-height: 0; }
+.book-edit { border: 2px solid var(--rule); border-radius: 10px; padding: 16px; display: grid; gap: 12px; margin: 0 0 14px; }
+.day-chk { display: inline-flex; align-items: center; gap: 4px; }
+.next-row { gap: 16px; min-height: 48px; border-bottom: 1px solid var(--grid); }

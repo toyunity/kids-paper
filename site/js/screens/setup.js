@@ -1,6 +1,7 @@
 // 설정 링크 → 도장 PIN → 이 기기에서 쓸 아이 추가(아이마다 리워드 정하기 단계) → 홈
 import { parseSetup, addKid, hashPin, NAME_RE, LEVEL_LABEL } from '../logic/state.js';
 import { esc } from '../ui/dom.js';
+import { rewardEditor } from '../ui/rewards.js';
 
 const LINK_ERR = {
   'bad-relay': '중계 주소가 https로 시작하지 않아요.',
@@ -82,13 +83,15 @@ function kidsStep(el, ctx) {
   el.querySelector('#done').onclick = () => ctx.go('#/');
 }
 
-// 리워드 편집 화면은 부모 모드(Task 12)에서 만든다. 그 전에는 건너뛰기만 있다.
+// 아이마다 리워드 정하기 (부모가 직접). 건너뛰고 나중에 부모 모드에서 정해도 된다.
 function rewardStep(el, ctx, name) {
   el.innerHTML = frame(`
-    <div class="sheet stack">
+    <div class="sheet stack" style="max-width:760px">
       <h2>${esc(name)}의 리워드 정하기</h2>
       <p>도장을 몇 개 모으면 무엇을 해 줄지 엄마 아빠가 정해요. 나중에 부모 모드에서 정해도 돼요.</p>
-      <div><button class="primary" id="skip">나중에 정할게요</button></div>
+      <div id="rewards"></div>
+      <div><button class="primary" id="next">다음</button></div>
     </div>`);
-  el.querySelector('#skip').onclick = () => kidsStep(el, ctx);
+  rewardEditor(el.querySelector('#rewards'), ctx, name);
+  el.querySelector('#next').onclick = () => kidsStep(el, ctx);
 }
