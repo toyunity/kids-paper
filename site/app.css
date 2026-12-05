@@ -281,3 +281,11 @@ a.tile:focus-visible { outline: 3px solid var(--news); outline-offset: 3px; }
 .sync-dot .wait { background: #A3ABBD; }
 .sync-dot .bad { background: var(--stamp); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* 추천 도서 (2단계 4.5) */
+.recs summary { cursor: pointer; min-height: 48px; display: flex; align-items: center; font-size: 19px; }
+.rec-list { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 6px; max-height: 360px; overflow: auto; }
+.rec-list li { display: flex; gap: 8px; align-items: center; }
+.rec { flex: 1; min-height: 52px; text-align: left; }
+.rec-row { padding: 10px 0; border-bottom: 1px dashed #C9CFDB; }
+.rec-row p { margin: 4px 0 0; }

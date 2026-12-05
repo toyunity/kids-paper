@@ -2,6 +2,7 @@
 import { checkPin, LEVELS, LEVEL_LABEL, setupFromLink, addKidToDevice, renameKid, removeFromDevice } from '../logic/state.js';
 import { dayTasks } from '../logic/schedule.js';
 import { loadProblems, hasStudyOn, answerText } from '../logic/study.js';
+import { booksFor, finishedTitles, loadBooks } from '../logic/books.js';
 import { applyStamp, markRedo, weekComplete, addBonus, dayComplete, stampCount } from '../logic/stamps.js';
 import { issueFor, loadIndex, loadIssue, levelView, getJson } from '../logic/content.js';
 import { todayStr, weekday, addDays } from '../logic/dates.js';
@@ -267,7 +268,15 @@ function booksTab(box, ctx, redraw) {
       <p class="small">쪽 범위와 기간을 넣으면 요일마다 할 분량이 나와요. 아이가 [다 했어요]를 누른 쪽은 도장을 찍을 때 반영돼요.</p>
       <div id="books">${kid.books.map(bookHtml).join('')}</div>
       <div class="row"><button type="button" id="add">책 추가</button><button type="button" class="primary" id="save">저장</button><span class="err" id="msg" aria-live="polite"></span></div>
-    </section>`;
+    </section>
+    <section class="sheet stack" id="recs" style="max-width:900px"><h2>추천 도서</h2><p class="small">불러오고 있어요…</p></section>`;
+  loadBooks().then(all => {   // 그 학년 추천 도서: 다 읽은 책 ✔, 교과서 표시, 줄거리와 이야기 나눌 질문
+    const sec = box.querySelector('#recs'); if (!sec) return;
+    const list = booksFor(all, kid.level), done = finishedTitles(ctx.state.records[kid.id]);
+    sec.innerHTML = `<h2>추천 도서 <span class="small">${list.length}권 · 다 읽은 책 ${list.filter(b => done.has(b.title)).length}권</span></h2>` + (list.length
+      ? list.map(b => `<div class="rec-row"><div>${done.has(b.title) ? '✔ ' : ''}<span class="j">${esc(b.title)}</span> <span class="small">${esc(b.author)} · ${esc(b.kind)}</span>${b.textbook ? ` <span class="subj">교과서 ${esc(b.textbook)}</span>` : ''}${b.library ? ' <span class="subj">앱 책장</span>' : ''}</div><p class="small">${esc(b.summary)}</p><p class="small">이야기 나눌 질문: ${b.questions.map(esc).join(' / ')}</p></div>`).join('')
+      : '<p class="small">추천 도서 목록을 가져오지 못했어요.</p>');
+  });
   onKid(box, redraw);
   box.querySelector('#add').onclick = () => box.querySelector('#books').insertAdjacentHTML('beforeend', bookHtml({ id: 'b' + Date.now().toString(36), title: '', weekdays: [1, 2, 3, 4, 5] }));
   box.querySelector('#books').onclick = e => { if (e.target.closest('[data-remove]')) e.target.closest('fieldset').remove(); };

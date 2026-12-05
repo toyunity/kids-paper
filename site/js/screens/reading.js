@@ -1,5 +1,6 @@
 // 독서 기록: 제목, 읽은 쪽 또는 다 읽었어요, 느낌(3학년은 한 줄 쓰기, 유아·1학년은 표지 사진과 표정 스티커)
 import { addReading } from '../logic/extras.js';
+import { booksFor, finishedTitles, loadBooks } from '../logic/books.js';
 import { todayStr } from '../logic/dates.js';
 import { renderActivity } from '../ui/activities.js';
 import { complete, wireDone } from '../ui/complete.js';
@@ -24,6 +25,7 @@ export function render(el, ctx) {
     <header class="topbar"><button id="home">홈으로</button><h1 style="font-size:28px">책 읽기</h1><span></span></header>
     <div class="page reading-page">
       <section class="sheet stack" id="book" style="max-width:none">
+        <details class="recs" id="recs" hidden><summary>📚 추천 책에서 고르기</summary><ul class="rec-list"></ul></details>
         <label>책 제목 <input id="title" autocomplete="off" maxlength="60"></label>
         ${young ? '<div class="row"><label class="btn"><span>📷 표지 찍기</span><input type="file" id="cover" accept="image/*" capture="environment" hidden></label><img id="cover-img" class="cover" alt="책 표지" hidden></div>' : ''}
         <div class="row">
@@ -39,6 +41,15 @@ export function render(el, ctx) {
     </div>`;
   const $ = s => el.querySelector(s);
   $('#home').onclick = () => ctx.go('#/');
+  loadBooks().then(all => {   // 추천 책: 고르면 제목을 채운다. 교과서 책 표시, 다 읽은 책 ✔, 책장 책은 앱에서 읽기
+    const box = $('#recs'); if (!box) return;
+    const list = booksFor(all, kid.level), done = finishedTitles(ctx.state.records[kid.id]);
+    box.querySelector('ul').innerHTML = list.map(b => `<li><button type="button" class="rec" data-title="${esc(b.title)}">${done.has(b.title) ? '✔ ' : ''}<span class="j">${esc(b.title)}</span> <span class="small">${esc(b.author)}</span>${b.textbook ? ' <span class="subj">교과서</span>' : ''}</button>${b.library ? `<a class="btn" href="#/book/${encodeURIComponent(b.library)}">📖 앱에서 읽기</a>` : ''}</li>`).join('');
+    box.hidden = !list.length;
+    const pre = all.find(b => b.id === ctx.params.book);
+    if (pre && !$('#title').value) $('#title').value = pre.title;
+  });
+  $('#recs').addEventListener('click', e => { const b = e.target.closest('[data-title]'); if (b) { $('#title').value = b.dataset.title; $('#recs').open = false; } });
   const feel = young ? null : renderActivity($('#feel'), { type: 'write', prompt: '읽고 나서 한 줄 느낌을 써 보세요.' }, 0, { input: kid.input, task: 'reading' });
   let cover = null;
   $('#cover')?.addEventListener('change', async e => {
