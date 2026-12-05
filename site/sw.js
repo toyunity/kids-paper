@@ -9,12 +9,14 @@ self.addEventListener('activate', e => e.waitUntil(
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
+  // no-cache: 브라우저 HTTP 캐시(Pages는 10분)에 남은 옛 파일을 받아 새 파일과 섞어 두지 않게 서버에 꼭 확인한다.
+  const get = () => fetch(e.request, { cache: 'no-cache' });
   const put = res => { if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); } return res; };
   if (url.pathname.includes('/content/')) {
-    e.respondWith(fetch(e.request).then(put).catch(() => caches.match(e.request)));
+    e.respondWith(get().then(put).catch(() => caches.match(e.request)));
   } else {
     e.respondWith(caches.match(e.request).then(hit => {
-      const net = fetch(e.request).then(put);
+      const net = get().then(put);
       return hit || net;   // 캐시를 먼저 보여 주고 뒤에서 새로 받아 둔다
     }));
   }
