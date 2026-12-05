@@ -1,10 +1,10 @@
 // 아이 홈: 오늘 신문, 오늘(과 어제 못 한) 할 일, 도장판과 다음 약속
 import { dayTasks, openDates, bookPagesFor } from '../logic/schedule.js';
 import { dayComplete, stampCount, nextReward, rewardsDue, doneTask } from '../logic/stamps.js';
-import { issueFor, loadIndex, loadIssue, levelView } from '../logic/content.js';
+import { issueFor, loadIndex, loadIssue, levelView, heroOf } from '../logic/content.js';
 import { todayStr, weekday } from '../logic/dates.js';
-import { splitSentences, youtubeId } from '../ui/media.js';
-import { esc } from '../ui/dom.js';
+import { splitSentences } from '../ui/media.js';
+import { esc, photoHtml } from '../ui/dom.js';
 import { enqueueDay } from '../sync.js';
 
 const DAY = ['일', '월', '화', '수', '목', '금', '토'];
@@ -66,7 +66,7 @@ export async function render(el, ctx) {
   const left = todayTasks.filter(t => t !== 'review' && !isDone(today, t)).length;
   const counted = todayTasks.filter(t => t !== 'review').length;
   const paper = todayTasks.includes('paper') && issues[today];
-  const vid = paper?.video && youtubeId(paper.video);
+  const hero = paper && heroOf(paper);
 
   const count = stampCount(rec), page = Math.max(0, Math.floor((count - 1) / BOARD)), filled = count - page * BOARD;
   const due = rewardsDue(kid, count), next = nextReward(kid, count);
@@ -92,7 +92,7 @@ export async function render(el, ctx) {
             <p>${esc(splitSentences(paper.body)[0] ?? '')}</p>
             <div class="row"><a class="btn primary" href="#/paper/${today}">신문 펼치기</a><span class="small">읽고 나서 활동 ${paper.activities.length}개</span></div>
           </div>
-          <figure class="hero">${vid ? `<img class="thumb-img" src="https://i.ytimg.com/vi/${vid}/hqdefault.jpg" alt=""><figcaption>뉴스 영상, 앱 안에서만 재생돼요</figcaption>` : `<div class="emoji-hero" aria-hidden="true">${esc(paper.emoji)}</div>`}</figure>
+          <figure class="hero">${hero.kind === 'video' ? `<img class="thumb-img" src="https://i.ytimg.com/vi/${hero.id}/hqdefault.jpg" alt=""><figcaption>뉴스 영상, 앱 안에서만 재생돼요</figcaption>` : hero.kind === 'image' ? photoHtml(hero) : `<div class="emoji-hero" aria-hidden="true">${esc(paper.emoji)}</div>`}</figure>
         </section>` : ''}
         ${showYesterday ? `<section class="tasks"><div class="row"><h2>어제 못 한 일</h2><span class="small">${dateLabel(yesterday)}</span></div><div class="tiles">${tiles(yesterday)}</div></section>` : ''}
         <section class="tasks">

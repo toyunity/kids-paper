@@ -1,7 +1,7 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { validateIssue } from '../tools/validate-content.mjs';
-import { issueFor, levelView, hanjaOf } from '../site/js/logic/content.js';
+import { issueFor, levelView, hanjaOf, heroOf } from '../site/js/logic/content.js';
 
 const ok = JSON.parse(readFileSync('test/fixtures/issue-ok.json', 'utf8'));
 const mut = f => { const c = structuredClone(ok); f(c); return validateIssue(c); };
@@ -76,6 +76,19 @@ test('image는 위키미디어 주소와 credit·page가 필요', () => {
 test('날짜와 분야가 맞아야 함', () => {
   assert.deepEqual(mut(c => c.date = '2027-01-12'), []);                          // 화요일 = 속담
   assert.ok(mut(c => c.date = '2027-01-13').some(e => e.includes('section')));  // 수요일은 과학
+});
+test('levelView: 책 id와 사진, 옛 신문은 null', () => {
+  const img = { src: 'https://upload.wikimedia.org/x.jpg', credit: '작가 / CC0', page: 'https://commons.wikimedia.org/wiki/File:X.jpg' };
+  const v = levelView({ ...ok, book: 'b-x', image: img }, 'grade3');
+  assert.equal(v.book, 'b-x'); assert.equal(v.image, img);
+  const old = levelView(ok, 'grade3');
+  assert.equal(old.book, null); assert.equal(old.image, null);
+});
+test('heroOf: 영상 → 사진 → 이모지', () => {
+  const img = { src: 'https://upload.wikimedia.org/x.jpg', credit: '작가 / CC0', page: 'https://commons.wikimedia.org/wiki/File:X.jpg' };
+  assert.deepEqual(heroOf({ video: 'https://youtu.be/abcdefghijk', image: img, emoji: '📰' }), { kind: 'video', id: 'abcdefghijk' });
+  assert.deepEqual(heroOf({ video: 'https://evil.example/v', image: img, emoji: '📰' }), { kind: 'image', ...img });
+  assert.deepEqual(heroOf({ image: null, emoji: '📰' }), { kind: 'emoji', emoji: '📰' });
 });
 test('levelView', () => {
   const v = levelView(ok, 'grade1');

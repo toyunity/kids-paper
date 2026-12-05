@@ -1,15 +1,25 @@
 // 신문 화면: 앞면(읽기) → 뒷면(퀴즈, 활동) → 다 했어요. ?only=trace면 오늘의 단어 따라 쓰기만.
-import { loadIssue, levelView, hanjaOf } from '../logic/content.js';
+import { loadIssue, levelView, hanjaOf, heroOf, getJson } from '../logic/content.js';
 import { highlightSegments, evidenceIndex, mediaName } from '../logic/paper.js';
 import { weekday } from '../logic/dates.js';
 import { LEVEL_LABEL } from '../logic/state.js';
-import { esc } from '../ui/dom.js';
-import { speak, stopSpeak, splitSentences, mountVideo, youtubeId, wireSay } from '../ui/media.js';
+import { esc, photoHtml } from '../ui/dom.js';
+import { speak, stopSpeak, splitSentences, mountVideo, wireSay } from '../ui/media.js';
 import { renderActivity, recorderField } from '../ui/activities.js';
 import { mountQuiz, sayBtn } from '../ui/quiz.js';
 import { complete, wireDone } from '../ui/complete.js';
 
 const DAY = ['일', '월', '화', '수', '목', '금', '토'];
+
+// 책 신문 끝 버튼: 앱 책장에 있으면 바로 읽기, 없으면 종이책 독서 기록 (2단계 4.3)
+async function bookLink(el, id) {
+  let b;
+  try { b = (await getJson('content/books.json')).books.find(x => x.id === id); } catch (e) { console.warn(e); }
+  if (!b) return;
+  el.innerHTML = b.library
+    ? `<a class="btn primary" href="#/book/${encodeURIComponent(b.library)}">📖 앱에서 읽기: ${esc(b.title)}</a>`
+    : `<a class="btn" href="#/reading?book=${encodeURIComponent(b.id)}">📚 이 책 읽고 기록하기: ${esc(b.title)}</a>`;
+}
 
 export async function render(el, ctx) {
   const date = ctx.params.date, wrap = document.createElement('div');
@@ -47,7 +57,7 @@ function renderPaper(wrap, ctx, v, issue, date) {
     const i = sentences.push(s) - 1;
     return `<span class="s" data-s="${i}">${highlightSegments(s, v.word.term).map(g => (g.word ? `<span class="term">${esc(g.text)}</span>` : esc(g.text))).join('')}</span>`;
   }).join(' ')}</p>`).join('');
-  const vid = v.video && youtubeId(v.video);
+  const hero = heroOf(v);
 
   wrap.innerHTML = `
     <header class="topbar">
@@ -60,10 +70,12 @@ function renderPaper(wrap, ctx, v, issue, date) {
         <div class="tab">${DAY[weekday(date)]}요일 ${esc(v.section)}</div>
         <h1>${esc(v.emoji)} ${esc(v.title)}</h1>
         <div class="body">${bodyHtml}</div>
+        <div id="book-link"></div>
       </article>
       <aside class="side">
-        <figure class="hero">${vid
-          ? `<button type="button" class="thumb" id="play" aria-label="영상 보기"><img src="https://i.ytimg.com/vi/${vid}/hqdefault.jpg" alt=""><span class="play" aria-hidden="true">▶</span></button><figcaption>영상이 끝나면 뒷면으로 넘어가요.</figcaption>`
+        <figure class="hero">${hero.kind === 'video'
+          ? `<button type="button" class="thumb" id="play" aria-label="영상 보기"><img src="https://i.ytimg.com/vi/${hero.id}/hqdefault.jpg" alt=""><span class="play" aria-hidden="true">▶</span></button><figcaption>영상이 끝나면 뒷면으로 넘어가요.</figcaption>`
+          : hero.kind === 'image' ? photoHtml(hero)
           : `<div class="emoji-hero" aria-hidden="true">${esc(v.emoji)}</div>`}</figure>
         <section class="sheet word">
           <div class="row" style="justify-content:space-between"><h2>오늘의 단어</h2>${sayBtn(`${v.word.term}. ${v.word.meaning}`)}</div>
@@ -87,6 +99,7 @@ function renderPaper(wrap, ctx, v, issue, date) {
     </section>`;
   const $ = s => wrap.querySelector(s), $$ = s => [...wrap.querySelectorAll(s)];
   $('#home').onclick = () => ctx.go('#/');
+  if (v.section === '책' && v.book) bookLink($('#book-link'), v.book);
 
   // 앞면·뒷면 넘기기 (한 번 그린 것을 숨겼다 보였다 해서 쓴 내용이 남는다)
   function flip(face) {

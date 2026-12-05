@@ -1,5 +1,6 @@
 // 날짜별 신문 고르기. 그날 신문이 없으면 비축 주제, 그것도 없으면 null(쉬는 날).
 import { weekday } from './dates.js';
+import { youtubeId } from '../ui/media.js';
 
 export const SECTION_OF_DAY = { 1: ['뉴스'], 2: ['속담', '책', '위인'], 3: ['과학'], 4: ['뉴스'], 5: ['마음돌봄'] };   // 화요일은 속담·책·위인을 돌아가며 (2단계 4.3)
 
@@ -13,9 +14,17 @@ export function issueFor(date, index) {
 }
 
 export function levelView(issue, level) {
-  const { section, title, emoji, video, word } = issue;
+  const { section, title, emoji, video, word, book = null, image = null } = issue;
   const { body, quiz, activities } = issue.levels[level];
-  return { section, title, emoji, video, word, body, quiz, activities };
+  return { section, title, emoji, video, word, book, image, body, quiz, activities };
+}
+
+// 대표 그림: 영상 썸네일 → 사진 → 이모지 (2단계 4.6)
+export function heroOf(v) {
+  const id = v.video && youtubeId(v.video);
+  if (id) return { kind: 'video', id };
+  if (v.image) return { kind: 'image', ...v.image };
+  return { kind: 'emoji', emoji: v.emoji };
 }
 
 // 신문 파일 가져오기 (브라우저용)
