@@ -4,7 +4,7 @@
 // 가져온 웹 페이지에 숨은 지시로 앱 코드가 바뀌어 아이 태블릿에 배포되는 일을 막기 위해서다.
 import { execFileSync } from 'node:child_process';
 
-const ALLOWED = /^(site\/content\/index\.json|site\/content\/(issues|spares)\/[A-Za-z0-9-]+\.json|tools\/topics\.json)$/;
+const ALLOWED = /^(site\/content\/index\.json|site\/content\/(issues|spares)\/[A-Za-z0-9-]+\.json|site\/content\/problems\/\d{4}-\d{2}-\d{2}\.json|tools\/topics\.json)$/;
 const git = (...a) => execFileSync('git', a).toString();
 
 const sha = process.argv[2] ?? '';

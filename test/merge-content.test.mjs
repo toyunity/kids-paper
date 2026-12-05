@@ -33,12 +33,23 @@ test('신문 파일만 바꾼 브랜치는 main에 합침', () => {
   assert.equal(r.git('show', 'HEAD:site/js/main.js'), 'app');
 });
 
+test('교과 문제 파일은 합침', () => {
+  const r = repo(put => { put('site/content/problems/2027-01-04.json', '{}'); });
+  assert.equal(r.code, 0, r.out);
+  assert.equal(r.git('show', 'HEAD:site/content/problems/2027-01-04.json'), '{}');
+});
+
 for (const [name, change] of [
   ['앱 코드를 바꾸면', put => { put('site/content/issues/2027-01-04.json', '{}'); put('site/js/main.js', 'evil'); }],
   ['content 안에 html을 넣으면', put => { put('site/content/issues/x.html', '<script>'); }],
   ['다른 폴더의 json이면', put => { put('site/content/x/2027.json', '{}'); }],
   ['심볼릭 링크면', (put, dir) => { mkdirSync(join(dir, 'site/content/issues'), { recursive: true }); symlinkSync('/etc/hosts', join(dir, 'site/content/issues/2027-01-04.json')); }],
   ['워크플로를 바꾸면', put => { put('.github/workflows/pages.yml', 'x'); }],
+  ['추천 도서 목록을 바꾸면', put => { put('site/content/books.json', '{}'); }],
+  ['책장 책을 바꾸면', put => { put('site/content/library/x.json', '{}'); }],
+  ['교육과정 계획을 바꾸면', put => { put('tools/curriculum.json', '{}'); }],
+  ['문제 폴더에 html을 넣으면', put => { put('site/content/problems/x.html', '<script>'); }],
+  ['문제 파일 이름이 날짜가 아니면', put => { put('site/content/problems/latest.json', '{}'); }],
 ]) {
   test(`${name} 아무것도 합치지 않음`, () => {
     const r = repo(change);
