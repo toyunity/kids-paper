@@ -60,3 +60,18 @@ input, select, textarea { font: inherit; font-size: 20px; min-height: 56px; padd
 .screen-name { padding: 28px; }
 
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+.save-error { position: sticky; top: 0; z-index: 10; padding: 12px 20px; background: var(--stamp); color: #fff; font: 20px var(--display); text-align: center; }
+.stack { display: grid; gap: 16px; max-width: 640px; }
+.row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.choice { display: flex; gap: 10px; flex-wrap: wrap; }
+.choice input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.choice label { min-height: 56px; padding: 0 22px; display: inline-flex; align-items: center; border: 2px solid var(--ink); border-radius: 999px; background: var(--paper); font-family: var(--display); font-size: 21px; cursor: pointer; }
+.choice input:checked + label { background: var(--ink); color: #fff; }
+.choice input:focus-visible + label { outline: 3px solid var(--news); outline-offset: 3px; }
+.err { color: var(--stamp); font-size: 18px; min-height: 1.6em; }
+.avatar { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--news); color: #fff; font: 22px var(--display); flex: none; }
+.kid-pick { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; max-width: 900px; }
+.kid-pick button { min-height: 180px; border-radius: 4px; box-shadow: 6px 6px 0 var(--ink); flex-direction: column; gap: 12px; font: 34px var(--display); }
+.kid-pick .avatar { width: 72px; height: 72px; font-size: 34px; }
+.stack > label { display: grid; gap: 6px; font-size: 18px; }
