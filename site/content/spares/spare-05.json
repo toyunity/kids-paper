@@ -39,5 +39,6 @@
     }
   },
   "parentTalk": ["너에게 '구슬'처럼 많이 모여 있는 것은 뭐가 있을까?", "흩어져 있던 것을 모아서 멋진 것을 만들어 본 적이 있니?"],
-  "sources": []
+  "sources": [],
+  "image": {"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Recycled_glass_beads_with_a_white_thread.jpg/960px-Recycled_glass_beads_with_a_white_thread.jpg","page":"https://commons.wikimedia.org/wiki/File:Recycled_glass_beads_with_a_white_thread.jpg","credit":"Warmglow / CC BY-SA 4.0"}
 }

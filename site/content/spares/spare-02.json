@@ -39,5 +39,6 @@
     }
   },
   "parentTalk": ["겨울잠을 자고 일어난다면 가장 먼저 하고 싶은 일은 뭐야?", "우리 가족이 겨울을 준비하며 하는 일에는 무엇이 있을까?"],
-  "sources": []
+  "sources": [],
+  "image": {"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Ursus_thibetanus_3_%28Wroclaw_zoo%29.JPG/960px-Ursus_thibetanus_3_%28Wroclaw_zoo%29.JPG","page":"https://commons.wikimedia.org/wiki/File:Ursus_thibetanus_3_(Wroclaw_zoo).JPG","credit":"Guérin Nicolas / CC BY-SA 3.0"}
 }

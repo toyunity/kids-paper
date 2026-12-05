@@ -45,9 +45,10 @@
 
 ## 3-1. 사진 (모든 날, 넣지 않아도 됨)
 - 위키미디어 공용에서 그날 주제에 맞는 사진을 찾는다. 앱은 영상 썸네일 → 사진 → 이모지 순으로 대표 그림을 쓴다.
-- 공용 API로 찾는다: `curl -s 'https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=10&gsrsearch=<영어 검색어>&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=800'`
+- 공용 API로 찾는다: `curl -s 'https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=10&gsrsearch=<영어 검색어>&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=960'` (너비는 960. 800 같은 다른 너비는 400 오류가 난다)
 - 쓸 수 있는 라이선스는 `extmetadata.LicenseShortName`이 CC0, Public domain, CC BY, CC BY-SA(버전 숫자는 상관없음)인 것뿐이다. 그 밖(저작권 표시 없음, 비영리 한정, 공정 이용 등)은 쓰지 않는다.
-- 고른 사진의 `thumburl`을 내려받아 **직접 열어 본다**. 주제와 맞는지, 무섭거나 다친 모습·사람 얼굴이 크게 나온 사진이 아닌지 확인한다. 맞는 사진이 없으면 넣지 않는다(이모지가 대신함).
+- `thumburl`은 `https://thumb.wikimedia.org/…?utm_…`로 온다. 호스트를 `upload.wikimedia.org`로 바꾸고 `?` 뒤를 지운 주소를 쓴다(검사기는 `upload.wikimedia.org`만 받는다). 요청이 많으면 429가 나니 요청마다 1~2초 쉰다.
+- 고른 사진(위에서 바꾼 주소)을 내려받아 **직접 열어 본다**. 주제와 맞는지, 무섭거나 다친 모습·사람 얼굴이 크게 나온 사진이 아닌지 확인한다. 맞는 사진이 없으면 넣지 않는다(이모지가 대신함).
 - 형식: `"image": { "src": "<thumburl, upload.wikimedia.org>", "page": "<descriptionurl, commons.wikimedia.org>", "credit": "<지은이> / <라이선스 이름>" }`. 지은이는 `extmetadata.Artist`에서 태그를 뺀 글자.
 
 ## 4. 파일 형식

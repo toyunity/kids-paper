@@ -39,5 +39,6 @@
     }
   },
   "parentTalk": ["가 보고 싶은 행성이 있다면 어디이고, 왜 그럴까?", "다른 행성에서 지구를 바라본다면 어떤 모습일까?"],
-  "sources": []
+  "sources": [],
+  "image": {"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Solar_system.jpg/960px-Solar_system.jpg","page":"https://commons.wikimedia.org/wiki/File:Solar_system.jpg","credit":"NASA/JPL / Public domain"}
 }

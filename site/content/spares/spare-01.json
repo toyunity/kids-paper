@@ -39,5 +39,6 @@
     }
   },
   "parentTalk": ["펭귄의 비밀 가운데 사람에게도 있으면 좋겠다고 생각한 건 무엇이야?", "추운 날 우리 가족이 서로를 따뜻하게 해 주는 방법에는 뭐가 있을까?"],
-  "sources": []
+  "sources": [],
+  "image": {"src":"https://upload.wikimedia.org/wikipedia/commons/a/a3/Aptenodytes_forsteri_-Snow_Hill_Island%2C_Antarctica_-adults_and_juvenile-8.jpg","page":"https://commons.wikimedia.org/wiki/File:Aptenodytes_forsteri_-Snow_Hill_Island,_Antarctica_-adults_and_juvenile-8.jpg","credit":"Ian Duffy / CC BY 2.0"}
 }

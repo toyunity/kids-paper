@@ -39,5 +39,6 @@
     }
   },
   "parentTalk": ["눈이 오면 우리 함께 무엇을 자세히 관찰해 볼까?", "눈송이가 말을 할 수 있다면 어떤 이야기를 들려줄까?"],
-  "sources": []
+  "sources": [],
+  "image": {"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Snowflake_macro_photography_1.jpg/960px-Snowflake_macro_photography_1.jpg","page":"https://commons.wikimedia.org/wiki/File:Snowflake_macro_photography_1.jpg","credit":"Alexey Kljatov / CC BY-SA 4.0"}
 }
