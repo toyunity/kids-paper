@@ -3,6 +3,7 @@ import { makeRng, pickTimesFact, recordTimes, isMastered, sessionPlan, updateLev
 import { doneTask } from '../logic/stamps.js';
 import { todayStr } from '../logic/dates.js';
 import { esc } from '../ui/dom.js';
+import { enqueueDay } from '../sync.js';
 
 const TITLE = { times: '구구단', muldiv: '곱셈 나눗셈', calc: '셈하기' };
 const TIMES_MS = 3 * 60 * 1000;
@@ -128,7 +129,8 @@ export function render(el, ctx) {
     else if (kind === 'muldiv') drills = updateLevels(drills, { mul: mulOk / 10, div: divOk / 5 });
     else drills = updateLevels(drills, { calc: correct / Math.max(1, total) });
     const kidRec = doneTask({ ...rec, drills }, ctx.params.date ?? todayStr(), kind, { correct, total }, new Date().toISOString());
-    await ctx.save({ ...ctx.state, records: { ...ctx.state.records, [kid.id]: kidRec } });
+    const date = ctx.params.date ?? todayStr();
+    await ctx.save(enqueueDay({ ...ctx.state, records: { ...ctx.state.records, [kid.id]: kidRec } }, kid.id, date));
     const stars = kind === 'times' ? `<div class="stars">${[2, 3, 4, 5, 6, 7, 8, 9].map(d =>
       `<span class="${isMastered(stats, d) ? 'got' : ''}">${d}단 ${isMastered(stats, d) ? '★' : '☆'}</span>`).join('')}</div>
       <p class="small">★은 9문제를 모두 3초 안에 맞힌 단이에요.</p>` : '';

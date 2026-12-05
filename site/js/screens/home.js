@@ -18,6 +18,9 @@ const TASK = {
   recorder: ['🎵', '리코더', '5분 연습'], reading: ['📚', '책 읽기', '읽은 책 적기'], review: ['📝', '복습 퀴즈', '이번 주 신문'],
 };
 const BOARD = 20;   // 도장판 한 장의 칸 수
+// 동기화 점: 빨강=가족 코드 문제, 회색=올릴 것 남음, 초록=다 올림
+const syncDot = st => (st.sync?.status === 'bad-code' ? ['bad', '부모님께 알려 주세요'] : st.queue.length ? ['wait', `올릴 것 ${st.queue.length}개`] : ['ok', '다 올렸어요']);
+const dotHtml = st => { const [cls, label] = syncDot(st); return `<i class="${cls}" aria-hidden="true"></i><span class="${cls === 'bad' ? '' : 'sr-only'}">${label}</span>`; };
 
 const dateLabel = d => { const [, m, day] = d.split('-').map(Number); return `${m}월 ${day}일 ${DAY[weekday(d)]}요일`; };
 const hrefOf = (t, d, today) => {
@@ -74,6 +77,7 @@ export async function render(el, ctx) {
       <div class="row">${OWL}<span class="j" style="font-size:32px">${esc(state.appName)}</span></div>
       <div class="j" style="font-size:26px">${dateLabel(today)}</div>
       <div class="row">
+        <span class="sync-dot" id="sync" role="status">${dotHtml(ctx.state)}</span>
         <a class="btn kid-switch" href="#/kids"><span class="avatar j">${esc(kid.name[0])}</span><span class="j" style="font-size:22px">${esc(kid.name)}</span><span class="small">바꾸기</span></a>
         <a class="btn round" href="#/parent" aria-label="부모님 메뉴">${LOCK}</a>
       </div>
@@ -106,6 +110,9 @@ export async function render(el, ctx) {
           : `<button type="button" class="stamp-btn" disabled>${stamped(today) ? '오늘 도장 받았어요' : '할 일을 다 하면 도장을 받아요'}</button>`}
       </aside>
     </div>`;
+
+  const onSync = () => { if (!wrap.isConnected) return removeEventListener('synced', onSync); wrap.querySelector('#sync').innerHTML = dotHtml(ctx.state); };
+  addEventListener('synced', onSync);
 
   // 문제집: [다 했어요] → 부모님 확인 대기. 쪽수(doneTo)는 부모님이 확인할 때 반영한다.
   wrap.addEventListener('click', async e => {

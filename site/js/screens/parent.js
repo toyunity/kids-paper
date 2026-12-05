@@ -7,7 +7,7 @@ import { todayStr, weekday, addDays } from '../logic/dates.js';
 import { exportBackup, importBackup } from '../logic/backup.js';
 import { NOTE_LABEL } from '../logic/extras.js';
 import { getMedia } from '../store.js';
-import { flushNow, enqueueState, enqueueDay } from '../sync.js';
+import { flushNow, enqueueState, enqueueDay, restoreFromDrive } from '../sync.js';
 import { resetPenSeen } from '../ui/pad.js';
 import { rewardEditor } from '../ui/rewards.js';
 import { esc } from '../ui/dom.js';
@@ -167,7 +167,7 @@ async function dayTab(box, ctx, redraw) {
     if (!(await ctx.save(st))) return;
     view.justStamped = true;
     redraw();
-    ctx.save(await flushNow(ctx.state));
+    flushNow();   // 최신 상태에서 올리고, 올린 항목만 뺀다
   };
   fillMedia(box);
 }
@@ -265,7 +265,9 @@ function deviceTab(box, ctx, redraw) {
       <div class="row"><button type="button" class="primary" id="export">백업 보내기</button>
         <label class="btn">백업 가져오기<input type="file" id="import" accept="application/json,.json" hidden></label></div>
       <div id="import-confirm"></div>
-      <p class="small">드라이브에 올릴 것 ${st.queue.length}개 남음${st.syncError ? ` · 마지막 오류: ${esc(st.syncError)}` : ''}</p>
+      <p class="small" id="sync-line">드라이브에 올릴 것 ${st.queue.length}개 남음${st.sync?.at ? ` · 마지막 시도 ${new Date(st.sync.at).toLocaleString('ko-KR')}` : ''}${st.sync?.error ? ` · 오류: ${esc(st.sync.error)}` : ''}</p>
+      <div class="row"><button type="button" id="flush">지금 올리기</button></div>
+      <div class="row"><label>드라이브에서 복원할 아이 <select id="restore-kid">${myKids(ctx).map(k => `<option value="${esc(k.id)}">${esc(k.name)}</option>`).join('')}</select></label><button type="button" id="restore">드라이브에서 복원</button></div>
     </section>
     <section class="sheet stack" style="max-width:820px"><h2>기기</h2>
       <label>앱 이름 <input id="app-name" value="${esc(st.appName)}" maxlength="20"></label>
@@ -290,6 +292,17 @@ function deviceTab(box, ctx, redraw) {
     c.innerHTML = `<div class="note stack" style="max-width:none"><p>이 기기의 기록을 백업 파일 내용으로 바꿔요. 아이 ${r.state.kids.map(k => esc(k.name)).join(', ')}.</p>
       <div class="row"><button type="button" class="stamp-btn" id="do-import">바꾸기</button><button type="button" id="cancel-import">그만두기</button></div></div>`;
     $('#cancel-import').onclick = () => { c.innerHTML = ''; e.target.value = ''; };
+    $('#do-import').onclick = async () => { if (await ctx.save(r.state)) { view.kidId = null; redraw(); } };
+  };
+  $('#flush').onclick = async () => { $('#flush').disabled = true; await flushNow(); redraw(); };
+  $('#restore').onclick = async () => {
+    const c = $('#import-confirm');
+    let r;
+    try { r = await restoreFromDrive(ctx.state, $('#restore-kid').value); } catch { r = { ok: false, error: 'offline' }; }
+    if (!r.ok) return void (c.innerHTML = `<p class="err">드라이브에서 가져오지 못했어요 (${esc(r.error)}).</p>`);
+    c.innerHTML = `<div class="note stack" style="max-width:none"><p>이 기기의 기록을 드라이브 내용으로 바꿔요. 아이 ${r.state.kids.map(k => esc(k.name)).join(', ')}.</p>
+      <div class="row"><button type="button" class="stamp-btn" id="do-import">바꾸기</button><button type="button" id="cancel-import">그만두기</button></div></div>`;
+    $('#cancel-import').onclick = () => { c.innerHTML = ''; };
     $('#do-import').onclick = async () => { if (await ctx.save(r.state)) { view.kidId = null; redraw(); } };
   };
   $('#save-name').onclick = async () => {

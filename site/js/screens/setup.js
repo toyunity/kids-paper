@@ -2,6 +2,7 @@
 import { parseSetup, addKid, hashPin, NAME_RE, LEVEL_LABEL } from '../logic/state.js';
 import { esc } from '../ui/dom.js';
 import { rewardEditor } from '../ui/rewards.js';
+import { enqueueState } from '../sync.js';
 
 const LINK_ERR = {
   'bad-relay': '중계 주소가 https로 시작하지 않아요.',
@@ -77,7 +78,7 @@ function kidsStep(el, ctx) {
     if (!NAME_RE.test(name)) return void (err.textContent = '이름은 한글, 영문, 숫자로 20자까지 쓸 수 있어요.');
     if (ctx.state.kids.some(k => k.id === name)) return void (err.textContent = '이미 있는 이름이에요.');
     const next = addKid(ctx.state, { name, level });
-    await ctx.save({ ...next, deviceKids: [...next.deviceKids, name] });
+    await ctx.save(enqueueState({ ...next, deviceKids: [...next.deviceKids, name] }, name));
     rewardStep(el, ctx, name);
   };
   el.querySelector('#done').onclick = () => ctx.go('#/');

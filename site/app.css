@@ -270,3 +270,11 @@ a.tile:focus-visible { outline: 3px solid var(--news); outline-offset: 3px; }
 .book-edit { border: 2px solid var(--rule); border-radius: 10px; padding: 16px; display: grid; gap: 12px; margin: 0 0 14px; }
 .day-chk { display: inline-flex; align-items: center; gap: 4px; }
 .next-row { gap: 16px; min-height: 48px; border-bottom: 1px solid var(--grid); }
+
+/* 동기화 점 */
+.sync-dot { display: inline-flex; align-items: center; gap: 8px; font-size: 16px; color: var(--stamp); }
+.sync-dot i { width: 14px; height: 14px; border-radius: 50%; display: inline-block; }
+.sync-dot .ok { background: #2E9E5B; }
+.sync-dot .wait { background: #A3ABBD; }
+.sync-dot .bad { background: var(--stamp); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
