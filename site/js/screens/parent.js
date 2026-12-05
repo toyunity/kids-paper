@@ -1,6 +1,7 @@
 // 부모 모드 (PIN 4자리): 하루 확인과 도장, 리워드, 아이 설정, 책, 다음 주 신문, 기기·백업
 import { checkPin, LEVELS, LEVEL_LABEL, setupFromLink, addKidToDevice, renameKid, removeFromDevice } from '../logic/state.js';
 import { dayTasks } from '../logic/schedule.js';
+import { loadProblems, hasStudyOn, answerText } from '../logic/study.js';
 import { applyStamp, markRedo, weekComplete, addBonus, dayComplete, stampCount } from '../logic/stamps.js';
 import { issueFor, loadIndex, loadIssue, levelView, getJson } from '../logic/content.js';
 import { todayStr, weekday, addDays } from '../logic/dates.js';
@@ -15,7 +16,7 @@ import { esc, eul } from '../ui/dom.js';
 const DAY = ['일', '월', '화', '수', '목', '금', '토'];
 const WEEK = [1, 2, 3, 4, 5, 6, 0];
 const TABS = [['day', '하루 확인'], ['rewards', '리워드'], ['kids', '아이 설정'], ['books', '책'], ['next', '다음 주 신문'], ['device', '기기·백업']];
-const TASK_NAME = { paper: '신문', trace: '따라 쓰기', times: '구구단', muldiv: '곱셈·나눗셈', calc: '셈하기', recorder: '리코더', reading: '책 읽기', review: '복습 퀴즈' };
+const TASK_NAME = { paper: '신문', study: '교과 문제', trace: '따라 쓰기', times: '구구단', muldiv: '곱셈·나눗셈', calc: '셈하기', recorder: '리코더', reading: '책 읽기', review: '복습 퀴즈' };
 const INPUTS = [['pen', '펜'], ['keyboard', '글자'], ['voice', '말']];
 const RECORDERS = [['german', '저먼식'], ['baroque', '바로크식']];
 const FACE = { fun: '😊 재미있었어요', wow: '😮 신기했어요', meh: '😐 그저 그랬어요' };
@@ -96,10 +97,11 @@ async function dayTab(box, ctx, redraw) {
   box.innerHTML = '<p>불러오고 있어요…</p>';
   let index = null, raw = null;
   try { index = await loadIndex(); if (issueFor(date, index)) raw = await loadIssue(date, index); } catch (e) { console.warn(e); }
+  const probs = await loadProblems(date);
   const issue = raw && levelView(raw, kid.level);
   if (!box.isConnected) return;
   const rec = ctx.state.records[kid.id], day = rec.days[date] ?? { tasks: {}, redo: [] };
-  const tasks = dayTasks(kid, date, !index || !!issueFor(date, index));
+  const tasks = dayTasks(kid, date, !index || !!issueFor(date, index), hasStudyOn(probs, kid.level, date));
   const stamped = rec.stamps.some(s => s.kind === 'day' && s.date === date);
   const ready = tasks.length > 0 && dayComplete(day, tasks);
   const count = stampCount(rec), page = Math.max(0, Math.floor((count - 1) / 20)), filled = count - page * 20;
@@ -110,6 +112,7 @@ async function dayTab(box, ctx, redraw) {
     if (t === 'paper') return { text: `퀴즈 ${d.quiz?.correct}/${d.quiz?.total}`, more: (issue?.activities ?? []).map((a, i) => `<div class="ans"><span class="small">${esc(a.prompt ?? a.q ?? a.type)}</span>${actAnswer(a, d.answers?.[i])}</div>`).join('') + (d.read ? `<div class="ans"><span class="small">소리 내서 읽기</span>${answerHtml(d.read)}</div>` : '') };
     if (t === 'trace') return { text: '', more: answerHtml(d.answers) };
     if (['times', 'muldiv', 'calc'].includes(t)) return { text: `${d.correct}/${d.total}개 맞힘`, more: '' };
+    if (t === 'study') return { text: `${d.correct}/${d.total}개 맞힘`, more: (d.wrong ?? []).map(q => `<div class="ans"><span class="small">${esc(q.subject)} · 틀린 문제</span>${esc(q.q)}<span>정답: ${esc(answerText(q))}</span><span class="small">풀이: ${esc(q.explain)}</span></div>`).join('') };
     if (t === 'recorder') return { text: `${d.minutes ?? 5}분 연습`, more: '' };
     if (t === 'review') return { text: `${d.correct}/${d.total}${d.perfect ? ' 만점 (보너스)' : ''}`, more: '' };
     if (t === 'reading') return { text: '', more: rec.reading.filter(x => x.date === date).map(x => `<div class="ans"><span class="j">${esc(x.title || '제목 없음')}</span> ${x.finished ? '다 읽음' : x.pages ? `${x.pages}쪽` : ''}${x.bonus ? ' (보너스)' : ''} ${x.face ? FACE[x.face] : ''} ${x.cover ? answerHtml(x.cover) : ''} ${x.feeling ? answerHtml(x.feeling) : ''}</div>`).join('') };

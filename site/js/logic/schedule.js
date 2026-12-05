@@ -3,8 +3,8 @@ import { weekday, addDays } from './dates.js';
 
 const week = (mwf, tt, sat) => ({ 0: [], 1: mwf, 2: tt, 3: mwf, 4: tt, 5: mwf, 6: sat });
 const DEFAULTS = {
-  grade3: () => week(['paper', 'times', 'muldiv', 'recorder', 'reading'], ['paper', 'times', 'recorder', 'reading'], ['reading', 'review']),
-  grade1: () => week(['paper', 'trace', 'calc', 'reading'], ['paper', 'trace', 'calc', 'reading'], ['reading', 'review']),
+  grade3: () => week(['paper', 'study', 'times', 'muldiv', 'recorder', 'reading'], ['paper', 'study', 'times', 'recorder', 'reading'], ['reading', 'review']),
+  grade1: () => week(['paper', 'study', 'trace', 'calc', 'reading'], ['paper', 'study', 'trace', 'calc', 'reading'], ['reading', 'review']),
   preschool: () => week(['paper', 'trace', 'calc', 'reading'], ['paper', 'trace', 'calc', 'reading'], ['reading']),
 };
 export const defaultSchedule = level => DEFAULTS[level]();
@@ -27,5 +27,6 @@ export function bookPagesFor(book, date) {
   return { from: done + 1, to: Math.min(to, done + Math.ceil((to - done) / days)) };
 }
 
-// 그날 신문이 없으면(비축분도 없음) 신문과 따라 쓰기는 할 수 없으므로 빼고 센다.
-export const dayTasks = (kid, date, hasIssue) => tasksFor(kid, date).filter(t => hasIssue || (t !== 'paper' && t !== 'trace'));
+// 그날 신문이 없으면(비축분도 없음) 신문과 따라 쓰기를, 교과 문제가 없으면 study를 빼고 센다.
+export const dayTasks = (kid, date, hasIssue, hasStudy = true) => tasksFor(kid, date)
+  .filter(t => (hasIssue || (t !== 'paper' && t !== 'trace')) && (hasStudy || t !== 'study'));

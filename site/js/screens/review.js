@@ -1,5 +1,6 @@
-// 토요일 복습: 그 주 월~금 신문의 퀴즈를 다시 푼다. 만점이면 보너스 도장 후보.
+// 토요일 복습: 그 주 월~금 신문의 퀴즈와 그 주에 틀린 교과 문제를 다시 푼다. 만점이면 보너스 도장 후보.
 import { reviewItems } from '../logic/extras.js';
+import { reviewStudyItems } from '../logic/study.js';
 import { issueFor, loadIndex, getJson } from '../logic/content.js';
 import { addDays } from '../logic/dates.js';
 import { mountQuiz } from '../ui/quiz.js';
@@ -16,8 +17,9 @@ export async function render(el, ctx) {
   let items;
   try {
     const index = await loadIndex();
-    const paths = [...new Set([-5, -4, -3, -2, -1].map(k => issueFor(addDays(date, k), index)?.path).filter(Boolean))];
-    items = reviewItems(await Promise.all(paths.map(getJson)), ctx.kid.level);
+    const days = [-5, -4, -3, -2, -1].map(k => addDays(date, k));
+    const paths = [...new Set(days.map(d => issueFor(d, index)?.path).filter(Boolean))];
+    items = [...reviewItems(await Promise.all(paths.map(getJson)), ctx.kid.level), ...reviewStudyItems(ctx.state.records[ctx.kid.id], days)];
   } catch (e) {
     console.error(e);
     return void (page.innerHTML = '<p>신문을 가져오지 못했어요. 인터넷이 되는지 확인하고 다시 열어 주세요.</p>');
@@ -31,13 +33,13 @@ export async function render(el, ctx) {
       qi.querySelector(`[data-v="${q.type === 'ox' ? (q.answer ? 1 : 0) : q.answer}"]`)?.classList.add('right');
       const hint = qi.querySelector('.hint-box');
       hint.hidden = false;
-      hint.innerHTML = `<span>근거 문장: <mark>${esc(q.evidence)}</mark></span>`;
+      hint.innerHTML = q.evidence ? `<span>근거 문장: <mark>${esc(q.evidence)}</mark></span>` : `<span>풀이: ${esc(q.explain)}</span>`;
     },
     onGraded: async ({ correct, total }) => {
       const perfect = correct === total;
       const ok = await complete(ctx, date, 'review', { correct, total, perfect });
       page.querySelector('#msg').textContent = !ok ? '저장하지 못했어요. 부모님께 알려 주세요.'
-        : perfect ? '만점! 부모님께 보너스 도장을 받을 수 있어요.' : '잘했어요! 틀린 문제는 근거 문장을 다시 읽어 봐요.';
+        : perfect ? '만점! 부모님께 보너스 도장을 받을 수 있어요.' : '잘했어요! 틀린 문제는 근거 문장이나 풀이를 다시 읽어 봐요.';
     },
   });
   wireSay(wrap);

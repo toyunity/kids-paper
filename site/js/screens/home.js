@@ -3,6 +3,7 @@ import { dayTasks, openDates, bookPagesFor } from '../logic/schedule.js';
 import { dayComplete, stampCount, nextReward, rewardsDue, doneTask } from '../logic/stamps.js';
 import { issueFor, loadIndex, loadIssue, levelView, heroOf } from '../logic/content.js';
 import { todayStr, weekday } from '../logic/dates.js';
+import { mondayOf, loadProblems, hasStudyOn } from '../logic/study.js';
 import { splitSentences } from '../ui/media.js';
 import { esc, photoHtml } from '../ui/dom.js';
 import { enqueueDay } from '../sync.js';
@@ -13,7 +14,7 @@ const LOCK = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke
 const CHECK = '<svg class="tick" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#D93A2B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="다 했어요"><path d="M4 13l5 5L20 6"/></svg>';
 const STAMP = '<svg width="58" height="58" viewBox="0 0 58 58" aria-hidden="true"><circle cx="29" cy="29" r="26.5" fill="none" stroke="#D93A2B" stroke-width="3"/><circle cx="29" cy="29" r="22" fill="none" stroke="#D93A2B" stroke-width="1.2"/><text x="29" y="27" text-anchor="middle" font-family="Jua" font-size="15" fill="#D93A2B">참 잘</text><text x="29" y="41" text-anchor="middle" font-family="Jua" font-size="13" fill="#D93A2B">했어요</text></svg>';
 const TASK = {
-  paper: ['📰', '신문', '읽고 활동하기'], trace: ['✏️', '따라 쓰기', '오늘의 단어'],
+  paper: ['📰', '신문', '읽고 활동하기'], study: ['🧠', '교과 문제', '10문제'], trace: ['✏️', '따라 쓰기', '오늘의 단어'],
   times: ['✖️', '구구단', '3분 도전'], muldiv: ['➗', '곱셈·나눗셈', '15문제'], calc: ['➕', '셈하기', '10문제'],
   recorder: ['🎵', '리코더', '5분 연습'], reading: ['📚', '책 읽기', '읽은 책 적기'], review: ['📝', '복습 퀴즈', '이번 주 신문'],
 };
@@ -25,7 +26,7 @@ const dotHtml = st => { const [cls, label] = syncDot(st); return `<i class="${cl
 const dateLabel = d => { const [, m, day] = d.split('-').map(Number); return `${m}월 ${day}일 ${DAY[weekday(d)]}요일`; };
 const hrefOf = (t, d, today) => {
   const q = d === today ? '' : `?date=${d}`;
-  return { paper: `#/paper/${d}`, trace: `#/paper/${d}?only=trace`, review: `#/review/${d}`, reading: `#/reading${q}`, recorder: `#/recorder${q}` }[t] ?? `#/drill/${t}${q}`;
+  return { paper: `#/paper/${d}`, study: `#/study/${d}`, trace: `#/paper/${d}?only=trace`, review: `#/review/${d}`, reading: `#/reading${q}`, recorder: `#/recorder${q}` }[t] ?? `#/drill/${t}${q}`;
 };
 
 export async function render(el, ctx) {
@@ -38,9 +39,11 @@ export async function render(el, ctx) {
   for (const d of openDates(today)) {
     if (index && issueFor(d, index)) try { issues[d] = levelView(await loadIssue(d, index), kid.level); } catch (e) { console.warn(e); }
   }
+  const probs = {};   // 교과 문제 파일(주마다 하나). 시간표에 study가 없는 아이는 가져오지 않는다.
+  if (Object.values(kid.schedule).some(l => l?.includes('study'))) for (const m of new Set(openDates(today).map(mondayOf))) probs[m] = await loadProblems(m);
   if (!wrap.isConnected) return;
 
-  const tasksOf = d => dayTasks(kid, d, !index || !!issueFor(d, index));
+  const tasksOf = d => dayTasks(kid, d, !index || !!issueFor(d, index), hasStudyOn(probs[mondayOf(d)], kid.level, d));
   const stamped = d => rec.stamps.some(s => s.kind === 'day' && s.date === d);
   const isDone = (d, t) => !!rec.days[d]?.tasks?.[t]?.done;
   const [yesterday] = openDates(today);
