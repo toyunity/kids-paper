@@ -1078,5 +1078,161 @@
     ],
     "subject": "사회",
     "unit": null
+  },
+  {
+    "section": "책",
+    "topic": "강아지똥 (권정생 글, 정승각 그림)",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "국어",
+    "unit": null,
+    "book": "b1-doggy-poo"
+  },
+  {
+    "section": "책",
+    "topic": "나는 안내견이야 (표영민)",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "국어",
+    "unit": null,
+    "book": "b3-guide-dog"
+  },
+  {
+    "section": "책",
+    "topic": "만복이네 떡집 (김리리)",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "국어",
+    "unit": null,
+    "book": "b3-manbok-tteok"
+  },
+  {
+    "section": "책",
+    "topic": "도서관 고양이 (최지혜)",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "국어",
+    "unit": null,
+    "book": "b1-library-cat"
+  },
+  {
+    "section": "책",
+    "topic": "개구리와 두꺼비는 친구 (아놀드 로벨)",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "국어",
+    "unit": null,
+    "book": "b1-frog-and-toad"
+  },
+  {
+    "section": "책",
+    "topic": "그래, 책이야! (레인 스미스)",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "국어",
+    "unit": null,
+    "book": "b1-its-a-book"
+  },
+  {
+    "section": "책",
+    "topic": "대단한 참외씨 (임수정)",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "국어",
+    "unit": null,
+    "book": "b1-great-melon-seed"
+  },
+  {
+    "section": "책",
+    "topic": "허허 할아버지 (전지은)",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "국어",
+    "unit": null,
+    "book": "b3-heoheo-grandpa"
+  },
+  {
+    "section": "책",
+    "topic": "넉 점 반 (윤석중 글, 이영경 그림)",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "국어",
+    "unit": null,
+    "book": "b1-four-thirty"
+  },
+  {
+    "section": "책",
+    "topic": "우리 집이 더 높아! (지안나 마리노)",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "국어",
+    "unit": null,
+    "book": "b3-our-house-higher"
+  },
+  {
+    "section": "책",
+    "topic": "무슨 소리지? (장준영)",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "국어",
+    "unit": null,
+    "book": "b3-what-sound"
+  },
+  {
+    "section": "책",
+    "topic": "이가 빠지면 지붕 위로 던져요 (셀비 빌러)",
+    "used": null,
+    "levels": [
+      "grade3",
+      "grade1",
+      "preschool"
+    ],
+    "subject": "국어",
+    "unit": null,
+    "book": "b1-throw-tooth-roof"
   }
 ]
