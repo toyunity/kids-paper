@@ -6,6 +6,7 @@ const SCREENS = {
   setup: () => import('./screens/setup.js'),
   kids: () => import('./screens/kids.js'),
   drill: () => import('./screens/drill.js'),
+  paper: () => import('./screens/paper.js'),
 };
 
 let state;

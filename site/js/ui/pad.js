@@ -78,6 +78,7 @@ export function createPad(container, { traceText, height = 360 } = {}) {
     clear() { strokes = []; redraw(); },
     isEmpty: () => strokes.length === 0,
     toBlob() {
+      if (!canvas.width) resize();   // 숨겨져 있다가 막 보인 경우 크기부터 맞춘다
       const out = document.createElement('canvas');
       out.width = canvas.width; out.height = canvas.height;
       const o = out.getContext('2d');

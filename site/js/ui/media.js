@@ -91,7 +91,7 @@ export function mountVideo(el, url, { onEnded } = {}) {
     if (gone) return;
     player = new YT.Player(box, {
       host: 'https://www.youtube-nocookie.com', videoId: id, width: '100%', height: '100%',
-      playerVars: { rel: 0, playsinline: 1, modestbranding: 1, iv_load_policy: 3 },
+      playerVars: { rel: 0, playsinline: 1, autoplay: 1, modestbranding: 1, iv_load_policy: 3 },
       events: { onStateChange: e => { if (e.data === YT.PlayerState.ENDED) { api.destroy(); onEnded?.(); } } },
     });
   });

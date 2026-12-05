@@ -8,4 +8,5 @@ test('parseRoute', () => {
   assert.deepEqual(parseRoute('#/setup?relay=https%3A%2F%2Fx&family=%EC%9A%B0&code=abc'),
     { name: 'setup', params: { relay: 'https://x', family: '우', code: 'abc' } });
   assert.deepEqual(parseRoute('#/nope'), { name: 'home', params: {} });
+  assert.deepEqual(parseRoute('#/paper/2027-01-11?only=trace'), { name: 'paper', params: { date: '2027-01-11', only: 'trace' } });
 });
