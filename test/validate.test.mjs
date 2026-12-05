@@ -86,7 +86,7 @@ test('validateAll: 문제·도서·책장·교육과정 파일까지 검사', ()
   w('curriculum.json', cur());
   w('problems/2026-12-07.json', good());
   w('problems/2026-12-14.json', { ...good(), week: '2026-12-14' });
-  w('books.json', { books: [book('b-1', { library: 'l-1' }), book('b-2', { library: 'l-9' })] });
+  w('books.json', { books: [book('b-1', { title: '세종대왕', library: 'l-1' }), book('b-2', { library: 'l-9' }), book('b-3', { title: '세종', library: 'l-1' })] });
   w('library/index.json', { books: [{ id: 'l-1', title: '세종대왕', author: '다시 씀', kind: '위인전', levels: ['grade3'], pages: 3 }] });
   w('library/l-1.json', lib());
   w('library/l-2.json', lib({ id: 'l-2' }));
@@ -95,5 +95,6 @@ test('validateAll: 문제·도서·책장·교육과정 파일까지 검사', ()
   assert.ok(errs.some(e => e.includes('l-9')), errs.join('\n'));                      // 도서가 가리키는 책장 책이 없음
   assert.ok(errs.some(e => e.includes('library/l-2.json이 목록에 없음')), errs.join('\n'));
   assert.ok(errs.some(e => e.includes('l-1') && e.includes('pages')), errs.join('\n'));   // 목록은 3쪽, 실제는 2쪽
-  assert.equal(errs.length, 4, errs.join('\n'));
+  assert.ok(errs.some(e => e.includes('b-3') && e.includes('제목')), errs.join('\n'));   // 다 읽은 책 ✔·보너스가 제목으로 맞추므로 같아야 함
+  assert.equal(errs.length, 5, errs.join('\n'));
 });

@@ -291,7 +291,12 @@ export function validateAll(root = 'site/content', curPath = 'tools/curriculum.j
       if (JSON.stringify(book.levels) !== JSON.stringify(e.levels)) errs.push(`library/index.json: ${e.id}의 levels가 책 파일과 다름`);
       if (e.pages !== pageCount(book)) errs.push(`library/index.json: ${e.id}의 pages ${e.pages}, 실제 ${pageCount(book)}쪽`);
     }
-    for (const b of books?.books ?? []) if (b?.library != null && !ids.includes(b.library)) errs.push(`books.json: ${b.id}의 library ${b.library}이 책장에 없음`);
+    for (const b of books?.books ?? []) {
+      if (b?.library == null) continue;
+      const e = entries.find(x => x?.id === b.library);
+      if (!e) errs.push(`books.json: ${b.id}의 library ${b.library}이 책장에 없음`);
+      else if (e.title !== b.title) errs.push(`books.json: ${b.id}의 제목이 책장 책(${e.title})과 다름 — 다 읽은 책 표시가 제목으로 맞춤`);
+    }
   } else for (const b of books?.books ?? []) if (b?.library != null) errs.push(`books.json: ${b.id}의 library ${b.library}이 책장에 없음`);
   return errs;
 }
