@@ -8,7 +8,7 @@ import { weekday } from '../site/js/logic/dates.js';
 export const BANNED = ['살해', '살인', '사망자', '시신', '폭행', '총격', '전쟁', '테러', '자살', '성범죄', '마약', '학대', '납치'];
 const SECTIONS = ['뉴스', '속담', '과학', '마음돌봄'];
 const RULES = {
-  grade3: { quiz: [3, 3], acts: [2, 2] },
+  grade3: { quiz: [4, 4], acts: [2, 2], chars: [900, 1200], kinds: { fact: 2, word: 1, think: 1 } },   // 실물 신문 수준 (2단계 4.10)
   grade1: { quiz: [2, 2], acts: [1, 1], sentences: [3, 5] },
   preschool: { quiz: [1, 2], acts: [1, 1], sentences: [2, 3] },
 };
@@ -57,7 +57,7 @@ export function validateIssue(issue) {
     const L = issue.levels?.[level], at = `levels.${level}`;
     if (!L) { errs.push(`${at}: 없음`); continue; }
     if (!str(L.body)) { errs.push(`${at}.body: 없음`); continue; }
-    if (level === 'grade3' && !inRange(L.body.length, [600, 800])) errs.push(`${at}.body: 600~800자여야 함 (지금 ${L.body.length}자)`);
+    if (rule.chars && !inRange(L.body.length, rule.chars)) errs.push(`${at}.body: ${rule.chars.join('~')}자여야 함 (지금 ${L.body.length}자)`);
     if (rule.sentences && !inRange(sentences(L.body), rule.sentences)) errs.push(`${at}.body: ${rule.sentences.join('~')}문장이어야 함 (지금 ${sentences(L.body)}문장)`);
     const quiz = Array.isArray(L.quiz) ? L.quiz : [], acts = Array.isArray(L.activities) ? L.activities : [];
     if (!inRange(quiz.length, rule.quiz)) errs.push(`${at}.quiz: ${rule.quiz.join('~')}개여야 함`);
@@ -66,6 +66,11 @@ export function validateIssue(issue) {
     if (!inRange(acts.length, rule.acts)) errs.push(`${at}.activities: ${rule.acts.join('~')}개여야 함`);
     acts.forEach((a, i) => { if (!ACT[a?.type]?.(a)) errs.push(`${at}.activities[${i}]: 형식이 맞지 않음 (${a?.type})`); });
     if (level === 'preschool' && acts.some(a => !['draw', 'pick', 'write'].includes(a.type))) errs.push(`${at}.activities: 유아는 draw, pick, write만`);
+    if (rule.kinds) {
+      const n = k => quiz.filter(q => q?.kind === k).length;
+      if (Object.entries(rule.kinds).some(([k, c]) => n(k) !== c) || quiz.some(q => !(q?.kind in rule.kinds))) errs.push(`${at}.quiz: kind는 fact 2, word 1, think 1이어야 함`);
+      if (!acts.some(a => a?.type === 'write' || a?.type === 'opinion')) errs.push(`${at}.activities: write나 opinion이 하나 이상 있어야 함`);
+    }
   }
   if (w.term && !issue.levels?.grade3?.body?.includes(w.term)) errs.push('word.term: 3학년 본문에 없음');
   if (!Array.isArray(issue.parentTalk) || !issue.parentTalk.some(str)) errs.push('parentTalk: 1개 이상 필요');

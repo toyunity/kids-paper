@@ -16,6 +16,16 @@ test('검사기', () => {
   assert.ok(mut(c => c.levels.grade3.body = '짧아요.').some(e => e.includes('grade3.body')));
   assert.ok(mut(c => c.video = 'https://evil.example/v').some(e => e.includes('video')));
 });
+test('3학년: 실물 신문 수준 (900~1200자, 퀴즈 4개 fact·word·think, 쓰기 활동)', () => {
+  const g3 = ok.levels.grade3;
+  assert.ok(mut(c => c.levels.grade3.body = g3.body.slice(0, 850)).some(e => e.includes('grade3.body')));
+  assert.ok(mut(c => c.levels.grade3.body = g3.body + g3.body).some(e => e.includes('grade3.body')));
+  assert.ok(mut(c => c.levels.grade3.quiz.pop()).some(e => e.includes('grade3.quiz')));
+  assert.ok(mut(c => c.levels.grade3.quiz[2].kind = 'fact').some(e => e.includes('kind')));
+  assert.ok(mut(c => delete c.levels.grade3.quiz[3].kind).some(e => e.includes('kind')));
+  assert.ok(mut(c => c.levels.grade3.activities = [{ type: 'draw', prompt: '그려요', panels: 1 }, { type: 'balance', pairs: [['가', '나']] }]).some(e => e.includes('write')));
+  assert.deepEqual(mut(c => c.levels.grade3.activities[1] = { type: 'imagine', prompt: '상상해요', items: ['가'] }), []);   // opinion 하나면 됨
+});
 test('날짜별 고르기 (Review Focus 3)', () => {
   const idx = { issues: ['2027-01-11'], spares: ['spare-01', 'spare-02'] };
   assert.deepEqual(issueFor('2027-01-11', idx), { path: 'content/issues/2027-01-11.json' });
