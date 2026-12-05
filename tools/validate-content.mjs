@@ -53,6 +53,13 @@ export function validateIssue(issue) {
   if (issue.video != null && !/^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//.test(issue.video)) errs.push('video: youtube 주소가 아님');
   const w = issue.word ?? {};
   for (const k of ['term', 'meaning', 'example', 'exampleEasy']) if (!str(w[k])) errs.push(`word.${k}: 없음`);
+  if (w.hanja != null) {   // 한자어면 글자마다 { char: 한자 한 자, hun: 뜻, eum: 이 단어에서의 음, eumBase?: 두음법칙 전 음 }
+    const h = Array.isArray(w.hanja) ? w.hanja : [];
+    const syl = s => typeof s === 'string' && /^[가-힣]$/.test(s);
+    const okEach = h.length > 0 && h.every(x => /^\p{Script=Han}$/u.test(x?.char ?? '') && str(x.hun) && syl(x.eum) && (x.eumBase == null || syl(x.eumBase)));
+    if (!okEach) errs.push('word.hanja: 글자마다 char(한자 한 자), hun(뜻), eum(음 한 글자)이 필요');
+    else if (h.map(x => x.eum).join('') !== w.term) errs.push(`word.hanja: 음을 이으면 '${h.map(x => x.eum).join('')}'인데 단어는 '${w.term}'`);
+  }
   for (const [level, rule] of Object.entries(RULES)) {
     const L = issue.levels?.[level], at = `levels.${level}`;
     if (!L) { errs.push(`${at}: 없음`); continue; }

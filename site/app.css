@@ -148,6 +148,8 @@ input, select, textarea { font: inherit; font-size: 20px; min-height: 56px; padd
 .emoji-hero { aspect-ratio: 16 / 9; display: grid; place-items: center; font-size: 120px; border: 2px solid var(--ink); border-radius: 4px; background: var(--marker-soft); }
 .word { display: grid; gap: 10px; padding: 20px 22px; }
 .word h2 { font-size: 22px; }
+.hanja { font-family: 'Noto Serif KR', 'Apple SD Gothic Neo', serif; font-size: 34px; background: none; }
+.hanja-gloss { font-family: 'Noto Serif KR', 'Apple SD Gothic Neo', serif; font-size: 18px; color: var(--ink); margin: 0; }
 .word-term { font-size: 44px; line-height: 1; width: max-content; padding: 0 4px; background: linear-gradient(transparent 55%, var(--marker) 55%); }
 .say { min-width: 48px; min-height: 48px; padding: 0; border-radius: 50%; font-size: 20px; vertical-align: middle; }
 .quiz, .act { display: grid; gap: 16px; padding: 22px 24px; }

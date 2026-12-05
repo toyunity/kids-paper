@@ -1,5 +1,5 @@
 // 신문 화면: 앞면(읽기) → 뒷면(퀴즈, 활동) → 다 했어요. ?only=trace면 오늘의 단어 따라 쓰기만.
-import { loadIssue, levelView } from '../logic/content.js';
+import { loadIssue, levelView, hanjaOf } from '../logic/content.js';
 import { highlightSegments, evidenceIndex, mediaName } from '../logic/paper.js';
 import { weekday } from '../logic/dates.js';
 import { LEVEL_LABEL } from '../logic/state.js';
@@ -41,6 +41,7 @@ function renderTrace(wrap, ctx, v, issue, date) {
 
 function renderPaper(wrap, ctx, v, issue, date) {
   const kid = ctx.kid, level = kid.level, easy = level !== 'grade3';
+  const hj = easy ? null : hanjaOf(issue.word);   // 한자 풀이는 3학년만 (2단계 4.11)
   const sentences = [];
   const bodyHtml = v.body.split('\n').filter(p => p.trim()).map(p => `<p>${splitSentences(p).map(s => {
     const i = sentences.push(s) - 1;
@@ -66,7 +67,8 @@ function renderPaper(wrap, ctx, v, issue, date) {
           : `<div class="emoji-hero" aria-hidden="true">${esc(v.emoji)}</div>`}</figure>
         <section class="sheet word">
           <div class="row" style="justify-content:space-between"><h2>오늘의 단어</h2>${sayBtn(`${v.word.term}. ${v.word.meaning}`)}</div>
-          <div class="word-term j">${esc(v.word.term)}</div>
+          <div class="word-term j">${esc(v.word.term)}${hj ? ` <span class="hanja">${esc(hj.text)}</span>` : ''}</div>
+          ${hj ? `<p class="hanja-gloss">${esc(hj.gloss)}</p>` : ''}
           <p>${esc(v.word.meaning)}</p>
           <p class="small">예) ${esc(easy ? v.word.exampleEasy : v.word.example)}</p>
         </section>

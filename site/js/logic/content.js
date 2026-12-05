@@ -29,3 +29,10 @@ export async function loadIssue(date, index) {
   const hit = issueFor(date, index ?? await loadIndex());
   return hit && getJson(hit.path);
 }
+
+// 오늘의 단어 한자 풀이: [{char:'累',hun:'여러',eum:'누',eumBase:'루'},{char:'積',hun:'쌓을',eum:'적'}] → { text: '累積', gloss: '累 여러 루(누) · 積 쌓을 적' }
+export function hanjaOf(word) {
+  const h = word?.hanja;
+  if (!Array.isArray(h) || !h.length) return null;
+  return { text: h.map(x => x.char).join(''), gloss: h.map(x => `${x.char} ${x.hun} ${x.eumBase ? `${x.eumBase}(${x.eum})` : x.eum}`).join(' · ') };
+}

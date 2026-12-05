@@ -1,7 +1,7 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { validateIssue } from '../tools/validate-content.mjs';
-import { issueFor, levelView } from '../site/js/logic/content.js';
+import { issueFor, levelView, hanjaOf } from '../site/js/logic/content.js';
 
 const ok = JSON.parse(readFileSync('test/fixtures/issue-ok.json', 'utf8'));
 const mut = f => { const c = structuredClone(ok); f(c); return validateIssue(c); };
@@ -25,6 +25,25 @@ test('3학년: 실물 신문 수준 (900~1200자, 퀴즈 4개 fact·word·think,
   assert.ok(mut(c => delete c.levels.grade3.quiz[3].kind).some(e => e.includes('kind')));
   assert.ok(mut(c => c.levels.grade3.activities = [{ type: 'draw', prompt: '그려요', panels: 1 }, { type: 'balance', pairs: [['가', '나']] }]).some(e => e.includes('write')));
   assert.deepEqual(mut(c => c.levels.grade3.activities[1] = { type: 'imagine', prompt: '상상해요', items: ['가'] }), []);   // opinion 하나면 됨
+});
+test('오늘의 단어 한자: 글자마다 한자·뜻·음, 음을 이으면 단어', () => {
+  const taesan = [{ char: '泰', hun: '클', eum: '태' }, { char: '山', hun: '메', eum: '산' }];
+  const withWord = (hanja, term = '태산') => mut(c => { c.word.term = term; c.word.hanja = hanja; });
+  assert.deepEqual(withWord(taesan), []);
+  assert.deepEqual(mut(c => delete c.word.hanja), []);   // 순우리말이면 없어도 됨
+  assert.ok(withWord([taesan[0], { ...taesan[1], eum: '살' }]).some(e => e.includes('word.hanja')));   // 음이 단어와 다름
+  assert.ok(withWord([taesan[0]]).some(e => e.includes('word.hanja')));                                 // 글자 수가 모자람
+  assert.ok(withWord([taesan[0], { ...taesan[1], char: 'M' }]).some(e => e.includes('word.hanja')));    // 한자가 아님
+  assert.ok(withWord([taesan[0], { ...taesan[1], char: '山山' }]).some(e => e.includes('word.hanja')));  // 한 칸에 한 자
+  assert.ok(withWord([taesan[0], { ...taesan[1], hun: '' }]).some(e => e.includes('word.hanja')));      // 뜻 없음
+  assert.ok(withWord([]).some(e => e.includes('word.hanja')));
+  // 두음법칙: 단어에서는 '누', 본래 음은 '루'
+  assert.deepEqual(mut(c => { c.levels.grade3.body += ' 누적'; c.word.term = '누적'; c.word.hanja = [{ char: '累', hun: '여러', eum: '누', eumBase: '루' }, { char: '積', hun: '쌓을', eum: '적' }]; }).filter(e => !e.includes('grade3.body')), []);
+});
+test('한자 풀이 글', () => {
+  assert.deepEqual(hanjaOf({ hanja: [{ char: '累', hun: '여러', eum: '누', eumBase: '루' }, { char: '積', hun: '쌓을', eum: '적' }] }), { text: '累積', gloss: '累 여러 루(누) · 積 쌓을 적' });
+  assert.equal(hanjaOf({ term: '티끌' }), null);
+  assert.equal(hanjaOf({ hanja: [] }), null);
 });
 test('날짜별 고르기 (Review Focus 3)', () => {
   const idx = { issues: ['2027-01-11'], spares: ['spare-01', 'spare-02'] };
