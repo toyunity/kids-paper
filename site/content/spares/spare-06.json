@@ -4,10 +4,14 @@
   "emoji": "🐦",
   "video": null,
   "word": {
-    "term": "철새",
-    "meaning": "계절에 따라 사는 곳을 옮겨 다니는 새",
-    "example": "가을이 되면 강가에 철새들이 무리 지어 날아와요.",
-    "exampleEasy": "철새는 먼 곳으로 날아가요."
+    "term": "이동",
+    "meaning": "움직여서 있는 곳을 옮기는 것",
+    "example": "가을이 되면 제비는 따뜻한 남쪽 나라로 이동해요.",
+    "exampleEasy": "새들이 먼 곳으로 이동해요.",
+    "hanja": [
+      { "char": "移", "hun": "옮길", "eum": "이" },
+      { "char": "動", "hun": "움직일", "eum": "동" }
+    ]
   },
   "levels": {
     "grade3": {

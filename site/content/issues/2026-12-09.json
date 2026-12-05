@@ -8,7 +8,10 @@
     "term": "극",
     "meaning": "자석에서 끌어당기는 힘이 가장 센 양쪽 끝부분",
     "example": "자석의 N극과 S극을 가까이 대면 서로 착 달라붙어요.",
-    "exampleEasy": "자석의 끝을 극이라고 해요."
+    "exampleEasy": "자석의 끝을 극이라고 해요.",
+    "hanja": [
+      { "char": "極", "hun": "다할", "eum": "극" }
+    ]
   },
   "levels": {
     "grade3": {

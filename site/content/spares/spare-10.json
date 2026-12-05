@@ -7,7 +7,11 @@
     "term": "습관",
     "meaning": "여러 번 되풀이하면서 몸에 익은 행동",
     "example": "자기 전에 이를 닦는 것은 좋은 습관이에요.",
-    "exampleEasy": "손 씻기는 좋은 습관이에요."
+    "exampleEasy": "손 씻기는 좋은 습관이에요.",
+    "hanja": [
+      { "char": "習", "hun": "익힐", "eum": "습" },
+      { "char": "慣", "hun": "익숙할", "eum": "관" }
+    ]
   },
   "levels": {
     "grade3": {

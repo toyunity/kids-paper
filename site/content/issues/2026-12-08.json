@@ -5,10 +5,14 @@
   "emoji": "⛰️",
   "video": null,
   "word": {
-    "term": "티끌",
-    "meaning": "눈에 잘 보이지 않을 만큼 작은 먼지나 부스러기",
-    "example": "책상 위에 티끌 하나 없이 깨끗해요.",
-    "exampleEasy": "티끌은 아주 작은 먼지예요."
+    "term": "태산",
+    "meaning": "높고 큰 산. 아주 크거나 많은 것을 빗대어 말할 때도 써요.",
+    "example": "숙제가 태산같이 쌓여서 오늘은 놀 시간이 없어요.",
+    "exampleEasy": "태산은 아주 높고 큰 산이에요.",
+    "hanja": [
+      { "char": "泰", "hun": "클", "eum": "태" },
+      { "char": "山", "hun": "메", "eum": "산" }
+    ]
   },
   "levels": {
     "grade3": {

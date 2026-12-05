@@ -7,7 +7,11 @@
     "term": "세배",
     "meaning": "설날에 웃어른께 새해 인사로 드리는 절",
     "example": "설날 아침에 할머니와 할아버지께 세배를 드렸어요.",
-    "exampleEasy": "세배는 새해에 하는 절이에요."
+    "exampleEasy": "세배는 새해에 하는 절이에요.",
+    "hanja": [
+      { "char": "歲", "hun": "해", "eum": "세" },
+      { "char": "拜", "hun": "절", "eum": "배" }
+    ]
   },
   "levels": {
     "grade3": {
