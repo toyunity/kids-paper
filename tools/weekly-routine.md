@@ -5,24 +5,38 @@
 앱 코드(`site/js/`, `site/*.html`, `site/*.css`, `relay/`, `test/`)는 고치지 않는다. 바꾸는 파일은 `site/content/`와 `tools/topics.json`뿐이다.
 
 ## 1. 날짜 정하기
-- 한국 시간 기준 오늘 다음에 오는 월요일부터 금요일까지 5일이다.
-  `node -e "const d=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Seoul'}));d.setDate(d.getDate()+((8-d.getDay())%7||7));for(let i=0;i<5;i++){const x=new Date(d);x.setDate(d.getDate()+i);console.log(x.toLocaleDateString('sv'))}"`
-- `site/content/issues/<날짜>.json`이 이미 있으면 그 날은 건너뛴다.
+- 한국 시간 기준 오늘 다음에 오는 월요일부터 금요일까지 5일이다. (시험할 때는 앞에 `TODAY=2026-12-05`처럼 기준일을 줄 수 있다.)
+  `node -e "const d=process.env.TODAY?new Date(process.env.TODAY+'T12:00:00'):new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Seoul'}));d.setDate(d.getDate()+((8-d.getDay())%7||7));for(let i=0;i<5;i++){const x=new Date(d);x.setDate(d.getDate()+i);console.log(x.toLocaleDateString('sv'))}"`
+- `site/content/issues/<날짜>.json`이 이미 있으면 그 날은 건너뛴다(고치지 않는다).
 - 요일별 분야: 월 `뉴스`, 화 `속담`, 수 `과학`, 목 `뉴스`, 금 `마음돌봄`.
 
 ## 2. 월·목: 뉴스
-- 최근 14일 안의 한국어 기사에서 초등학생에게 맞는 소식을 고른다. 분야: 과학 발견, 동물, 우주, 환경, 기술, 문화, 스포츠.
-- 빼는 주제: 범죄, 사람이 다치거나 죽은 사고·재난, 전쟁, 정치·선거, 어른용 주제, 연예 소문, 사회 갈등.
-- `site/content/index.json`의 최근 신문 제목들과 겹치지 않게 한다(파일을 열어 제목을 확인).
-- 기사 본문을 실제로 읽고, 그 글에 있는 사실만 쓴다. 기사 주소를 `sources`에 넣는다(https 1개 이상).
-- 같은 소식을 다룬 방송사 유튜브 영상을 찾는다. `node tools/check-embed.mjs <영상 주소>`가 `ok`를 출력할 때만 `video`에 넣고, 아니면 `null`로 둔다.
+- **고르기**
+  - 이 작업을 실행하는 날부터 거꾸로 14일 안에 나온 한국어 기사에서 초등학생에게 맞는 소식을 고른다. 분야: 과학 발견, 동물, 우주, 환경, 기술, 문화, 스포츠.
+  - 빼는 주제: 범죄, 사람이 다치거나 죽은 사고·재난, 전쟁, 정치·선거, 남북 관계, 어른용 주제, 연예 소문, 사회 갈등. 기사의 중심이 이런 주제면 고르지 않는다.
+  - 기사의 곁가지 문단에만 섞여 있으면(예: 처벌 규정, 정치 이야기) 그 부분만 빼고 쓴다.
+  - 최근 8주의 `site/content/issues/*.json`과 `site/content/spares/*.json`의 `title`을 열어 보고, 같은 소식이나 거의 같은 주제는 고르지 않는다.
+- **기사 읽기와 쓰기**
+  - 기사 본문 전체를 실제로 읽는다. 요약만 돌려주는 도구로는 부족하다. `curl`로 기사 페이지를 받아 본문 문단을 읽는다.
+  - 소식의 사실(누가, 언제, 어디서, 숫자)은 그 기사에 있는 것만 쓴다. 아이를 위한 낱말 풀이(예: 초음파는 사람 귀에 들리지 않는 소리)는 누구나 아는 상식이면 덧붙여도 된다.
+  - 기사 주소를 `sources`에 넣는다(https 1개 이상).
+  - 기사 문장을 그대로 옮기지 말고 아이 말로 새로 쓴다.
+- **사람 이름**: 직책과 함께 나오는 공인(장관, 청장, 국가대표 선수 등)만 쓴다. 그 밖의 사람은 이름 없이 쓴다(예: "한 장인").
+- **영상**
+  - 같은 소식을 다룬 한국어 방송사 뉴스 영상(KBS, MBC, SBS, YTN, EBS, 연합뉴스 등)을 찾는다. 14일 안에 올라온 것이어야 한다.
+  - 웹 검색에 나오지 않으면 `curl`로 `https://www.youtube.com/results?search_query=<검색어>` 페이지를 받아 영상 주소를 찾는다.
+  - 여럿이면 제목이 그 소식을 가장 바로 다루는 것 하나를 고른다. `https://www.youtube.com/oembed?url=<영상 주소>&format=json`으로 제목과 채널을 확인한다.
+  - `node tools/check-embed.mjs <영상 주소>`가 `ok`를 출력할 때만 `video`에 넣는다.
+  - 예전 영상, 같은 주제의 다른 소식, 내용이 의심스러운 영상은 넣지 않고 `null`로 둔다.
 
 ## 3. 화·수·금: 주제 목록
 - `tools/topics.json`에서 그 분야(`속담`, `과학`, `마음돌봄`)의 `used`가 `null`인 첫 주제를 쓰고, `used`에 그 날짜를 적는다.
+- 그 주제가 지금 시기와 맞지 않으면(예: 12월에 개학 첫날 이야기) 다음 `null` 주제를 쓴다.
 - `sources`는 빈 배열이어도 된다. `video`는 `null`.
+- 과학은 널리 확인된 사실만 쓴다. 예외가 있는 것은 예외를 함께 쓰거나(예: "모든 펭귄이 추운 곳에 사는 것은 아니에요") 빼고, 확실하지 않은 숫자는 넣지 않는다.
 
 ## 4. 파일 형식
-`site/content/issues/<날짜>.json`. 완성된 예시는 `test/fixtures/issue-ok.json`(속담 "티끌 모아 태산")이다. 형식이 헷갈리면 이 파일을 연다.
+`site/content/issues/<날짜>.json`. 완성된 예시는 `site/content/issues/2026-12-08.json`(속담 "티끌 모아 태산")이다. 형식이 헷갈리면 이 파일을 연다. `date`는 파일 이름의 날짜와 같아야 한다.
 
 ```
 { "date": "YYYY-MM-DD", "section": "뉴스|속담|과학|마음돌봄", "title": "...", "emoji": "한 글자 이모지",
@@ -35,34 +49,50 @@
 수준별 규칙 (검사기가 그대로 확인한다):
 | 수준 | 본문 | 퀴즈 | 활동 |
 |---|---|---|---|
-| `grade3` (3학년) | 600~800자(공백 포함), 문단은 `\n`으로 나눔 | 정확히 3개, `ox`·`choice` | 정확히 2개 |
+| `grade3` (3학년) | 600~800자(공백, 줄바꿈 포함), 문단은 `\n`으로 나눔 | 정확히 3개, `ox`·`choice` | 정확히 2개 |
 | `grade1` (1학년) | 3~5문장 | 정확히 2개, `ox`·`choice` | 1개 |
 | `preschool` (유아) | 2~3문장 | 1~2개, 모두 `pick`(이모지 보기) | 1개, `draw`·`pick`·`write`(말로 대답) 중 하나 |
 
-- 퀴즈: `{"type":"ox","q","answer":true|false,"evidence"}`, `{"type":"choice","q","options":[…],"answer":번호(0부터),"evidence"}`, `{"type":"pick","q","options":["🐻","🐰"],"answer":번호}`.
-  `evidence`는 그 수준 본문에 **글자 그대로 있는** 구절을 복사한다(바꿔 쓰면 검사에서 떨어진다).
-- 활동 7가지: `{"type":"write","prompt","example"?}`, `{"type":"trace","text"}`, `{"type":"opinion","prompt","sides":[가,나]}`, `{"type":"imagine","prompt","items":[…]}`, `{"type":"draw","prompt","panels":1|2|3}`, `{"type":"balance","pairs":[[가,나],…]}`, `{"type":"pick","q","options":[…],"answer"}`.
-  한 주 안에서 활동 종류를 골고루 섞는다.
-- `word.term`은 3학년 본문에 그대로 나와야 한다.
+- 문장 수는 `.` `!` `?` 바로 뒤에 빈칸이 오는 곳에서 나눠 센다. `'조금 떨려.'라고`처럼 따옴표 안에서 끝나는 말은 앞뒤와 한 문장으로 센다.
+- 퀴즈 형식
+  - `{"type":"ox","q","answer":true|false,"evidence"}`
+  - `{"type":"choice","q","options":[…],"answer":번호(0부터),"evidence"}`
+  - `{"type":"pick","q","options":["🐻","🐰"],"answer":번호}`
+  - `evidence`는 그 수준 본문에 **글자 그대로 있는** 한 문장 안의 구절을 복사한다. 바꿔 쓰면 검사에서 떨어진다. 앱이 틀린 문제의 근거를 문장 하나로 찾아 보여 주기 때문이다.
+  - 복습 퀴즈는 토요일에 본문 없이 다시 나온다. 등장인물만 아는 내용보다는 소식이나 주제의 핵심을 묻는다.
+- 활동 7가지
+  - `{"type":"write","prompt","example"?}`
+  - `{"type":"trace","text"}`
+  - `{"type":"opinion","prompt","sides":[가,나]}`
+  - `{"type":"imagine","prompt","items":[…]}`
+  - `{"type":"draw","prompt","panels":1|2|3}`
+  - `{"type":"balance","pairs":[[가,나],…]}`
+  - `{"type":"pick","q","options":[…],"answer"}`. 앱이 보기를 큰 버튼으로 그리므로 보기는 이모지 한 개씩 쓴다.
+- 이미 있던 날까지 넣은 한 주 전체에서 활동 종류를 골고루 섞는다.
+- `word.term`은 두 글자 이상의 낱말로 고르고, 3학년 본문에 그대로 나와야 한다.
 - 금지 낱말(제목·본문·퀴즈·활동·대화 질문 어디에도): 살해, 살인, 사망자, 시신, 폭행, 총격, 전쟁, 테러, 자살, 성범죄, 마약, 학대, 납치.
 
 ## 5. 쓰기 규칙
 - 직접 새로 쓴다. 기사나 다른 신문 글을 베끼지 않는다. 실제 어린이 신문의 이름, 꼭지 이름, 캐릭터는 쓰지 않는다.
-- 실제 인물은 공인만 이름을 쓴다. 그 밖의 등장인물은 지어낸 이름(하늘, 바다, 구름, 별)을 쓴다. 이 가족 아이들의 실제 이름이나 개인 정보는 어디에도 쓰지 않는다.
+- 지어낸 등장인물은 하늘, 바다, 구름, 별만 쓴다. 이 가족 아이들의 실제 이름이나 개인 정보는 어디에도 쓰지 않는다.
 - 3학년 글은 3학년이 혼자 읽을 수 있는 말로, 1학년·유아 글은 더 짧고 쉬운 말로 쓴다. 겁주는 말 대신 궁금해지는 말로 쓴다.
 - `parentTalk`는 정답이 없는 열린 질문으로 쓴다.
 
-## 6. 검사
-- `node tools/validate-content.mjs`를 돌린다. 오류가 난 파일은 오류 문구를 보고 한 번 다시 쓴다.
-- 그래도 오류가 나면 그 파일을 지운다(그날은 앱이 비축 주제로 대신한다). 쓰던 주제의 `used`도 `null`로 되돌린다.
+## 6. 목록에 넣고 검사하기
+1. 새로 쓴 날짜를 `site/content/index.json`의 `issues`에 넣고 날짜순으로 정렬한다. 검사기는 목록에 없는 파일을 오류로 보므로, 반드시 검사 전에 넣는다.
+2. `node tools/validate-content.mjs`를 돌린다. 오류가 난 파일은 오류 문구를 보고 한 번 다시 쓴다.
+3. 그래도 오류가 나면 그 파일을 지우고, `index.json`에서도 그 날짜를 뺀다. 쓰던 주제의 `used`도 `null`로 되돌린다. 그날은 앱이 비축 주제로 대신한다.
+4. `node tools/validate-content.mjs` → `0 errors`, `npm test` → 통과를 확인한다.
 
 ## 7. 올리기
-1. `site/content/index.json`의 `issues`에 통과한 날짜를 넣고 날짜순으로 정렬한다.
-2. `node tools/validate-content.mjs` → `0 errors`, `npm test` → 통과를 다시 확인한다.
-3. 커밋 제목 `content: <월요일 날짜> 주`. 본문에는 날짜마다 `날짜 분야 제목`과 출처 주소를 한 줄씩 적는다(부모가 GitHub에서 한눈에 보도록). 지운 날이 있으면 "비축 주제로 대신함"이라고 적는다.
-4. `main`에 push한다. GitHub Actions가 다시 검사하고 Pages에 내보낸다.
+1. 커밋 제목은 `content: <월요일 날짜> 주`이다. 본문은 날짜마다 한 줄씩, 부모가 GitHub에서 한눈에 볼 수 있게 쓴다.
+   - 새로 쓴 날: `<날짜> <분야> <제목> <출처 주소 또는 영상 주소, 없으면 생략>`
+   - 지운 날: `<날짜> <분야> 비축 주제로 대신함`
+   - 이미 있던 날: `<날짜> 이미 있음`
+2. `main`에 push한다. GitHub Actions가 다시 검사하고 Pages에 내보낸다.
 
-## 시험 실행 뒤 바뀔 수 있는 곳 (Task 1b 판정)
-지금 내용은 기본값(웹 검색 사용, `main`에 push)이다. 첫 시험 실행 결과에 따라 이 칸을 고친다.
-- 웹 검색을 쓸 수 없으면: 네트워크를 Full로 두고, 뉴스 RSS를 `curl`로 읽어 2번의 기준대로 고른다.
-- `main`에 push할 수 없으면: `claude/content-<월요일 날짜>` 브랜치에 push하고, `.github/workflows/pages.yml`이 `claude/**` push에도 돌게 한다.
+## 실행 환경 (Task 1b 판정)
+- 기사 본문 읽기와 영상 찾기(`curl`), `check-embed`가 바깥 사이트에 접속하므로 네트워크가 Full이어야 한다. 막혀 있으면 영상은 늘 `null`이 되고, 뉴스는 쓸 수 없으니 그날은 지운다(비축 주제가 대신함).
+- 지금 내용은 기본값(웹 검색 사용, `main`에 push)이다. 첫 시험 실행 결과에 따라 아래처럼 고친다.
+  - 웹 검색을 쓸 수 없으면: 뉴스 RSS를 `curl`로 읽어 2번의 기준대로 고른다.
+  - `main`에 push할 수 없으면: `claude/content-<월요일 날짜>` 브랜치에 push하고, `.github/workflows/pages.yml`이 `claude/**` push에도 돌게 한다.
