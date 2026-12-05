@@ -111,3 +111,18 @@ export function sessionPlan(kidLevel, drillsRec, rng) {
   const kinds = ['count', 'count', 'count', 'count', 'count', 'count', 'moreLess', 'moreLess', 'shape', 'shape'];
   return shuffle(kinds.map(k => preschoolProblem(k, rng)), rng);
 }
+
+// 한 회의 정답률을 기록하고, 두 회 연속 90% 이상이면 다음 단계로 올린다(올라가면 기록을 새로 시작).
+const LEVELS_OF = { mul: MUL_LEVELS, div: DIV_LEVELS };
+export function updateLevels(drillsRec, rates) {
+  const out = { ...drillsRec };
+  for (const [key, rate] of Object.entries(rates)) {
+    const cur = drillsRec[key] ?? {};
+    const history = [...(cur.history ?? []), rate];
+    if (!LEVELS_OF[key]) { out[key] = { ...cur, history }; continue; }
+    const level = cur.level ?? LEVELS_OF[key][0];
+    const next = nextLevel(LEVELS_OF[key], level, history);
+    out[key] = { ...cur, level: next, history: next === level ? history : [] };
+  }
+  return out;
+}

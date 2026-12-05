@@ -58,3 +58,13 @@ export function giveReward(kid, id, date) {
   if (!old || old.givenAt) return kid;
   return { ...kid, rewards: kid.rewards.map(r => (r.id === id ? { ...r, givenAt: date } : r)) };
 }
+
+// 할 일 하나를 끝냄. 다시 하기 목록에서도 뺀다.
+export function doneTask(kidRec, date, taskId, data, at) {
+  const day = kidRec.days[date] ?? { tasks: {}, redo: [] };
+  return { ...kidRec, days: { ...kidRec.days, [date]: {
+    ...day,
+    tasks: { ...day.tasks, [taskId]: { done: true, at, data } },
+    redo: day.redo.filter(t => t !== taskId),
+  } } };
+}

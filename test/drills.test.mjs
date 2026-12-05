@@ -47,3 +47,13 @@ test('한 번에 푸는 문제 수', () => {
   assert.deepEqual(['count','moreLess','shape'].map(k => pre.filter(p => p.kind === k).length), [6, 2, 2]);
   assert.ok(sessionPlan('grade3', { mul: { level: '2x2' } }, r).some(p => p.kind === 'mul' && p.b >= 11));
 });
+
+import { updateLevels } from '../site/js/logic/drills.js';
+test('단계 기록: 올라가면 기록을 새로 시작', () => {
+  let d = updateLevels({}, { mul: 0.95 });
+  assert.deepEqual(d.mul, { level: '2x1', history: [0.95] });
+  d = updateLevels(d, { mul: 0.9, div: 0.5 });
+  assert.deepEqual(d.mul, { level: '2x1c', history: [] });
+  assert.deepEqual(d.div, { level: 'fact', history: [0.5] });
+  assert.deepEqual(updateLevels({}, { calc: 0.8 }).calc, { history: [0.8] });
+});

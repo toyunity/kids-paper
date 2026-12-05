@@ -47,3 +47,11 @@ test('리워드', () => {
   assert.equal(nextReward(kid, 12).label, '보드게임');
   assert.deepEqual(rewardsDue(kid, 21).map(r => r.label), ['보드게임']);
 });
+
+import { doneTask } from '../site/js/logic/stamps.js';
+test('할 일 완료 기록', () => {
+  const r = doneTask({ days:{ '2027-01-11': { tasks:{ paper:{ done:false } }, redo:['paper'] } }, stamps:[] }, '2027-01-11', 'paper', { correct: 2 }, 'T');
+  assert.deepEqual(r.days['2027-01-11'], { tasks:{ paper:{ done:true, at:'T', data:{ correct:2 } } }, redo:[] });
+  const r2 = doneTask({ days:{}, stamps:[] }, '2027-01-12', 'times', null, 'T');
+  assert.equal(r2.days['2027-01-12'].tasks.times.done, true);
+});

@@ -5,6 +5,7 @@ const el = document.getElementById('app');
 const SCREENS = {
   setup: () => import('./screens/setup.js'),
   kids: () => import('./screens/kids.js'),
+  drill: () => import('./screens/drill.js'),
 };
 
 let state;

@@ -17,6 +17,7 @@
 }
 
 * { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
 html, body { margin: 0; height: 100%; }
 body {
   background-color: var(--paper);
@@ -75,3 +76,46 @@ input, select, textarea { font: inherit; font-size: 20px; min-height: 56px; padd
 .kid-pick button { min-height: 180px; border-radius: 4px; box-shadow: 6px 6px 0 var(--ink); flex-direction: column; gap: 12px; font: 34px var(--display); }
 .kid-pick .avatar { width: 72px; height: 72px; font-size: 34px; }
 .stack > label { display: grid; gap: 6px; font-size: 18px; }
+
+.drill { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 32px; padding: 28px; align-items: start; }
+@media (max-width: 900px) { .drill { grid-template-columns: minmax(0, 1fr); } }
+.drill-q { min-height: 300px; display: grid; place-items: center; gap: 20px; text-align: center; }
+.big { font: 64px/1.2 var(--display); display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; }
+.big .small { font-size: 28px; }
+.cells { display: inline-flex; gap: 6px; padding: 0; min-height: 0; border: 0; border-radius: 0; background: none; }
+.cells span { display: grid; place-items: center; width: 64px; height: 80px; border: 2px solid var(--rule); border-radius: 8px; font: 52px var(--display); background: var(--paper); }
+.cells.on span { border-color: var(--news); box-shadow: inset 0 -5px 0 var(--marker); }
+.vert { display: grid; justify-items: end; font: 56px/1 var(--display); }
+.vrow { display: flex; gap: 6px; align-items: center; }
+.vrow > span { width: 64px; text-align: center; }
+.vrow .op { width: auto; margin-right: 16px; }
+.vline { width: 100%; border-top: 4px solid var(--ink); margin: 10px 0; }
+.numpad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.numpad button { min-height: 84px; border-radius: 16px; font: 38px var(--display); }
+.numpad .ok { background: var(--ink); color: #fff; font-size: 28px; }
+.numpad [data-k=del] { font-size: 22px; }
+.fb { min-height: 48px; margin-top: 14px; font: 30px var(--display); text-align: center; }
+.fb.ok { color: var(--stamp); }
+.fb.no { color: var(--ink); }
+.prompt { font: 36px/1.3 var(--display); }
+.things { display: grid; grid-template-columns: repeat(5, 60px); gap: 8px; justify-content: center; font-size: 46px; line-height: 60px; }   /* 5개씩 한 줄: 세기 쉽게 */
+.drill:has(.numpad[hidden]) { grid-template-columns: minmax(0, 1fr); }
+.sides { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.sides .things { border: 2px dashed var(--rule); border-radius: 12px; padding: 12px; min-height: 120px; align-content: center; }
+.shape { width: 160px; height: 160px; fill: var(--marker); stroke: var(--ink); stroke-width: 5; }
+.choices { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+.choices button { min-width: 120px; min-height: 80px; font: 36px var(--display); border-radius: 16px; }
+.stars { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.stars span { font: 24px var(--display); padding: 10px; border: 2px solid var(--rule); border-radius: 10px; text-align: center; }
+.stars .got { border-color: var(--stamp); color: var(--stamp); }
+
+.pad { display: grid; gap: 12px; }
+.pad-tools { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.pad-tools button { width: 56px; height: 56px; padding: 0; border-radius: 12px; }
+.pad-tools [aria-pressed=true]:not(.swatch) { background: var(--ink); color: #fff; }
+.pad-tools .swatch { width: 44px; height: 44px; min-width: 44px; min-height: 44px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 2px var(--ink); }
+.pad-tools .swatch[aria-pressed=true] { box-shadow: 0 0 0 4px var(--news); }
+.pad-area { position: relative; border: 2px solid var(--rule); border-radius: 8px; overflow: hidden;
+  background: #fff linear-gradient(transparent 51px, #C9DDF2 51px, #C9DDF2 52px, transparent 52px) 0 0 / 100% 52px; }
+.pad-area canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+.pad-trace { position: absolute; inset: 0; display: grid; place-items: center; font: clamp(64px, 12vw, 120px)/1 var(--display); color: #D9DDE6; letter-spacing: .08em; pointer-events: none; user-select: none; }
