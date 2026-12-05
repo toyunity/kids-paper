@@ -2441,6 +2441,516 @@
     "나는 지금 무엇을 보고 있어요?"
    ],
    "source": "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=297565834"
+  },
+  {
+   "id": "b3-lib-byeoljubu",
+   "title": "별주부전",
+   "author": "전래동화, 다시 씀",
+   "levels": [
+    "grade3"
+   ],
+   "kind": "동화",
+   "textbook": null,
+   "summary": "병든 용왕을 위해 자라가 땅 위의 토끼를 용궁으로 데려오지만, 위기에 빠진 토끼는 간을 산속에 숨겨 두고 왔다는 꾀로 빠져나와요. 겁이 날수록 침착하게 생각하는 힘을 재미있게 보여 주는 옛이야기예요.",
+   "questions": [
+    "토끼가 용궁에서 무섭지 않은 척 웃은 까닭은 무엇일까요?",
+    "별주부와 토끼 가운데 누구의 마음이 더 이해되나요?"
+   ],
+   "source": "https://encykorea.aks.ac.kr/Article/E0059167",
+   "library": "l3-byeoljubu"
+  },
+  {
+   "id": "b3-lib-curie",
+   "title": "라듐을 찾은 마리 퀴리",
+   "author": "다시 씀",
+   "levels": [
+    "grade3"
+   ],
+   "kind": "위인전",
+   "textbook": null,
+   "summary": "여자라서 대학에 갈 수 없던 폴란드의 마리아가 언니와 서로 도우며 파리에서 공부하고, 폴로늄과 라듐을 발견해 노벨상을 두 번 받은 이야기예요. 서로 다른 두 과학 분야에서 노벨상을 받은 유일한 사람이 되기까지의 끈기를 따라가요.",
+   "questions": [
+    "마리는 왜 새로 찾은 원소에 '폴로늄'이라는 이름을 붙였을까요?",
+    "마리와 언니는 어떻게 서로의 꿈을 도왔나요?"
+   ],
+   "source": "https://www.nobelprize.org/prizes/physics/1903/marie-curie/biographical/",
+   "library": "l3-curie"
+  },
+  {
+   "id": "b3-lib-helenkeller",
+   "title": "희망을 전한 헬렌 켈러",
+   "author": "다시 씀",
+   "levels": [
+    "grade3"
+   ],
+   "kind": "위인전",
+   "textbook": null,
+   "summary": "보지도 듣지도 못하게 된 헬렌 켈러가 앤 설리번 선생님을 만나 물 펌프 앞에서 'w-a-t-e-r'의 뜻을 깨닫고, 대학을 졸업하고 작가가 되어 다른 장애인을 돕기까지의 이야기예요. 배움의 힘과 서로 돕는 마음을 함께 이야기해 보세요.",
+   "questions": [
+    "헬렌이 물 펌프 앞에서 깨달은 것은 무엇이었나요?",
+    "도움이 필요한 친구에게 우리는 어떤 손을 내밀 수 있을까요?"
+   ],
+   "source": "https://www.afb.org/about-afb/history/helen-keller/biography-and-chronology/biography",
+   "library": "l3-helenkeller"
+  },
+  {
+   "id": "b3-lib-jangyeongsil",
+   "title": "조선의 과학자 장영실",
+   "author": "다시 씀",
+   "levels": [
+    "grade3"
+   ],
+   "kind": "위인전",
+   "textbook": null,
+   "summary": "관노였던 장영실이 솜씨를 인정받아 물시계, 간의와 혼천의, 자격루, 옥루를 만드는 데 힘쓴 이야기예요. 태어난 해와 마지막 모습은 기록이 없다는 것, 장영실과 측우기를 잇는 기록은 없다는 것도 그대로 알려 주어요. 기록을 확인하는 습관도 함께 이야기해 보세요.",
+   "questions": [
+    "자격루는 사람이 지키지 않아도 어떻게 시간을 알려 주었을까요?",
+    "널리 알려진 이야기와 옛 기록이 다를 때 우리는 어떻게 하면 좋을까요?"
+   ],
+   "source": "https://ko.wikipedia.org/wiki/장영실",
+   "library": "l3-jangyeongsil"
+  },
+  {
+   "id": "b3-lib-jeongyakyong",
+   "title": "다산 정약용",
+   "author": "다시 씀",
+   "levels": [
+    "grade3"
+   ],
+   "kind": "위인전",
+   "textbook": null,
+   "summary": "글짓기를 좋아한 아이 정약용이 정조의 신하가 되어 배다리와 거중기를 만들고, 강진에서 『목민심서』를 비롯한 500권이 넘는 책을 쓴 이야기예요. 힘든 곳에서도 배움을 멈추지 않은 모습과, 배운 것을 백성을 위해 쓰려 한 마음을 따라가요.",
+   "questions": [
+    "거중기는 어떻게 작은 힘으로 무거운 돌을 들어 올렸을까요?",
+    "정약용이 생각한 좋은 원님은 어떤 사람이었나요?"
+   ],
+   "source": "https://ko.wikipedia.org/wiki/정약용",
+   "library": "l3-jeongyakyong"
+  },
+  {
+   "id": "b3-lib-kimjeongho",
+   "title": "대동여지도를 만든 김정호",
+   "author": "다시 씀",
+   "levels": [
+    "grade3"
+   ],
+   "kind": "위인전",
+   "textbook": null,
+   "summary": "『대동여지도』를 만든 김정호의 이야기예요. 전국을 걸어 다녔다는 이야기는 근거가 거의 없다는 최근 연구를 소개하고, 앞선 지도를 모아 고치고, 접는 책으로 만들고, 10리마다 점을 찍고, 목판으로 찍은 실제 노력을 보여 주어요. 지도를 쓰는 사람을 먼저 생각한 마음을 함께 나눠 보세요.",
+   "questions": [
+    "대동여지도를 22개의 접는 책으로 만든 까닭은 무엇일까요?",
+    "김정호는 전국을 다 걸어 다니지 않고 어떻게 정확한 지도를 만들었을까요?"
+   ],
+   "source": "https://encykorea.aks.ac.kr/Article/E0010423",
+   "library": "l3-kimjeongho"
+  },
+  {
+   "id": "b3-lib-mannyeon-shirt",
+   "title": "만년 샤쓰",
+   "author": "방정환 원작, 다시 씀",
+   "levels": [
+    "grade3"
+   ],
+   "kind": "동화",
+   "textbook": null,
+   "summary": "백 년쯤 전 학교의 웃음꾼 창남이는 샤쓰도 없이 맨몸으로 체조 시간에 나서요. 알고 보니 불난 동네 이웃들에게 옷을 나누고, 앞을 못 보는 어머니께 마지막 샤쓰까지 드렸던 거예요. 어린이날을 만든 방정환의 이야기를 씩씩함과 효심을 중심으로 다시 썼어요.",
+   "questions": [
+    "창남이가 어머니께 한 거짓말을 어떻게 생각하나요?",
+    "창남이처럼 어려울 때도 씩씩했던 적이 있나요?"
+   ],
+   "source": "https://ko.wikisource.org/wiki/만년_셔츠",
+   "library": "l3-mannyeon-shirt"
+  },
+  {
+   "id": "b3-lib-samguk-1",
+   "title": "삼국지 1부: 도원결의에서 삼고초려까지",
+   "author": "나관중 원작, 다시 씀",
+   "levels": [
+    "grade3"
+   ],
+   "kind": "동화",
+   "textbook": null,
+   "summary": "복숭아밭에서 형제가 되기로 약속한 유비·관우·장비가 어지러운 세상에서 서로를 믿고 지켜 가는 이야기예요. 조조의 금은과 벼슬을 두고 형님을 찾아 떠난 관우의 의리, 세 번 찾아가 제갈량을 모셔 온 유비의 정성이 중심이에요. 다툼 장면은 결과만 짧게 적어 3학년이 흐름을 편하게 따라갈 수 있어요.",
+   "questions": [
+    "관우는 왜 조조가 준 금과 은을 두고 떠났을까요?",
+    "내가 유비라면 낮잠 자는 제갈량을 어떻게 기다렸을까요?"
+   ],
+   "source": "https://ko.wikipedia.org/wiki/삼국지연의",
+   "library": "l3-samguk-1"
+  },
+  {
+   "id": "b3-lib-sejong",
+   "title": "백성을 사랑한 세종대왕",
+   "author": "다시 씀",
+   "levels": [
+    "grade3"
+   ],
+   "kind": "위인전",
+   "textbook": null,
+   "summary": "책을 좋아한 왕자 이도가 백성의 뜻을 묻는 임금 세종이 되어 집현전, 『농사직설』, 해시계와 물시계, 훈민정음을 남기기까지의 이야기예요. 측우기는 기록대로 세자(뒷날 문종)의 연구로 소개했어요. 모든 일의 바탕에 '백성이 편하게 살 수 있을까' 하는 마음이 있었다는 것을 함께 이야기해 보세요.",
+   "questions": [
+    "세종은 왜 백성 누구나 쉽게 배울 수 있는 새 글자를 만들고 싶었을까요?",
+    "세종이 17만 명이 넘는 사람에게 의견을 물은 까닭은 무엇일까요?"
+   ],
+   "source": "https://ko.wikipedia.org/wiki/세종",
+   "library": "l3-sejong"
+  },
+  {
+   "id": "b3-lib-ugly-duckling",
+   "title": "미운 아기 오리",
+   "author": "안데르센 원작, 다시 씀",
+   "levels": [
+    "grade3"
+   ],
+   "kind": "동화",
+   "textbook": null,
+   "summary": "생김새가 다르다고 놀림받던 아기 오리가 혼자 길을 떠나 춥고 외로운 겨울을 견디고, 봄날 아름다운 백조로 자라난 자신을 발견해요. 다름을 받아들이는 마음과 끝까지 견디는 힘을 함께 이야기해 보기 좋아요.",
+   "questions": [
+    "아기 오리가 가장 힘들었던 때는 언제였다고 생각하나요?",
+    "백조가 된 뒤에도 뽐내지 않은 까닭은 무엇일까요?"
+   ],
+   "source": "https://ko.wikipedia.org/wiki/미운_오리_새끼",
+   "library": "l3-ugly-duckling"
+  },
+  {
+   "id": "b1-lib-braille",
+   "title": "점자를 만든 루이 브라유",
+   "author": "다시 씀",
+   "levels": [
+    "grade1"
+   ],
+   "kind": "위인전",
+   "textbook": null,
+   "summary": "어릴 때 눈이 보이지 않게 된 루이 브라유가 열다섯 살에 점 여섯 개로 된 점자를 만든 이야기예요. 책을 마음껏 읽고 싶던 마음이 세계 여러 나라 사람들의 글자가 되었어요.",
+   "questions": [
+    "루이는 왜 새로운 글자를 만들고 싶었을까?",
+    "우리 집이나 동네에서 점자를 본 곳이 있니?"
+   ],
+   "source": "https://ko.wikipedia.org/wiki/%EB%A3%A8%EC%9D%B4_%EB%B8%8C%EB%9D%BC%EC%9C%A0",
+   "library": "l1-braille"
+  },
+  {
+   "id": "b1-lib-gold-axe",
+   "title": "금도끼 은도끼",
+   "author": "전래동화, 다시 씀",
+   "levels": [
+    "grade1"
+   ],
+   "kind": "동화",
+   "textbook": null,
+   "summary": "연못에 도끼를 빠뜨린 정직한 나무꾼과 그를 흉내 낸 욕심쟁이 나무꾼의 이야기예요. 정직함의 소중함을 따뜻하게 전해요.",
+   "questions": [
+    "나무꾼은 왜 금도끼가 자기 것이 아니라고 했을까?",
+    "정직하게 말해서 마음이 편했던 적이 있니?"
+   ],
+   "source": "https://encykorea.aks.ac.kr/Article/E0042816",
+   "library": "l1-gold-axe"
+  },
+  {
+   "id": "b1-lib-good-brothers",
+   "title": "의좋은 형제",
+   "author": "전래동화, 다시 씀",
+   "levels": [
+    "grade1"
+   ],
+   "kind": "동화",
+   "textbook": null,
+   "summary": "서로를 생각하는 형과 아우가 밤마다 몰래 볏단을 옮겨 주다가 달빛 아래에서 마주치는 옛이야기예요. 충남 예산에 전해 오는 이성만·이순 형제 이야기가 바탕이에요.",
+   "questions": [
+    "볏단은 왜 하나도 줄지 않았을까?",
+    "가족을 위해 몰래 해 주고 싶은 일이 있니?"
+   ],
+   "source": "https://yesan.grandculture.net/yesan/toc/GC06601478",
+   "library": "l1-good-brothers"
+  },
+  {
+   "id": "b1-lib-jangyeongsil",
+   "title": "시계를 만든 장영실",
+   "author": "다시 씀",
+   "levels": [
+    "grade1"
+   ],
+   "kind": "위인전",
+   "textbook": null,
+   "summary": "신분이 낮았지만 손재주가 뛰어났던 장영실이 세종대왕의 믿음 속에 해시계와 스스로 시각을 알리는 물시계 자격루를 만든 이야기예요. 재주를 알아보고 키워 준 마음도 함께 이야기해 보세요.",
+   "questions": [
+    "자격루는 어떻게 시각을 알려 주었을까?",
+    "내가 시계를 만든다면 어떤 소리로 시각을 알려 주고 싶어?"
+   ],
+   "source": "https://encykorea.aks.ac.kr/Article/E0048697",
+   "library": "l1-jangyeongsil"
+  },
+  {
+   "id": "b1-lib-lion-mouse",
+   "title": "사자와 생쥐",
+   "author": "이솝 원작, 다시 씀",
+   "levels": [
+    "grade1"
+   ],
+   "kind": "동화",
+   "textbook": null,
+   "summary": "사자가 놓아준 작은 생쥐가 그물에 걸린 사자를 구해 주는 이솝 우화예요. 작은 친구도 큰 친구를 도울 수 있다는 것을 알려 줘요.",
+   "questions": [
+    "생쥐는 어떻게 사자를 구했을까?",
+    "내가 누군가를 도와준 적이 있니?"
+   ],
+   "source": "https://en.wikipedia.org/wiki/The_Lion_and_the_Mouse",
+   "library": "l1-lion-mouse"
+  },
+  {
+   "id": "b1-lib-lump-old-man",
+   "title": "혹부리 영감",
+   "author": "전래동화, 다시 씀",
+   "levels": [
+    "grade1"
+   ],
+   "kind": "동화",
+   "textbook": null,
+   "summary": "노래 잘하는 혹부리 영감이 도깨비들에게 혹을 팔고, 이를 흉내 낸 욕심쟁이 영감은 혹을 하나 더 붙이게 된 옛이야기예요. 무섭지 않고 웃음이 나는 도깨비가 나와요.",
+   "questions": [
+    "도깨비들은 왜 혹을 사려고 했을까?",
+    "욕심쟁이 영감에게 해 주고 싶은 말은 뭐야?"
+   ],
+   "source": "https://encykorea.aks.ac.kr/Article/E0063887",
+   "library": "l1-lump-old-man"
+  },
+  {
+   "id": "b1-lib-salt-mill",
+   "title": "바닷물은 왜 짤까",
+   "author": "전래동화, 다시 씀",
+   "levels": [
+    "grade1"
+   ],
+   "kind": "동화",
+   "textbook": null,
+   "summary": "무엇이든 나오는 신기한 맷돌을 욕심쟁이가 몰래 가져갔다가 멈추는 말을 몰라 바다에 빠뜨리게 된 옛이야기예요. 바닷물이 짠 까닭을 상상해 보는 재미가 있어요.",
+   "questions": [
+    "맷돌은 왜 멈추지 않았을까?",
+    "신기한 맷돌이 있다면 무엇이 나오라고 하고 싶어?"
+   ],
+   "source": "https://encykorea.aks.ac.kr/Article/E0020463",
+   "library": "l1-salt-mill"
+  },
+  {
+   "id": "b1-lib-sejong",
+   "title": "한글을 만든 세종대왕",
+   "author": "다시 씀",
+   "levels": [
+    "grade1"
+   ],
+   "kind": "위인전",
+   "textbook": null,
+   "summary": "책 읽기를 좋아한 충녕대군이 임금이 되어, 글을 몰라 답답해하는 백성을 위해 훈민정음을 만든 이야기예요. 한글을 만든 까닭과 한글날의 뜻을 1학년 눈높이로 담았어요.",
+   "questions": [
+    "세종대왕은 왜 새 글자를 만들었을까?",
+    "한글로 가장 먼저 써 보고 싶은 낱말은 뭐야?"
+   ],
+   "source": "https://encykorea.aks.ac.kr/Article/E0029857",
+   "library": "l1-sejong"
+  },
+  {
+   "id": "b1-lib-sun-wind",
+   "title": "해님과 바람",
+   "author": "이솝 원작, 다시 씀",
+   "levels": [
+    "grade1"
+   ],
+   "kind": "동화",
+   "textbook": null,
+   "summary": "해님과 바람이 나그네의 외투를 누가 먼저 벗기는지 내기를 하는 이솝 우화예요. 세게 밀어붙이는 것보다 따뜻한 마음이 더 힘이 세다는 것을 보여 줘요.",
+   "questions": [
+    "나그네는 왜 바람이 불 때 외투를 더 꽉 잡았을까?",
+    "친구에게 따뜻하게 말해 본 적이 있니?"
+   ],
+   "source": "https://ko.wikipedia.org/wiki/%EB%B6%81%ED%92%8D%EA%B3%BC_%ED%83%9C%EC%96%91",
+   "library": "l1-sun-wind"
+  },
+  {
+   "id": "b1-lib-wright",
+   "title": "하늘을 난 라이트 형제",
+   "author": "다시 씀",
+   "levels": [
+    "grade1"
+   ],
+   "kind": "위인전",
+   "textbook": null,
+   "summary": "장난감 헬리콥터를 좋아하던 윌버와 오빌 형제가 자전거 가게를 하며 연구를 거듭해 1903년 처음으로 엔진 비행기를 타고 하늘을 난 이야기예요. 실패해도 다시 해 보는 마음을 나누기 좋아요.",
+   "questions": [
+    "형제는 하늘을 날기 위해 무엇을 살펴보았을까?",
+    "나는 무엇을 타고 어디로 날아가 보고 싶어?"
+   ],
+   "source": "https://ko.wikipedia.org/wiki/%EB%9D%BC%EC%9D%B4%ED%8A%B8_%ED%98%95%EC%A0%9C",
+   "library": "l1-wright"
+  },
+  {
+   "id": "bp-lib-ant-grasshopper",
+   "title": "개미와 베짱이",
+   "author": "이솝 원작, 다시 씀",
+   "levels": [
+    "preschool"
+   ],
+   "kind": "동화",
+   "textbook": null,
+   "summary": "여름 내내 열심히 일한 개미들과 노래만 부른 베짱이의 이야기예요. 추운 겨울, 배고픈 베짱이를 개미들이 따뜻하게 맞아 나눠 먹어요. 미리 준비하는 마음과 나누는 마음을 함께 이야기할 수 있어요.",
+   "questions": [
+    "개미들은 여름에 무엇을 했어요?",
+    "배고픈 친구가 오면 어떻게 해 주고 싶어요?"
+   ],
+   "source": "https://ko.wikipedia.org/wiki/%EA%B0%9C%EB%AF%B8%EC%99%80_%EB%B2%A0%EC%A7%B1%EC%9D%B4",
+   "library": "lp-ant-grasshopper"
+  },
+  {
+   "id": "bp-lib-country-mouse",
+   "title": "시골 쥐와 서울 쥐",
+   "author": "이솝 원작, 다시 씀",
+   "levels": [
+    "preschool"
+   ],
+   "kind": "동화",
+   "textbook": null,
+   "summary": "시골 쥐가 서울 쥐를 따라 서울에 가요. 맛있는 음식이 가득하지만 고양이와 강아지 때문에 마음 편히 먹을 수가 없어요. 소박해도 편안한 우리 집이 제일 좋다는 이야기예요.",
+   "questions": [
+    "시골 쥐는 왜 시골로 돌아갔어요?",
+    "우리 집에서 가장 좋은 곳은 어디예요?"
+   ],
+   "source": "https://ko.wikipedia.org/wiki/%EC%8B%9C%EA%B3%A8%EC%A5%90%EC%99%80_%EB%8F%84%EC%8B%9C%EC%A5%90",
+   "library": "lp-country-mouse"
+  },
+  {
+   "id": "bp-lib-elves-shoemaker",
+   "title": "요정과 구두장이",
+   "author": "그림 형제 원작, 다시 씀",
+   "levels": [
+    "preschool"
+   ],
+   "kind": "동화",
+   "textbook": null,
+   "summary": "가죽이 한 켤레만큼밖에 없던 착한 구두장이에게, 밤마다 작은 요정들이 찾아와 멋진 구두를 만들어 줘요. 고마운 마음에 구두장이 부부는 요정들에게 작은 옷과 신발을 선물해요. 고마움을 갚는 따뜻한 이야기예요.",
+   "questions": [
+    "요정들은 밤에 무엇을 했어요?",
+    "고마운 사람에게 무엇을 선물하고 싶어요?"
+   ],
+   "source": "https://en.wikipedia.org/wiki/The_Elves_and_the_Shoemaker",
+   "library": "lp-elves-shoemaker"
+  },
+  {
+   "id": "bp-lib-farting-bride",
+   "title": "방귀쟁이 며느리",
+   "author": "전래동화, 다시 씀",
+   "levels": [
+    "preschool"
+   ],
+   "kind": "동화",
+   "textbook": null,
+   "summary": "방귀를 참느라 얼굴이 노래진 며느리가 시원하게 방귀를 뀌자 집이 들썩들썩해요. 부끄러워 친정에 가던 길에, 그 방귀로 높은 배나무의 배를 떨어뜨려 장사꾼들을 도와줘요. 시아버지는 \"복 방귀\"라며 기뻐하고, 둘은 웃으며 다시 집으로 돌아와요.",
+   "questions": [
+    "며느리 방귀는 어떤 일을 했어요?",
+    "뿡! 소리를 크게 흉내 내 볼까요?"
+   ],
+   "source": "https://encykorea.aks.ac.kr/Article/E0021672",
+   "library": "lp-farting-bride"
+  },
+  {
+   "id": "bp-lib-giant-turnip",
+   "title": "커다란 순무",
+   "author": "러시아 옛이야기, 다시 씀",
+   "levels": [
+    "preschool"
+   ],
+   "kind": "동화",
+   "textbook": null,
+   "summary": "할아버지가 키운 커다란 순무가 꿈쩍도 하지 않아요. 할머니, 손녀, 강아지, 고양이에 작은 생쥐까지 줄줄이 힘을 보태 드디어 쑤욱 뽑아요. \"영차영차\"를 함께 외치며 읽기 좋은 이야기예요.",
+   "questions": [
+    "순무를 뽑을 때 마지막으로 온 동물은 누구예요?",
+    "친구와 힘을 모아 해낸 일이 있어요?"
+   ],
+   "source": "https://ko.wikipedia.org/wiki/%EC%BB%A4%EB%8B%A4%EB%9E%80_%EC%88%9C%EB%AC%B4",
+   "library": "lp-giant-turnip"
+  },
+  {
+   "id": "bp-lib-three-pigs",
+   "title": "아기 돼지 삼형제",
+   "author": "영국 옛이야기, 다시 씀",
+   "levels": [
+    "preschool"
+   ],
+   "kind": "동화",
+   "textbook": null,
+   "summary": "아기 돼지 삼형제가 지푸라기, 나뭇가지, 벽돌로 저마다 집을 지어요. 늑대가 후우 불자 두 집은 날아가지만, 셋째가 차곡차곡 지은 벽돌집은 꿈쩍도 하지 않아요. 놀란 늑대는 달아나고, 삼형제는 함께 사이좋게 지내요.",
+   "questions": [
+    "어떤 집이 가장 튼튼했어요?",
+    "나라면 무엇으로 집을 짓고 싶어요?"
+   ],
+   "source": "https://ko.wikipedia.org/wiki/%EC%95%84%EA%B8%B0_%EB%8F%BC%EC%A7%80_%EC%82%BC%ED%98%95%EC%A0%9C",
+   "library": "lp-three-pigs"
+  },
+  {
+   "id": "bp-lib-tortoise-hare",
+   "title": "토끼와 거북",
+   "author": "이솝 원작, 다시 씀",
+   "levels": [
+    "preschool"
+   ],
+   "kind": "동화",
+   "textbook": null,
+   "summary": "깡충깡충 빠른 토끼와 엉금엉금 느린 거북이 달리기 시합을 해요. 토끼는 방심하고 낮잠을 자고, 거북은 쉬지 않고 걸어 먼저 도착해요. 천천히라도 끝까지 하는 힘을 이야기해요.",
+   "questions": [
+    "토끼는 왜 시합에서 졌을까요?",
+    "끝까지 열심히 해서 해낸 일이 있어요?"
+   ],
+   "source": "https://ko.wikipedia.org/wiki/%ED%86%A0%EB%81%BC%EC%99%80_%EA%B1%B0%EB%B6%81%EC%9D%B4",
+   "library": "lp-tortoise-hare"
+  },
+  {
+   "id": "bp-lib-yun-snow",
+   "title": "윤동주 동시: 눈과 반딧불",
+   "author": "윤동주",
+   "levels": [
+    "preschool"
+   ],
+   "kind": "시",
+   "textbook": null,
+   "summary": "윤동주 시인의 동시 「눈」, 「반디불」, 「참새」를 1955년에 나온 『하늘과 바람과 별과 시』에 실린 그대로 담았어요. 지붕을 덮은 눈을 이불로, 반딧불을 부서진 달조각으로, 마당의 참새 발자국을 글씨 공부로 그려요. 옛 맞춤법이 조금 남아 있어 소리 내어 읽으면 더 정겨워요.",
+   "questions": [
+    "눈은 무엇을 덮어 주는 이불 같아요?",
+    "반딧불을 보면 무엇이 떠올라요?"
+   ],
+   "source": "https://ko.wikisource.org/wiki/%ED%95%98%EB%8A%98%EA%B3%BC_%EB%B0%94%EB%9E%8C%EA%B3%BC_%EB%B3%84%EA%B3%BC_%EC%8B%9C_%281955%EB%85%84%29/%EB%88%88",
+   "library": "lp-yun-snow"
+  },
+  {
+   "id": "bp-lib-yun-spring",
+   "title": "윤동주 동시: 봄과 병아리",
+   "author": "윤동주",
+   "levels": [
+    "preschool"
+   ],
+   "kind": "시",
+   "textbook": null,
+   "summary": "윤동주 시인의 동시 「봄」과 「병아리」를 1955년에 나온 『하늘과 바람과 별과 시』에 실린 그대로 담았어요. 코올코올 자는 아기, 가릉가릉 고양이, 뾰뾰 우는 병아리처럼 소리를 흉내 내는 말이 가득해요. 아이와 소리를 주고받으며 읽기 좋아요.",
+   "questions": [
+    "병아리는 엄마닭에게 뭐라고 했어요?",
+    "봄에는 어떤 소리가 들려요?"
+   ],
+   "source": "https://ko.wikisource.org/wiki/%ED%95%98%EB%8A%98%EA%B3%BC_%EB%B0%94%EB%9E%8C%EA%B3%BC_%EB%B3%84%EA%B3%BC_%EC%8B%9C_%281955%EB%85%84%29/%EB%B4%84_2",
+   "library": "lp-yun-spring"
+  },
+  {
+   "id": "bp-lib-yun-sunshower",
+   "title": "윤동주 동시: 산울림과 귀뚜라미",
+   "author": "윤동주",
+   "levels": [
+    "preschool"
+   ],
+   "kind": "시",
+   "textbook": null,
+   "summary": "윤동주 시인의 동시 「산울림」과 「귀뜨라미와 나와」를 1955년에 나온 『하늘과 바람과 별과 시』에 실린 그대로 담았어요. 까치 소리가 산에 울리는 모습과, 달 밝은 밤 귀뚜라미와 둘만의 비밀 이야기를 나누는 모습을 그려요. \"귀뜰귀뜰\"처럼 되풀이되는 소리를 아이와 함께 따라 읽어 보세요.",
+   "questions": [
+    "귀뚜라미와 나는 무엇을 약속했어요?",
+    "산에서 소리치면 어떤 소리가 돌아올까요?"
+   ],
+   "source": "https://ko.wikisource.org/wiki/%ED%95%98%EB%8A%98%EA%B3%BC_%EB%B0%94%EB%9E%8C%EA%B3%BC_%EB%B3%84%EA%B3%BC_%EC%8B%9C_%281955%EB%85%84%29/%EC%82%B0%EC%9A%B8%EB%A6%BC",
+   "library": "lp-yun-sunshower"
   }
  ]
 }

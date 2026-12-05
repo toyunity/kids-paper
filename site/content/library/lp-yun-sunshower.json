@@ -1,0 +1,61 @@
+{
+ "id": "lp-yun-sunshower",
+ "title": "윤동주 동시: 산울림과 귀뚜라미",
+ "author": "윤동주",
+ "kind": "시",
+ "levels": [
+  "preschool"
+ ],
+ "sources": [
+  "https://ko.wikisource.org/wiki/%ED%95%98%EB%8A%98%EA%B3%BC_%EB%B0%94%EB%9E%8C%EA%B3%BC_%EB%B3%84%EA%B3%BC_%EC%8B%9C_%281955%EB%85%84%29/%EC%82%B0%EC%9A%B8%EB%A6%BC",
+  "https://ko.wikisource.org/wiki/%ED%95%98%EB%8A%98%EA%B3%BC_%EB%B0%94%EB%9E%8C%EA%B3%BC_%EB%B3%84%EA%B3%BC_%EC%8B%9C_%281955%EB%85%84%29/%EA%B7%80%EB%9C%A8%EB%9D%BC%EB%AF%B8%EC%99%80_%EB%82%98%EC%99%80"
+ ],
+ "chapters": [
+  {
+   "title": "산울림",
+   "pages": [
+    {
+     "text": "까치가 울어서\n산울림,",
+     "emoji": "🐦"
+    },
+    {
+     "text": "아무도 못들은\n산울림,",
+     "emoji": "⛰️"
+    },
+    {
+     "text": "까치가 들었다,\n산울림,",
+     "emoji": "👂"
+    },
+    {
+     "text": "저혼자 들었다,\n산울림,",
+     "emoji": "🏞️"
+    }
+   ]
+  },
+  {
+   "title": "귀뜨라미와 나와",
+   "pages": [
+    {
+     "text": "귀뜨라미와 나와\n잔디밭에서 이야기 했다.",
+     "emoji": "🦗"
+    },
+    {
+     "text": "귀뜰귀뜰\n귀뜰귀뜰",
+     "emoji": "🎶"
+    },
+    {
+     "text": "아무게도 아르켜 주지말고\n우리둘만 알자고 약속했다.",
+     "emoji": "🤫"
+    },
+    {
+     "text": "귀뜰귀뜰\n귀뜰귀뜰",
+     "emoji": "🎵"
+    },
+    {
+     "text": "귀뜨라미와 나와\n달밝은 밤에 이야기했다.",
+     "emoji": "🌕"
+    }
+   ]
+  }
+ ]
+}

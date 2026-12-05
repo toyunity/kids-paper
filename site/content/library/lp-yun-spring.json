@@ -1,0 +1,65 @@
+{
+ "id": "lp-yun-spring",
+ "title": "윤동주 동시: 봄과 병아리",
+ "author": "윤동주",
+ "kind": "시",
+ "levels": [
+  "preschool"
+ ],
+ "sources": [
+  "https://ko.wikisource.org/wiki/%ED%95%98%EB%8A%98%EA%B3%BC_%EB%B0%94%EB%9E%8C%EA%B3%BC_%EB%B3%84%EA%B3%BC_%EC%8B%9C_%281955%EB%85%84%29/%EB%B4%84_2",
+  "https://ko.wikisource.org/wiki/%ED%95%98%EB%8A%98%EA%B3%BC_%EB%B0%94%EB%9E%8C%EA%B3%BC_%EB%B3%84%EA%B3%BC_%EC%8B%9C_%281955%EB%85%84%29/%EB%B3%91%EC%95%84%EB%A6%AC"
+ ],
+ "chapters": [
+  {
+   "title": "봄",
+   "pages": [
+    {
+     "text": "우리 애기는\n아래발치에서 코올코올,",
+     "emoji": "👶"
+    },
+    {
+     "text": "고양이는\n부뜨막에서 가릉가릉,",
+     "emoji": "🐱"
+    },
+    {
+     "text": "애기 바람이\n나무가지에서 소올소올,",
+     "emoji": "🍃"
+    },
+    {
+     "text": "아저씨 햇님이\n하늘한가운데서 째앵째앵.",
+     "emoji": "☀️"
+    }
+   ]
+  },
+  {
+   "title": "병아리",
+   "pages": [
+    {
+     "text": "「뾰, 뾰, 뾰\n엄마 젖 좀 주」",
+     "emoji": "🐤"
+    },
+    {
+     "text": "병아리 소리.",
+     "emoji": "🐣"
+    },
+    {
+     "text": "「꺽, 꺽, 꺽,\n오냐 좀 기다려」",
+     "emoji": "🐔"
+    },
+    {
+     "text": "엄마닭 소리.",
+     "emoji": "🐓"
+    },
+    {
+     "text": "좀 있다가\n병아리들은",
+     "emoji": "🐥"
+    },
+    {
+     "text": "엄마품 속으로\n다 들어 갔지요.",
+     "emoji": "🤗"
+    }
+   ]
+  }
+ ]
+}

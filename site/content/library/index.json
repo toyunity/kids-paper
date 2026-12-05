@@ -1,0 +1,334 @@
+{
+ "books": [
+  {
+   "id": "l3-byeoljubu",
+   "title": "별주부전",
+   "author": "전래동화, 다시 씀",
+   "kind": "동화",
+   "levels": [
+    "grade3"
+   ],
+   "pages": 18,
+   "emoji": "🌊"
+  },
+  {
+   "id": "l3-curie",
+   "title": "라듐을 찾은 마리 퀴리",
+   "author": "다시 씀",
+   "kind": "위인전",
+   "levels": [
+    "grade3"
+   ],
+   "pages": 22,
+   "emoji": "🏠"
+  },
+  {
+   "id": "l3-helenkeller",
+   "title": "희망을 전한 헬렌 켈러",
+   "author": "다시 씀",
+   "kind": "위인전",
+   "levels": [
+    "grade3"
+   ],
+   "pages": 23,
+   "emoji": "👶"
+  },
+  {
+   "id": "l3-jangyeongsil",
+   "title": "조선의 과학자 장영실",
+   "author": "다시 씀",
+   "kind": "위인전",
+   "levels": [
+    "grade3"
+   ],
+   "pages": 23,
+   "emoji": "🔍"
+  },
+  {
+   "id": "l3-jeongyakyong",
+   "title": "다산 정약용",
+   "author": "다시 씀",
+   "kind": "위인전",
+   "levels": [
+    "grade3"
+   ],
+   "pages": 22,
+   "emoji": "📝"
+  },
+  {
+   "id": "l3-kimjeongho",
+   "title": "대동여지도를 만든 김정호",
+   "author": "다시 씀",
+   "kind": "위인전",
+   "levels": [
+    "grade3"
+   ],
+   "pages": 22,
+   "emoji": "🗺️"
+  },
+  {
+   "id": "l3-mannyeon-shirt",
+   "title": "만년 샤쓰",
+   "author": "방정환 원작, 다시 씀",
+   "kind": "동화",
+   "levels": [
+    "grade3"
+   ],
+   "pages": 17,
+   "emoji": "😄"
+  },
+  {
+   "id": "l3-samguk-1",
+   "title": "삼국지 1부: 도원결의에서 삼고초려까지",
+   "author": "나관중 원작, 다시 씀",
+   "kind": "동화",
+   "levels": [
+    "grade3"
+   ],
+   "pages": 46,
+   "emoji": "🍑"
+  },
+  {
+   "id": "l3-sejong",
+   "title": "백성을 사랑한 세종대왕",
+   "author": "다시 씀",
+   "kind": "위인전",
+   "levels": [
+    "grade3"
+   ],
+   "pages": 23,
+   "emoji": "📚"
+  },
+  {
+   "id": "l3-ugly-duckling",
+   "title": "미운 아기 오리",
+   "author": "안데르센 원작, 다시 씀",
+   "kind": "동화",
+   "levels": [
+    "grade3"
+   ],
+   "pages": 18,
+   "emoji": "🥚"
+  },
+  {
+   "id": "l1-braille",
+   "title": "점자를 만든 루이 브라유",
+   "author": "다시 씀",
+   "kind": "위인전",
+   "levels": [
+    "grade1"
+   ],
+   "pages": 14,
+   "emoji": "🏡"
+  },
+  {
+   "id": "l1-gold-axe",
+   "title": "금도끼 은도끼",
+   "author": "전래동화, 다시 씀",
+   "kind": "동화",
+   "levels": [
+    "grade1"
+   ],
+   "pages": 14,
+   "emoji": "🌲"
+  },
+  {
+   "id": "l1-good-brothers",
+   "title": "의좋은 형제",
+   "author": "전래동화, 다시 씀",
+   "kind": "동화",
+   "levels": [
+    "grade1"
+   ],
+   "pages": 13,
+   "emoji": "🌱"
+  },
+  {
+   "id": "l1-jangyeongsil",
+   "title": "시계를 만든 장영실",
+   "author": "다시 씀",
+   "kind": "위인전",
+   "levels": [
+    "grade1"
+   ],
+   "pages": 14,
+   "emoji": "🏘️"
+  },
+  {
+   "id": "l1-lion-mouse",
+   "title": "사자와 생쥐",
+   "author": "이솝 원작, 다시 씀",
+   "kind": "동화",
+   "levels": [
+    "grade1"
+   ],
+   "pages": 13,
+   "emoji": "🦁"
+  },
+  {
+   "id": "l1-lump-old-man",
+   "title": "혹부리 영감",
+   "author": "전래동화, 다시 씀",
+   "kind": "동화",
+   "levels": [
+    "grade1"
+   ],
+   "pages": 13,
+   "emoji": "👴"
+  },
+  {
+   "id": "l1-salt-mill",
+   "title": "바닷물은 왜 짤까",
+   "author": "전래동화, 다시 씀",
+   "kind": "동화",
+   "levels": [
+    "grade1"
+   ],
+   "pages": 14,
+   "emoji": "🏠"
+  },
+  {
+   "id": "l1-sejong",
+   "title": "한글을 만든 세종대왕",
+   "author": "다시 씀",
+   "kind": "위인전",
+   "levels": [
+    "grade1"
+   ],
+   "pages": 14,
+   "emoji": "👑"
+  },
+  {
+   "id": "l1-sun-wind",
+   "title": "해님과 바람",
+   "author": "이솝 원작, 다시 씀",
+   "kind": "동화",
+   "levels": [
+    "grade1"
+   ],
+   "pages": 13,
+   "emoji": "☀️"
+  },
+  {
+   "id": "l1-wright",
+   "title": "하늘을 난 라이트 형제",
+   "author": "다시 씀",
+   "kind": "위인전",
+   "levels": [
+    "grade1"
+   ],
+   "pages": 14,
+   "emoji": "👦"
+  },
+  {
+   "id": "lp-ant-grasshopper",
+   "title": "개미와 베짱이",
+   "author": "이솝 원작, 다시 씀",
+   "kind": "동화",
+   "levels": [
+    "preschool"
+   ],
+   "pages": 12,
+   "emoji": "☀️"
+  },
+  {
+   "id": "lp-country-mouse",
+   "title": "시골 쥐와 서울 쥐",
+   "author": "이솝 원작, 다시 씀",
+   "kind": "동화",
+   "levels": [
+    "preschool"
+   ],
+   "pages": 12,
+   "emoji": "🐭"
+  },
+  {
+   "id": "lp-elves-shoemaker",
+   "title": "요정과 구두장이",
+   "author": "그림 형제 원작, 다시 씀",
+   "kind": "동화",
+   "levels": [
+    "preschool"
+   ],
+   "pages": 12,
+   "emoji": "👞"
+  },
+  {
+   "id": "lp-farting-bride",
+   "title": "방귀쟁이 며느리",
+   "author": "전래동화, 다시 씀",
+   "kind": "동화",
+   "levels": [
+    "preschool"
+   ],
+   "pages": 12,
+   "emoji": "👰"
+  },
+  {
+   "id": "lp-giant-turnip",
+   "title": "커다란 순무",
+   "author": "러시아 옛이야기, 다시 씀",
+   "kind": "동화",
+   "levels": [
+    "preschool"
+   ],
+   "pages": 12,
+   "emoji": "👴"
+  },
+  {
+   "id": "lp-three-pigs",
+   "title": "아기 돼지 삼형제",
+   "author": "영국 옛이야기, 다시 씀",
+   "kind": "동화",
+   "levels": [
+    "preschool"
+   ],
+   "pages": 12,
+   "emoji": "🐷"
+  },
+  {
+   "id": "lp-tortoise-hare",
+   "title": "토끼와 거북",
+   "author": "이솝 원작, 다시 씀",
+   "kind": "동화",
+   "levels": [
+    "preschool"
+   ],
+   "pages": 12,
+   "emoji": "🐇"
+  },
+  {
+   "id": "lp-yun-snow",
+   "title": "윤동주 동시: 눈과 반딧불",
+   "author": "윤동주",
+   "kind": "시",
+   "levels": [
+    "preschool"
+   ],
+   "pages": 12,
+   "emoji": "❄️"
+  },
+  {
+   "id": "lp-yun-spring",
+   "title": "윤동주 동시: 봄과 병아리",
+   "author": "윤동주",
+   "kind": "시",
+   "levels": [
+    "preschool"
+   ],
+   "pages": 10,
+   "emoji": "👶"
+  },
+  {
+   "id": "lp-yun-sunshower",
+   "title": "윤동주 동시: 산울림과 귀뚜라미",
+   "author": "윤동주",
+   "kind": "시",
+   "levels": [
+    "preschool"
+   ],
+   "pages": 9,
+   "emoji": "🐦"
+  }
+ ]
+}

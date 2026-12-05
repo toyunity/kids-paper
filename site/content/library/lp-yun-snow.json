@@ -1,0 +1,79 @@
+{
+ "id": "lp-yun-snow",
+ "title": "윤동주 동시: 눈과 반딧불",
+ "author": "윤동주",
+ "kind": "시",
+ "levels": [
+  "preschool"
+ ],
+ "sources": [
+  "https://ko.wikisource.org/wiki/%ED%95%98%EB%8A%98%EA%B3%BC_%EB%B0%94%EB%9E%8C%EA%B3%BC_%EB%B3%84%EA%B3%BC_%EC%8B%9C_%281955%EB%85%84%29/%EB%88%88",
+  "https://ko.wikisource.org/wiki/%ED%95%98%EB%8A%98%EA%B3%BC_%EB%B0%94%EB%9E%8C%EA%B3%BC_%EB%B3%84%EA%B3%BC_%EC%8B%9C_%281955%EB%85%84%29/%EB%B0%98%EB%94%94%EB%B6%88",
+  "https://ko.wikisource.org/wiki/%ED%95%98%EB%8A%98%EA%B3%BC_%EB%B0%94%EB%9E%8C%EA%B3%BC_%EB%B3%84%EA%B3%BC_%EC%8B%9C_%281955%EB%85%84%29/%EC%B0%B8%EC%83%88"
+ ],
+ "chapters": [
+  {
+   "title": "눈",
+   "pages": [
+    {
+     "text": "지난밤에\n눈이 소오복이 왔네",
+     "emoji": "❄️"
+    },
+    {
+     "text": "지붕이랑\n길이랑 밭이랑",
+     "emoji": "🏠"
+    },
+    {
+     "text": "추워 한다고\n덮어주는 이불인가바",
+     "emoji": "🛏️"
+    },
+    {
+     "text": "그러기에\n추운 겨을에만 나리지",
+     "emoji": "⛄"
+    }
+   ]
+  },
+  {
+   "title": "반디불",
+   "pages": [
+    {
+     "text": "가자 가자 가자\n숲으로 가자",
+     "emoji": "🌲"
+    },
+    {
+     "text": "달조각을 주으려\n숲으로 가자.",
+     "emoji": "🌙"
+    },
+    {
+     "text": "그믐밤 반디불은\n부서진 달조각,",
+     "emoji": "✨"
+    },
+    {
+     "text": "가자 가자 가자\n숲으로 가자",
+     "emoji": "🌳"
+    },
+    {
+     "text": "달조각을 주으려\n숲으로 가자.",
+     "emoji": "🌛"
+    }
+   ]
+  },
+  {
+   "title": "참새",
+   "pages": [
+    {
+     "text": "가을지난 마당은 하이얀종이\n참새들이 글씨를 공부하지요.",
+     "emoji": "🐦"
+    },
+    {
+     "text": "째액째액 입으로 받아읽으며\n두발로는 글씨를 연습하지요.",
+     "emoji": "✏️"
+    },
+    {
+     "text": "하로종일 글씨를 공부하여도\n짹자한자 밖에는 더못쓰는걸.",
+     "emoji": "📝"
+    }
+   ]
+  }
+ ]
+}
