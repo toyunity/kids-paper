@@ -7,6 +7,10 @@ const SCREENS = {
   kids: () => import('./screens/kids.js'),
   drill: () => import('./screens/drill.js'),
   paper: () => import('./screens/paper.js'),
+  home: () => import('./screens/home.js'),
+  reading: () => import('./screens/reading.js'),
+  recorder: () => import('./screens/recorder.js'),
+  review: () => import('./screens/review.js'),
 };
 
 let state;

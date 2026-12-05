@@ -26,3 +26,6 @@ export function bookPagesFor(book, date) {
   for (let d = date; d <= end; d = addDays(d, 1)) if (weekdays.includes(weekday(d))) days++;
   return { from: done + 1, to: Math.min(to, done + Math.ceil((to - done) / days)) };
 }
+
+// 그날 신문이 없으면(비축분도 없음) 신문과 따라 쓰기는 할 수 없으므로 빼고 센다.
+export const dayTasks = (kid, date, hasIssue) => tasksFor(kid, date).filter(t => hasIssue || (t !== 'paper' && t !== 'trace'));

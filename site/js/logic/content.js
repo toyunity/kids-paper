@@ -17,3 +17,15 @@ export function levelView(issue, level) {
   const { body, quiz, activities } = issue.levels[level];
   return { section, title, emoji, video, word, body, quiz, activities };
 }
+
+// 신문 파일 가져오기 (브라우저용)
+export async function getJson(path) {
+  const r = await fetch(path);
+  if (!r.ok) throw new Error(`${path} ${r.status}`);
+  return r.json();
+}
+export const loadIndex = () => getJson('content/index.json');
+export async function loadIssue(date, index) {
+  const hit = issueFor(date, index ?? await loadIndex());
+  return hit && getJson(hit.path);
+}

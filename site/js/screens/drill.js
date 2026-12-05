@@ -127,7 +127,7 @@ export function render(el, ctx) {
     if (kind === 'times') drills = { ...drills, times: { ...drills.times, stats } };
     else if (kind === 'muldiv') drills = updateLevels(drills, { mul: mulOk / 10, div: divOk / 5 });
     else drills = updateLevels(drills, { calc: correct / Math.max(1, total) });
-    const kidRec = doneTask({ ...rec, drills }, todayStr(), kind, { correct, total }, new Date().toISOString());
+    const kidRec = doneTask({ ...rec, drills }, ctx.params.date ?? todayStr(), kind, { correct, total }, new Date().toISOString());
     await ctx.save({ ...ctx.state, records: { ...ctx.state.records, [kid.id]: kidRec } });
     const stars = kind === 'times' ? `<div class="stars">${[2, 3, 4, 5, 6, 7, 8, 9].map(d =>
       `<span class="${isMastered(stats, d) ? 'got' : ''}">${d}단 ${isMastered(stats, d) ? '★' : '☆'}</span>`).join('')}</div>

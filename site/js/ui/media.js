@@ -49,6 +49,15 @@ export async function speak(sentences, { onSentence } = {}) {
   if (token === speakToken) onSentence?.(-1);
 }
 
+// [data-say] 버튼: 누르면 그 글을 읽어 준다. 한국어 음성이 있을 때만 .say 버튼을 보인다.
+export function wireSay(root, { before } = {}) {
+  root.addEventListener('click', e => { const b = e.target.closest('[data-say]'); if (b) { before?.(); speak([b.dataset.say]); } });
+  return koreanVoice().then(v => {
+    if (v && root.isConnected) root.querySelectorAll('.say').forEach(b => { b.hidden = false; });
+    return v;
+  });
+}
+
 // ---- 녹음 (maxMs가 지나면 저절로 멈춤)
 export async function startRecording({ maxMs = 60000 } = {}) {
   const mime = pickAudioMime(t => !!globalThis.MediaRecorder?.isTypeSupported?.(t));

@@ -36,3 +36,10 @@ test('교재 진도 나누기', () => {
   assert.equal(bookPagesFor(b, '2027-01-09'), null);                    // 토요일
   assert.equal(bookPagesFor(b, '2027-01-01'), null);                    // 시작 전
 });
+
+test('신문이 없는 날은 신문·따라 쓰기를 빼고 셈', async () => {
+  const { dayTasks } = await import('../site/js/logic/schedule.js');
+  const kid = { schedule: defaultSchedule('grade1'), books: [] };
+  assert.deepEqual(dayTasks(kid, '2027-01-11', true), ['paper', 'trace', 'calc', 'reading']);
+  assert.deepEqual(dayTasks(kid, '2027-01-11', false), ['calc', 'reading']);
+});
