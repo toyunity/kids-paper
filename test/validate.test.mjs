@@ -98,3 +98,15 @@ test('validateAll: 문제·도서·책장·교육과정 파일까지 검사', ()
   assert.ok(errs.some(e => e.includes('b-3') && e.includes('제목')), errs.join('\n'));   // 다 읽은 책 ✔·보너스가 제목으로 맞추므로 같아야 함
   assert.equal(errs.length, 5, errs.join('\n'));
 });
+test('answerValue: 시각(시·분·초)과 겹친 길이 단위는 모든 자리를 셈', () => {
+  assert.equal(answerValue('2시 30분'), 150); assert.notEqual(answerValue('3시 30분'), answerValue('4시 30분'));
+  assert.equal(answerValue('3시 20분 10초'), 12010); assert.equal(answerValue('1시간 20분 10초'), 4810);
+  assert.equal(answerValue('3 cm 6 mm'), 36); assert.equal(answerValue('3cm 6mm'), 36);
+  assert.equal(answerValue('4 km 300 m'), 4300); assert.equal(answerValue('2 m 15 cm'), 215);
+  assert.equal(answerValue('36 mm'), 36);
+});
+test('check가 있으면 정답과 같은 값의 다른 보기는 거절(어느 쪽이 맞는지 check로 가릴 수 없음)', () => {
+  const twin = o => change(g => { Object.assign(g.levels.grade3['2026-12-08'][3], { options: o, answer: 0, check: '400 + 500' }); });
+  assert.match(validateProblems(twin(['약 900명이라서 열 수 없어요.', '약 900명이라서 열 수 있어요.', '약 800명']), cur(), '2026-12-07').join(), /같은 값/);
+  assert.deepEqual(validateProblems(twin(['약 900명이라서 열 수 없어요.', '약 1000명이 넘어서 열 수 있어요.', '약 800명']), cur(), '2026-12-07'), []);
+});

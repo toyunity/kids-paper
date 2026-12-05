@@ -38,14 +38,18 @@ export function evalCheck(expr) {
   } catch { return null; }
 }
 
-// 보기 글에서 값 읽기. 시간은 가장 작은 단위(분·초)로, 분수·대분수는 소수로.
+// 보기 글에서 값 읽기. 시간·시각은 가장 작은 단위(분·초)로, 겹친 길이(km m, m cm, cm mm)는 작은 단위로, 분수·대분수는 소수로.
 export function answerValue(text) {
   const t = String(text ?? '').replace(/(\d),(?=\d{3})/g, '$1');
   let m;
-  if ((m = t.match(/(\d+)시간\s*(\d+)분/))) return +m[1] * 60 + +m[2];
+  if ((m = t.match(/(\d+)시간?\s*(\d+)분\s*(\d+)초/))) return (+m[1] * 60 + +m[2]) * 60 + +m[3];
+  if ((m = t.match(/(\d+)시간?\s*(\d+)분/))) return +m[1] * 60 + +m[2];
   if ((m = t.match(/(\d+)분\s*(\d+)초/))) return +m[1] * 60 + +m[2];
   if ((m = t.match(/(\d+)시간/))) return +m[1] * 60;
   if ((m = t.match(/(\d+)(분|초)/))) return +m[1];
+  if ((m = t.match(/(\d+)\s*km\s*(\d+)\s*m(?!m)/))) return +m[1] * 1000 + +m[2];
+  if ((m = t.match(/(\d+)\s*m\s*(\d+)\s*cm/))) return +m[1] * 100 + +m[2];
+  if ((m = t.match(/(\d+)\s*cm\s*(\d+)\s*mm/))) return +m[1] * 10 + +m[2];
   if ((m = t.match(/(\d+)\s*[과와]\s*(\d+)\/(\d+)/))) return +m[1] + m[2] / m[3];
   if ((m = t.match(/(\d+)\/(\d+)/))) return m[1] / m[2];
   if ((m = t.match(/\d+(\.\d+)?/))) return +m[0];
@@ -161,6 +165,7 @@ export function validateProblems(file, curriculum, name) {
         if (q.check != null) {
           const want = evalCheck(q.check), got = q.type === 'choice' ? answerValue(q.options?.[q.answer]) : null;
           if (want == null || got == null || Math.abs(want - got) > 1e-9) errs.push(`${qa}.check: ${q.check} = ${want}인데 정답 보기는 ${q.options?.[q.answer]}`);
+          else if (q.options.some((o, j) => j !== q.answer && (v => v != null && Math.abs(v - got) < 1e-9)(answerValue(o)))) errs.push(`${qa}.options: 정답과 같은 값(${got})인 보기가 또 있어 check로 맞는지 가릴 수 없음 — 보기마다 수를 다르게`);
         }
       });
     }
