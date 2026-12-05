@@ -39,3 +39,18 @@ export async function hashPin(pin) {
 export async function checkPin(state, pin) {
   return !!state.pinHash && (await hashPin(pin)) === state.pinHash;
 }
+
+// 어느 화면을 보여 줄지. 설정을 마친 기기에서 설정 링크를 열면 PIN 화면으로 보낸다(가족 설정을 몰래 바꾸지 못하게).
+export function screenFor(state, name, hasKid) {
+  if (!(state.family && state.pinHash && state.deviceKids.length)) return 'setup';
+  if (name === 'setup') return 'parent';
+  return !hasKid && name !== 'kids' && name !== 'parent' ? 'kids' : name;
+}
+
+// 붙여 넣은 설정 링크(전체 주소) 읽기
+export function setupFromLink(text) {
+  let hash;
+  try { hash = new URL(String(text).trim()).hash; } catch { return { ok: false, error: 'bad-link' }; }
+  if (!hash.startsWith('#/setup?')) return { ok: false, error: 'bad-link' };
+  return parseSetup(Object.fromEntries(new URLSearchParams(hash.slice('#/setup?'.length))));
+}

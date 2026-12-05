@@ -1,0 +1,12 @@
+name: content-branch
+# 예약 작업이 신문 브랜치를 올렸다는 신호만 낸다. 검사·합치기·배포는 main의 pages 워크플로가 한다
+# (이 파일은 브랜치 쪽 정의로 돌기 때문에 여기서는 아무 권한도 쓰지 않는다).
+on:
+  push:
+    branches: ['claude/content-*']
+permissions: {}
+jobs:
+  notice:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "신문 브랜치가 올라왔어요. main의 pages 워크플로가 신문 파일만 골라 합칩니다."

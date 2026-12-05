@@ -4,7 +4,7 @@ export function enqueue(queue, item) {
   return i < 0 ? [...queue, item] : queue.map((q, j) => (j === i ? item : q));
 }
 
-const DROP = ['bad-path', 'too-big', 'bad-request'];   // 다시 보내도 안 되는 것: 그 항목만 버림
+const DROP = ['bad-path', 'too-big', 'bad-request', 'restore-first'];   // 다시 보내도 안 되는 것: 그 항목만 버림
 
 export async function flush(queue, send) {
   let rest = [...queue], sent = 0;
@@ -14,7 +14,7 @@ export async function flush(queue, send) {
     try { res = await send(rest[0]); } catch { return stop('offline'); }
     if (res?.ok) sent++;
     else if (res?.error === 'bad-code') return stop('bad-code');
-    else if (DROP.includes(res?.error)) dropped.push(rest[0]);
+    else if (DROP.includes(res?.error)) dropped.push({ ...rest[0], error: res.error });
     else return stop('offline');   // server 등: 나중에 다시
     rest = rest.slice(1);
   }

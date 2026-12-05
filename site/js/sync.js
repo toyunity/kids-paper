@@ -4,7 +4,7 @@ import { enqueue, flush, settle, stateItem, dayItem, mediaItem, toRequest } from
 import { exportBackup, importBackup } from './logic/backup.js';
 import { getMedia } from './store.js';
 
-let app = null;   // { get(): state, save(state): Promise<boolean> }
+let app = null;   // { get(): state, save(state): Promise<boolean>, timeoutMs? }
 export const initSync = a => { app = a; };
 
 export const enqueueState = (state, kid) => ({ ...state, queue: enqueue(state.queue, stateItem(kid)) });
@@ -29,7 +29,8 @@ function dayJson(state, kid, date) {
 }
 
 async function post(relayUrl, req) {
-  const res = await fetch(relayUrl, { method: 'POST', body: JSON.stringify(req) });   // 헤더 없이: text/plain이라 사전 요청이 없음
+  // 헤더 없이: text/plain이라 사전 요청이 없음. 응답이 멈추면 끊어서 다음 올리기가 막히지 않게 한다(큰 녹음도 넉넉히 3분).
+  const res = await fetch(relayUrl, { method: 'POST', body: JSON.stringify(req), signal: AbortSignal.timeout(app?.timeoutMs ?? 180000) });
   if (!res.ok) throw new Error(`relay ${res.status}`);
   return res.json();
 }
@@ -37,7 +38,16 @@ async function post(relayUrl, req) {
 export function makeSend(state) {
   return async item => {
     const st = app?.get() ?? state, family = st.family;
-    if (item.source === 'state') return post(family.relayUrl, toRequest(item, family, 'utf8', exportBackup(st)));
+    if (item.source === 'state') {
+      // 이 기기가 아직 드라이브의 state.json을 본 적이 없으면(새 기기·지운 기기) 먼저 확인한다.
+      // 있으면 덮어쓰지 않고 부모에게 [드라이브에서 복원]을 먼저 하라고 알린다.
+      if (!(st.driveSeen ?? []).includes(item.kid)) {
+        const got = await post(family.relayUrl, { action: 'get', code: family.code, family: family.id, kid: item.kid, path: 'state.json' });
+        if (got.ok) return { ok: false, error: 'restore-first' };
+        if (got.error !== 'not-found') return got;   // 코드 틀림·서버 오류: 모르면 올리지 않는다
+      }
+      return post(family.relayUrl, toRequest(item, family, 'utf8', exportBackup(st)));
+    }
     if (item.source === 'day') return post(family.relayUrl, toRequest(item, family, 'utf8', dayJson(st, item.kid, item.ref)));
     const blob = await getMedia(item.ref);
     if (!blob) return { ok: false, error: 'bad-request' };   // 파일이 없으면 이 항목만 버린다
@@ -59,8 +69,16 @@ async function run(state) {
   const left = new Set(r.queue.map(i => i.seq));
   const done = new Set(st.queue.filter(i => !left.has(i.seq)).map(i => i.seq));
   const latest = app?.get() ?? st;
-  const error = r.stopped === 'bad-code' ? '가족 코드가 맞지 않아요' : r.dropped.length ? `올리지 못하고 뺀 파일: ${r.dropped.map(d => d.path).join(', ')}` : null;
-  const next = { ...latest, queue: settle(latest.queue, done), sync: { status: r.stopped ?? 'ok', error: error ?? (r.stopped ? latest.sync?.error ?? null : null), at: new Date().toISOString() } };
+  const dropped = new Set(r.dropped.map(d => d.seq));
+  const restore = [...new Set(r.dropped.filter(d => d.error === 'restore-first').map(d => d.kid))];
+  const seen = st.queue.filter(i => i.source === 'state' && done.has(i.seq) && !dropped.has(i.seq)).map(i => i.kid);
+  const others = r.dropped.filter(d => d.error !== 'restore-first');
+  const error = r.stopped === 'bad-code' ? '가족 코드가 맞지 않아요'
+    : restore.length ? `드라이브에 ${restore.join(', ')}의 예전 기록이 있어요. 부모 화면 → 기기에서 [드라이브에서 복원]을 먼저 해 주세요.`
+    : others.length ? `올리지 못하고 뺀 파일: ${others.map(d => d.path).join(', ')}` : null;
+  const status = r.stopped ?? (restore.length ? 'restore-first' : 'ok');
+  const next = { ...latest, queue: settle(latest.queue, done), driveSeen: [...new Set([...(latest.driveSeen ?? []), ...seen])],
+    sync: { status, error: error ?? (r.stopped ? latest.sync?.error ?? null : null), at: new Date().toISOString() } };
   if (app) await app.save(next);
   globalThis.dispatchEvent?.(new Event('synced'));
   return next;

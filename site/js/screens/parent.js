@@ -1,5 +1,5 @@
 // 부모 모드 (PIN 4자리): 하루 확인과 도장, 리워드, 아이 설정, 책, 다음 주 신문, 기기·백업
-import { checkPin, LEVELS, LEVEL_LABEL, parseSetup } from '../logic/state.js';
+import { checkPin, LEVELS, LEVEL_LABEL, setupFromLink } from '../logic/state.js';
 import { dayTasks } from '../logic/schedule.js';
 import { applyStamp, markRedo, weekComplete, addBonus, dayComplete, stampCount } from '../logic/stamps.js';
 import { issueFor, loadIndex, loadIssue, levelView, getJson } from '../logic/content.js';
@@ -20,11 +20,11 @@ const INPUTS = [['pen', '펜'], ['keyboard', '글자'], ['voice', '말']];
 const RECORDERS = [['german', '저먼식'], ['baroque', '바로크식']];
 const FACE = { fun: '😊 재미있었어요', wow: '😮 신기했어요', meh: '😐 그저 그랬어요' };
 const STAMP = '<svg width="58" height="58" viewBox="0 0 58 58" aria-hidden="true"><circle cx="29" cy="29" r="26.5" fill="none" stroke="#D93A2B" stroke-width="3"/><circle cx="29" cy="29" r="22" fill="none" stroke="#D93A2B" stroke-width="1.2"/><text x="29" y="27" text-anchor="middle" font-family="Jua" font-size="15" fill="#D93A2B">참 잘</text><text x="29" y="41" text-anchor="middle" font-family="Jua" font-size="13" fill="#D93A2B">했어요</text></svg>';
-const LINK_ERR = { 'bad-relay': '중계 주소가 https로 시작하지 않아요.', 'bad-family': '가족 이름 형식이 맞지 않아요.', 'short-code': '가족 코드가 너무 짧아요(12자 이상).' };
+const LINK_ERR = { 'bad-relay': '중계 주소가 https로 시작하지 않아요.', 'bad-family': '가족 이름 형식이 맞지 않아요.', 'short-code': '가족 코드가 너무 짧아요(12자 이상).', 'bad-link': '받은 설정 링크를 통째로 붙여 넣어 주세요.' };
 
 // 부모 모드를 벗어나면 다시 잠근다. 5번 틀리면 30초 기다리기.
 let unlocked = false, fails = 0, waitUntil = 0;
-addEventListener('hashchange', () => { if (!location.hash.startsWith('#/parent')) unlocked = false; });
+addEventListener('hashchange', () => { if (!location.hash.startsWith('#/parent')) { unlocked = false; view.date = null; } });   // 다음에 들어오면 오늘 날짜부터
 const view = { tab: 'day', kidId: null, date: null, justStamped: false };
 const dateLabel = d => { const [, m, day] = d.split('-').map(Number); return `${m}월 ${day}일 ${DAY[weekday(d)]}요일`; };
 const myKids = ctx => ctx.state.kids.filter(k => ctx.state.deviceKids.includes(k.id));
@@ -312,10 +312,9 @@ function deviceTab(box, ctx, redraw) {
   };
   $('#pen-reset').onclick = () => { resetPenSeen(); say('펜 감지를 초기화했어요.'); };
   $('#relink').onclick = async () => {
-    let params;
-    try { params = Object.fromEntries(new URLSearchParams(new URL($('#link').value.trim()).hash.split('?')[1] ?? '')); } catch { return say('링크를 확인해 주세요.'); }
-    const r = parseSetup(params);
+    const r = setupFromLink($('#link').value);
     if (!r.ok) return say(LINK_ERR[r.error]);
-    await ctx.save({ ...ctx.state, family: r.family }); $('#link').value = ''; say('가족 코드를 바꿨어요.');
+    await ctx.save({ ...ctx.state, family: r.family, sync: null }); $('#link').value = ''; say('가족 코드를 바꿨어요.');
+    flushNow().then(redraw);
   };
 }

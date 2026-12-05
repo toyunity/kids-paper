@@ -1,28 +1,50 @@
 name: pages
+# main에 올리면 검사 후 배포한다.
+# 주간 예약 작업은 claude/content-* 브랜치에만 올린다. 그 브랜치의 content-branch 워크플로가 끝나면(workflow_run)
+# 이 워크플로(항상 main에 있는 정의)가 신문 파일만 골라 main에 합치고, 검사하고, 배포한다.
 on:
   push:
     branches: [main]
   workflow_dispatch:
+  workflow_run:
+    workflows: [content-branch]
+    types: [completed]
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   deploy:
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && startsWith(github.event.workflow_run.head_branch, 'claude/content-'))
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: 신문 브랜치 합치기 (신문 파일만, 브랜치의 코드는 실행하지 않음)
+        if: github.event_name == 'workflow_run'
+        env:
+          SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch --no-tags origin "$SHA"
+          node tools/merge-content.mjs "$SHA"
       - run: npm test
       - run: node tools/validate-content.mjs   # 신문 검사가 실패하면 배포하지 않음
+      - name: 합친 것을 main에 올리기
+        if: github.event_name == 'workflow_run'
+        run: git push origin HEAD:main
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -1,5 +1,5 @@
 // 설정 링크 → 도장 PIN → 이 기기에서 쓸 아이 추가(아이마다 리워드 정하기 단계) → 홈
-import { parseSetup, addKid, hashPin, NAME_RE, LEVEL_LABEL } from '../logic/state.js';
+import { parseSetup, setupFromLink, addKid, hashPin, NAME_RE, LEVEL_LABEL } from '../logic/state.js';
 import { esc } from '../ui/dom.js';
 import { rewardEditor } from '../ui/rewards.js';
 import { enqueueState } from '../sync.js';
@@ -8,6 +8,7 @@ const LINK_ERR = {
   'bad-relay': '중계 주소가 https로 시작하지 않아요.',
   'bad-family': '가족 이름에는 한글, 영문, 숫자만 쓸 수 있어요.',
   'short-code': '가족 코드가 너무 짧아요(12자 이상).',
+  'bad-link': '받은 링크를 통째로 붙여 넣어 주세요.',
 };
 
 const frame = body => `<header class="topbar"><h1 style="font-size:28px">우리 신문 처음 설정</h1></header><div class="page">${body}</div>`;
@@ -17,18 +18,35 @@ export async function render(el, ctx) {
   if (p.relay || p.family || p.code) {
     const r = parseSetup(p);
     history.replaceState(null, '', '#/setup');     // 가족 코드를 주소창과 방문 기록에서 지운다
+    if (ctx.state.pinHash) return render(el, { ...ctx, params: {} });   // PIN을 정한 뒤에는 링크로 가족 설정을 바꾸지 않는다(부모 화면에서)
     if (!r.ok) {
       el.innerHTML = frame(`<p class="note">설정 링크가 맞지 않아요. ${LINK_ERR[r.error]} 아빠에게 새 링크를 받아 주세요.</p>`);
       return;
     }
     await ctx.save({ ...ctx.state, family: r.family });
   }
-  if (!ctx.state.family) {
-    el.innerHTML = frame('<p class="note">아빠에게 받은 설정 링크로 열어 주세요.</p>');
-    return;
-  }
+  if (!ctx.state.family) return linkStep(el, ctx);
   if (!ctx.state.pinHash) return pinStep(el, ctx);
   kidsStep(el, ctx);
+}
+
+// 홈 화면에 추가한 앱은 브라우저와 저장소가 따로일 수 있어서, 링크를 눌러 열 수 없으면 붙여 넣는다
+function linkStep(el, ctx) {
+  el.innerHTML = frame(`
+    <form class="sheet stack" id="link-form">
+      <h2>설정 링크 넣기</h2>
+      <p>아빠에게 받은 설정 링크를 눌러 열거나, 링크를 복사해서 아래에 붙여 넣어 주세요.</p>
+      <label>설정 링크 <input id="link" type="url" autocomplete="off" required></label>
+      <p class="err" id="err" role="alert"></p>
+      <div><button class="primary">설정 시작</button></div>
+    </form>`);
+  el.querySelector('#link-form').onsubmit = async e => {
+    e.preventDefault();
+    const r = setupFromLink(el.querySelector('#link').value);
+    if (!r.ok) return void (el.querySelector('#err').textContent = LINK_ERR[r.error]);
+    await ctx.save({ ...ctx.state, family: r.family });
+    pinStep(el, ctx);
+  };
 }
 
 function pinStep(el, ctx) {

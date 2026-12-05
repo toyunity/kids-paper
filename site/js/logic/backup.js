@@ -1,8 +1,8 @@
-// 백업 파일: 가족 코드·PIN·올릴 목록은 넣지 않는다. 복원할 때 그 기기의 것을 그대로 둔다.
+// 백업 파일: 가족 코드·PIN·올릴 목록·동기화 상태는 넣지 않는다. 복원할 때 그 기기의 것을 그대로 둔다.
 const VERSION = 1;
 
 export function exportBackup(state) {
-  const { queue, pinHash, family, ...rest } = state;
+  const { queue, pinHash, family, driveSeen, sync, ...rest } = state;
   return JSON.stringify({ ...rest, family: family && { id: family.id, relayUrl: family.relayUrl }, exportedAt: new Date().toISOString() });
 }
 
@@ -16,6 +16,7 @@ export function importBackup(text, current) {
   return { ok: true, state: {
     ...rest,
     family: current.family, pinHash: current.pinHash, queue: current.queue ?? [],
+    driveSeen: [...new Set([...(current.driveSeen ?? []), ...ids])],   // 고른 기록이므로 이 아이들은 드라이브에 올려도 된다
     deviceKids: mine.length ? mine : (rest.deviceKids ?? ids).filter(id => ids.includes(id)),
   } };
 }
