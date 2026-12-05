@@ -1,0 +1,62 @@
+/* 깍두기 공책 위의 신문: 흰 종이, 연한 파란 칸, 남색 잉크, 형광펜 노랑, 빨간 도장 */
+@import url('https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Nanum+Pen+Script&display=swap');
+
+:root {
+  --paper: #ffffff;
+  --grid: #DCE9F6;
+  --rule: #9CC0E6;
+  --ink: #1E2B4A;
+  --muted: #5B6680;
+  --stamp: #D93A2B;
+  --marker: #FFE55C;
+  --marker-soft: #FFF3B8;
+  --news: #2F6FDB;
+  --display: 'Jua', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  --text: 'Gowun Dodum', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  --hand: 'Nanum Pen Script', cursive;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html, body { margin: 0; height: 100%; }
+body {
+  background-color: var(--paper);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 28px 28px;
+  color: var(--ink);
+  font: 20px/1.6 var(--text);
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior: none;
+}
+#app { min-height: 100%; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+
+h1, h2, h3, .j { font-family: var(--display); font-weight: 400; line-height: 1.15; margin: 0; }
+h1 { font-size: 36px; text-wrap: balance; }
+h2 { font-size: 26px; }
+p { margin: 0; }
+
+button, .btn {
+  font: inherit; color: inherit; cursor: pointer;
+  min-height: 56px; min-width: 56px; padding: 0 22px;
+  border: 2px solid var(--ink); border-radius: 999px; background: var(--paper);
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  touch-action: manipulation; text-decoration: none;
+}
+button:focus-visible, .btn:focus-visible, input:focus-visible { outline: 3px solid var(--news); outline-offset: 3px; }
+button:disabled { opacity: .45; cursor: default; }
+.primary { background: var(--ink); color: #fff; border-color: var(--ink); font-family: var(--display); font-size: 24px; min-height: 64px; padding: 0 32px; }
+.stamp-btn { background: var(--stamp); color: #fff; border-color: var(--stamp); font-family: var(--display); font-size: 24px; min-height: 64px; }
+input, select, textarea { font: inherit; font-size: 20px; min-height: 56px; padding: 8px 14px; border: 2px solid var(--ink); border-radius: 10px; background: var(--paper); color: var(--ink); }
+
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 28px; background: var(--paper); border-bottom: 2px solid var(--ink); flex-wrap: wrap; }
+.topbar.parent { background: var(--ink); color: #fff; }
+.topbar.parent button { border-color: #fff; background: transparent; color: #fff; }
+.page { padding: 28px; display: grid; gap: 24px; }
+
+.sheet { position: relative; background: var(--paper); border: 2px solid var(--ink); border-radius: 4px; box-shadow: 6px 6px 0 var(--ink); padding: 24px; }
+.tab { position: absolute; top: -38px; left: 22px; height: 36px; padding: 0 18px; display: flex; align-items: center; background: var(--news); color: #fff; border: 2px solid var(--ink); border-bottom: 0; border-radius: 10px 10px 0 0; font: 20px var(--display); }
+.note { background: var(--marker-soft); border: 2px solid var(--ink); border-radius: 14px; padding: 16px 20px; }
+.mark { background: var(--marker); border-radius: 3px; box-shadow: 0 0 0 3px var(--marker); }
+.small { font-size: 16px; color: var(--muted); }
+.screen-name { padding: 28px; }
+
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
