@@ -1,4 +1,4 @@
-// 앱 껍데기는 캐시 먼저, content/는 네트워크 먼저 (새 신문이 바로 보이게).
+// 모두 네트워크 먼저 (열 때마다 새 앱과 새 신문), 인터넷이 없을 때만 캐시.
 const CACHE = 'shell-v1';
 
 self.addEventListener('install', () => self.skipWaiting());
@@ -12,12 +12,7 @@ self.addEventListener('fetch', e => {
   // no-cache: 브라우저 HTTP 캐시(Pages는 10분)에 남은 옛 파일을 받아 새 파일과 섞어 두지 않게 서버에 꼭 확인한다.
   const get = () => fetch(e.request, { cache: 'no-cache' });
   const put = res => { if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); } return res; };
-  if (url.pathname.includes('/content/')) {
-    e.respondWith(get().then(put).catch(() => caches.match(e.request)));
-  } else {
-    e.respondWith(caches.match(e.request).then(hit => {
-      const net = get().then(put);
-      return hit || net;   // 캐시를 먼저 보여 주고 뒤에서 새로 받아 둔다
-    }));
-  }
+  // 앱 파일도 신문도 네트워크 먼저: 홈 화면 아이콘으로 열 때마다 새 버전. 인터넷이 없을 때만 캐시.
+  // ponytail: 시간 제한 없음. 와이파이가 아주 느리면 열리는 것도 느림, 그러면 몇 초 뒤 캐시로 넘기기.
+  e.respondWith(get().then(put).catch(() => caches.match(e.request)));
 });
