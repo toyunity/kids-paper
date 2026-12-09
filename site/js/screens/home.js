@@ -3,7 +3,7 @@ import { dayTasks, openDates, bookPagesFor } from '../logic/schedule.js';
 import { dayComplete, stampCount, nextReward, rewardsDue, doneTask } from '../logic/stamps.js';
 import { issueFor, loadIndex, loadIssue, levelView, heroOf } from '../logic/content.js';
 import { todayStr, weekday } from '../logic/dates.js';
-import { mondayOf, loadProblems, hasStudyOn, studyFor } from '../logic/study.js';
+import { mondayOf, loadProblems, studyFor, studyTasks } from '../logic/study.js';
 import { loadLessonIndex, hasLessonOn, currentLesson } from '../logic/lessons.js';
 import { splitSentences } from '../ui/media.js';
 import { esc, photoHtml } from '../ui/dom.js';
@@ -19,6 +19,7 @@ const TASK = {
   times: ['✖️', '구구단', '3분 도전'], muldiv: ['🧮', '연산', '세로셈 계산'], calc: ['➕', '셈하기', '10문제'],
   review: ['📝', '복습 퀴즈', '이번 주 신문'],
 };
+const SUBJ_ICON = { 국어: '📘', 수학: '🔢', 과학: '🔬', 사회: '🌏' };   // 교과 문제 과목별 칸 (재미 활동 스펙 3.3)
 const BOARD = 20;   // 도장판 한 장의 칸 수
 // 동기화 점: 빨강=가족 코드 문제나 드라이브 복원 필요, 회색=올릴 것 남음, 초록=다 올림
 const syncDot = st => (['bad-code', 'restore-first'].includes(st.sync?.status) ? ['bad', '부모님께 알려 주세요'] : st.queue.length ? ['wait', `올릴 것 ${st.queue.length}개`] : ['ok', '다 올렸어요']);
@@ -27,6 +28,7 @@ const dotHtml = st => { const [cls, label] = syncDot(st); return `<i class="${cl
 const dateLabel = d => { const [, m, day] = d.split('-').map(Number); return `${m}월 ${day}일 ${DAY[weekday(d)]}요일`; };
 const hrefOf = (t, d, today) => {
   const q = d === today ? '' : `?date=${d}`;
+  if (t.startsWith('study:')) return `#/study/${d}?s=${encodeURIComponent(t.slice(6))}`;
   return { paper: `#/paper/${d}`, study: `#/study/${d}`, lesson: `#/lesson/${d}`, trace: `#/paper/${d}?only=trace`, review: `#/review/${d}` }[t] ?? `#/drill/${t}${q}`;
 };
 
@@ -48,7 +50,7 @@ export async function render(el, ctx) {
 
   // 마지막 수업을 통과한 날에도 이미 한 칸은 남긴다
   const hasLesson = d => hasLessonOn(lessons, rec) || !!rec.days[d]?.tasks?.lesson;
-  const tasksOf = d => dayTasks(kid, d, !index || !!issueFor(d, index), hasStudyOn(probs[mondayOf(d)], kid.level, d), hasLesson(d));
+  const tasksOf = d => dayTasks(kid, d, !index || !!issueFor(d, index), studyTasks(probs[mondayOf(d)], kid.level, d, rec.days[d]), hasLesson(d));
   const stamped = d => rec.stamps.some(s => s.kind === 'day' && s.date === d);
   const isDone = (d, t) => !!rec.days[d]?.tasks?.[t]?.done;
   const [yesterday] = openDates(today);
@@ -63,8 +65,9 @@ export async function render(el, ctx) {
         <span><span class="j tname">${esc(book.title)}</span><span class="tsub">${p ? `${p.from}~${p.to}쪽` : ''}</span></span>
         ${done ? `<span class="tsub">부모님 확인 기다려요</span>${CHECK}` : `<button type="button" data-book="${esc(book.id)}" data-date="${d}">다 했어요</button>`}</div>`;
     }
-    const [ico, name, sub] = TASK[t];
-    const n = t === 'study' && studyFor(probs[mondayOf(d)], kid.level, d)?.length;
+    const subj = t.startsWith('study:') && t.slice(6);
+    const [ico, name, sub] = subj ? [SUBJ_ICON[subj] ?? '🧠', esc(subj), ''] : TASK[t];
+    const n = (t === 'study' || subj) && studyFor(probs[mondayOf(d)], kid.level, d)?.filter(q => !subj || q.subject === subj).length;
     const what = t === 'paper' ? issues[d]?.title : t === 'trace' ? issues[d] && `'${issues[d].word.term}' 따라 쓰기`
       : n ? `${n}문제` : t === 'lesson' ? (done ? rec.days[d].tasks.lesson.data?.title : currentLesson(lessons, rec)?.title) : null;
     return `<a class="tile ${done ? 'done' : ''}" href="${hrefOf(t, d, today)}"><span class="ico" aria-hidden="true">${ico}</span>

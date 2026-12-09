@@ -30,6 +30,8 @@ export function bookPagesFor(book, date) {
   return { from: done + 1, to: Math.min(to, done + Math.ceil((to - done) / days)) };
 }
 
-// 그날 신문이 없으면(비축분도 없음) 신문과 따라 쓰기를, 교과 문제가 없으면 study를, 수업이 없으면 lesson을 빼고 센다.
-export const dayTasks = (kid, date, hasIssue, hasStudy = true, hasLesson = true) => tasksFor(kid, date)
-  .filter(t => (hasIssue || (t !== 'paper' && t !== 'trace')) && (hasStudy || t !== 'study') && (hasLesson || t !== 'lesson'));
+// 그날 신문이 없으면(비축분도 없음) 신문과 따라 쓰기를, 수업이 없으면 lesson을 빼고 센다.
+// study 한 줄은 그날의 교과 문제 할 일 목록(studyTasks: 과목별, 한 칸, 또는 없음)으로 바꿔 끼운다.
+export const dayTasks = (kid, date, hasIssue, study = ['study'], hasLesson = true) => tasksFor(kid, date)
+  .flatMap(t => (t === 'study' ? study : [t]))
+  .filter(t => (hasIssue || (t !== 'paper' && t !== 'trace')) && (hasLesson || t !== 'lesson'));
