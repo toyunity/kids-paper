@@ -18,3 +18,22 @@ test('그림 속 수가 내용과 같다', () => {
   assert.equal((b.match(/data-block="ten"/g) ?? []).length, 4);
   assert.equal((b.match(/data-block="one"/g) ?? []).length, 8);
 });
+test('받아올림·받아내림 모형 수', () => {
+  const n = (s, re) => (s.match(re) ?? []).length;
+  const kinds = s => ['hundred', 'ten', 'one'].map(k => n(s, new RegExp(`data-block="${k}"`, 'g')));
+  const add = { fig: 'blocks', a: 785, b: 467, op: '+', frames: ['show', 'ones', 'carry-ones', 'tens', 'carry-tens', 'hundreds', 'result'] };
+  const carry = figHtml(add, 2);
+  assert.deepEqual(kinds(carry), [11, 15, 12]);                       // 일 12개를 묶는 중, 십 위에 노란 막대 1개
+  assert.equal(n(carry, /data-block="ten" class="new/g), 1);
+  assert.deepEqual(kinds(figHtml(add, 6)), [12, 5, 2]);                 // 1252: 백 12, 십 5, 일 2
+  const sub = { fig: 'blocks', a: 302, b: 158, op: '-' };
+  const both = figHtml({ ...sub, frames: ['show', 'borrow-hundreds', 'borrow-tens'] }, 2);
+  assert.deepEqual(kinds(both), [2, 9, 12]);
+  assert.equal(n(both, /data-block="one" class="new/g), 10);
+  // 십이 0이면 borrow-tens 한 frame에서 백 1개 → 십 10개 → 십 1개 → 일 10개를 같이 푼다(세로셈과 같게)
+  const through = figHtml({ ...sub, frames: ['show', 'borrow-tens'] }, 1);
+  assert.deepEqual(kinds(through), [2, 9, 12]);
+  assert.equal(n(through, /data-block="one" class="new/g), 10);
+  assert.equal(n(through, /class="ghost/g), 2);                         // 빌려 준 백 1개, 십 1개
+  assert.doesNotThrow(() => figHtml({ fig: 'blocks', a: 248 }, NaN));
+});

@@ -306,8 +306,8 @@ a.tile:focus-visible { outline: 3px solid var(--news); outline-offset: 3px; }
 /* 수학 그림 틀: 수 모형·세로셈 (js/ui/figs.js). 새로 생긴 것(.in)은 서서히 나타난다 */
 .fig { display: block; max-width: 100%; height: auto; margin: 0 auto; background: #FBFDFF; border: 2px dashed var(--rule); border-radius: 12px; font-family: var(--display); }
 .fig text { fill: var(--ink); }
-.fig .hd, .fig .cap { font-size: 22px; }
-.fig .num { font-size: 30px; }
+.fig .hd, .fig .cap { font-size: 32px; }   /* 가장 넓은 수 모형(1050)이 600px 칸으로 줄어도 18px 넘게 */
+.fig .num { font-size: 40px; }
 .fig .dig { font-size: 56px; }
 .fig .sm { font-size: 30px; fill: var(--stamp); }
 .fig .now { fill: var(--marker-soft); }

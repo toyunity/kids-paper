@@ -29,7 +29,7 @@ export function columnSteps(a, b, op) {
 }
 
 export function figHtml(fig, frame = 0) {
-  const frames = fig.frames ?? ['show'], k = Math.min(Math.max(frame, 0), frames.length - 1);
+  const frames = fig.frames ?? ['show'], k = Math.min(Math.max(frame | 0, 0), frames.length - 1);
   return (fig.fig === 'vertical' ? vertical : blocks)(fig, frames, k);
 }
 
@@ -93,6 +93,17 @@ function blockState(fig, frames, k) {
   const cols = [0, 1, 2].map(c => ({ a: many(count(a, c)), b: op === '+' ? many(count(b, c)) : [], m: null, up: [] }));
   const gather = (col, now) => { if (col.m) return; col.m = [...col.a, ...col.b, ...col.up]; col.a = []; col.b = []; col.up = []; if (now) col.m.forEach(it => { it.in = true; }); };
   let note = {}, ans = null;
+  // 자리 c의 모형 1개를 아랫자리 10개(노랑)로 푼다. 빌려 줄 것이 없으면 윗자리에서 먼저 풀어 온다(0에서 받아내림, 세로셈과 같게)
+  const borrow = (c, now) => {
+    const col = cols[c], live = () => col.a.findLastIndex(it => !it.ghost && !it.x);
+    if (live() < 0 && cols[c + 1]) borrow(c + 1, now);
+    const i = live();
+    if (i < 0) return;   // 위에도 없으면 아무것도 만들지 않는다
+    if (now) col.a[i].ghost = true; else col.a.splice(i, 1);
+    const low = cols[c - 1];   // 풀린 10개는 앞에 한 묶음으로 놓고, 있던 모형은 다음 줄로
+    low.a = [...many(10, { y: true, in: now, box: now }), ...low.a.map((it, j) => ({ ...it, brk: !j }))];
+    if (now) note.moves.push([c, c - 1]);
+  };
   frames.slice(0, k + 1).forEach((f, i) => {
     const now = i === k, c = PL.indexOf(f.replace(/^\w+-/, '')), col = cols[c];
     if (f === 'result') {
@@ -104,13 +115,10 @@ function blockState(fig, frames, k) {
       if (now) col.m.slice(0, 10).forEach(it => { it.box = true; }); else col.m.splice(0, 10);
       const up = cols[c + 1];
       (up.m ?? up.up).push({ y: true, in: now });
-      if (now) note = { cap: `${KO[c]} 10개 → ${KO[c + 1]} 1개`, at: c, from: c, to: c + 1 };
-    } else if (f.startsWith('borrow-') && c > 0) {   // 윗자리 모형 1개를 아랫자리 모형 10개(노랑)로 푼다
-      const lent = col.a.at(-1);
-      if (lent) { if (now) lent.ghost = true; else col.a.pop(); }
-      const low = cols[c - 1];   // 풀린 10개는 앞에 한 묶음으로 놓고, 있던 모형은 다음 줄로
-      low.a = [...many(10, { y: true, in: now, box: now }), ...low.a.map((it, j) => ({ ...it, brk: !j }))];
-      if (now) note = { cap: `${KO[c]} 1개 → ${KO[c - 1]} 10개`, at: c - 1, from: c, to: c - 1 };
+      if (now) note = { moves: [[c, c + 1]] };
+    } else if (f.startsWith('borrow-') && c > 0) {
+      if (now) note = { moves: [] };
+      borrow(c, now);
     } else if (op === '+') {   // 두 수의 그 자리 모형을 모은다
       gather(col, now);
       if (now) note = { at: c, hi: true, cap: `${count(a, c)} + ${count(b, c)}${col.m.some(it => it.y) ? ' + 1' : ''} = ${col.m.length}` };
@@ -154,26 +162,33 @@ function blocks(fig, frames, k) {
       });
     }
   });
-  if (note.from != null) {
-    const box = pos.filter(p => p.it.box), bx = Math.min(...box.map(p => p.x)) - 7, by = Math.min(...box.map(p => p.y)) - 7;
+  for (const [from, to] of note.moves ?? []) {   // 묶음 상자와 화살표: 받아올림은 묶는 자리, 받아내림은 받는 자리에 상자
+    const box = pos.filter(p => p.c === (to > from ? from : to) && p.it.box);
+    if (!box.length) continue;
+    const bx = Math.min(...box.map(p => p.x)) - 7, by = Math.min(...box.map(p => p.y)) - 7;
     const bw = Math.max(...box.map(p => p.x + p.w)) + 7 - bx, bh = Math.max(...box.map(p => p.y + p.h)) + 7 - by;
-    if (box.length) marks += `<rect class="box in" x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="10"/>`;
-    if (note.to > note.from) {   // 받아올림: 묶음 위에서 윗자리 노랑 모형으로
-      const t = pos.find(p => p.c === note.to && p.it.y && p.it.in);
-      if (t && box.length) marks += arrow(bx + bw / 2, by - 6, bx + bw / 2, t.y + t.h / 2, t.x + t.w + 12, t.y + t.h / 2);
+    marks += `<rect class="box in" x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="10"/>`;
+    if (to > from) {   // 받아올림: 묶음 위에서 윗자리 노랑 모형으로
+      const t = pos.find(p => p.c === to && p.it.y && p.it.in);
+      if (t) marks += arrow(bx + bw / 2, by - 6, bx + bw / 2, t.y + t.h / 2, t.x + t.w + 12, t.y + t.h / 2);
     } else {   // 받아내림: 빌려 준 모형 위에서 풀린 10개 위로
-      const g = pos.find(p => p.it.ghost), sx = g?.x + g?.w / 2, sy = g?.y - 6, ex = bx + bw / 2;
-      if (g && box.length) marks += arrow(sx, sy, (sx + ex) / 2, Math.min(sy, by) - 56, ex, by - 4);
+      const g = pos.find(p => p.c === from && p.it.ghost), sx = g?.x + g?.w / 2, sy = g?.y - 6, ex = bx + bw / 2;
+      if (g) marks += arrow(sx, sy, (sx + ex) / 2, Math.min(sy, by) - 56, ex, by - 4);
     }
   }
-  const lab = (y, t) => text(xL + 60, y, t, 'num');
-  if (ans != null) out += lab(yA + hA / 2 + 11, ans);
-  else {
-    out += lab(yA + hA / 2 + 11, +fig.a);
-    if (fig.b != null) out += fig.op === '+' ? lab(yB + hB / 2 + 11, `+ ${+fig.b}`) : lab(yA + hA / 2 + 51, `− ${+fig.b}`);
+  if (note.moves?.length) {   // 설명은 움직인 자리들 가운데에
+    const cs = note.moves.flat(), mid = c => X[c] + W[c] / 2;
+    note.cap = note.moves.map(([f, t]) => t > f ? `${KO[f]} 10개 → ${KO[t]} 1개` : `${KO[f]} 1개 → ${KO[t]} 10개`).join(', ');
+    note.x = (mid(Math.max(...cs)) + mid(Math.min(...cs))) / 2;
   }
-  if (note.cap) marks += text(X[note.at] + W[note.at] / 2, bottom + 44, note.cap, 'cap in');
-  return svg(xL + 130, bottom + 64, `수 모형: ${+fig.a}${opText(fig)}`, back + out + marks);
+  const lab = (y, t) => text(xL + 64, y, t, 'num');
+  if (ans != null) out += lab(yA + hA / 2 + 14, ans);
+  else {
+    out += lab(yA + hA / 2 + (fig.op === '-' ? -6 : 14), +fig.a);
+    if (fig.b != null) out += fig.op === '+' ? lab(yB + hB / 2 + 14, `+ ${+fig.b}`) : lab(yA + hA / 2 + 40, `− ${+fig.b}`);
+  }
+  if (note.cap) marks += text(note.x ?? X[note.at] + W[note.at] / 2, bottom + 50, note.cap, 'cap in');
+  return svg(xL + 140, bottom + 70, `수 모형: ${+fig.a}${opText(fig)}`, back + out + marks);
 }
 
 // 휜 화살표(빨강). 끝 촉은 path로 그린다(문서에 그림이 여럿이어도 id가 겹치지 않게)
