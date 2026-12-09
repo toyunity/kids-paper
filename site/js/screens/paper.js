@@ -12,14 +12,12 @@ import { mediaKey } from '../store.js';
 
 const DAY = ['일', '월', '화', '수', '목', '금', '토'];
 
-// 책 신문 끝 버튼: 앱 책장에 있으면 바로 읽기, 없으면 종이책 독서 기록 (2단계 4.3)
+// 책 신문 끝 버튼: 앱 책장에 있는 책이면 바로 읽기 (책 읽기 할 일은 없앰, 재미 활동 스펙 3.2)
 async function bookLink(el, id) {
   let b;
   try { b = (await getJson('content/books.json')).books.find(x => x.id === id); } catch (e) { console.warn(e); }
-  if (!b) return;
-  el.innerHTML = b.library
-    ? `<a class="btn primary" href="#/book/${encodeURIComponent(b.library)}">📖 앱에서 읽기: ${esc(b.title)}</a>`
-    : `<a class="btn" href="#/reading?book=${encodeURIComponent(b.id)}">📚 이 책 읽고 기록하기: ${esc(b.title)}</a>`;
+  if (!b?.library) return;
+  el.innerHTML = `<a class="btn primary" href="#/book/${encodeURIComponent(b.library)}">📖 앱에서 읽기: ${esc(b.title)}</a>`;
 }
 
 export async function render(el, ctx) {

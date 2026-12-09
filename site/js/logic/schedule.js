@@ -3,16 +3,18 @@ import { weekday, addDays } from './dates.js';
 
 const week = (mwf, tt, sat) => ({ 0: [], 1: mwf, 2: tt, 3: mwf, 4: tt, 5: mwf, 6: sat });
 const DEFAULTS = {
-  // 3학년: 수학 수업·연산 매일, 리코더는 기본에서 뺌(부모가 다시 켤 수 있음) — 수학 수업 스펙 6.6
-  grade3: () => week(['paper', 'study', 'lesson', 'times', 'muldiv', 'reading'], ['paper', 'study', 'lesson', 'times', 'muldiv', 'reading'], ['reading', 'review']),
-  grade1: () => week(['paper', 'study', 'trace', 'calc', 'reading'], ['paper', 'study', 'trace', 'calc', 'reading'], ['reading', 'review']),
-  preschool: () => week(['paper', 'trace', 'calc', 'reading'], ['paper', 'trace', 'calc', 'reading'], ['reading']),
+  // 3학년: 수학 수업·연산 매일 — 수학 수업 스펙 6.6
+  grade3: () => week(['paper', 'study', 'lesson', 'times', 'muldiv'], ['paper', 'study', 'lesson', 'times', 'muldiv'], ['review']),
+  grade1: () => week(['paper', 'study', 'trace', 'calc'], ['paper', 'study', 'trace', 'calc'], ['review']),
+  preschool: () => week(['paper', 'trace', 'calc'], ['paper', 'trace', 'calc'], []),
 };
+// 없앤 할 일(재미 활동 스펙 3.2). 이미 저장된 일정에 남아 있어도 할 일로 세지 않는다.
+export const REMOVED_TASKS = ['reading', 'recorder'];
 export const defaultSchedule = level => DEFAULTS[level]();
 
 export function tasksFor(kid, date) {
   const books = kid.books.filter(b => bookPagesFor(b, date)).map(b => `book:${b.id}`);
-  return [...(kid.schedule[weekday(date)] ?? []), ...books];
+  return [...(kid.schedule[weekday(date)] ?? []).filter(t => !REMOVED_TASKS.includes(t)), ...books];
 }
 
 export const openDates = today => [addDays(today, -1), today];

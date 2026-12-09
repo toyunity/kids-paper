@@ -9,13 +9,13 @@ test('현지 날짜 (Review Focus 1)', () => {
 });
 test('기본 스케줄', () => {
   const k = (level, books = []) => ({ level, schedule: defaultSchedule(level), books });
-  assert.deepEqual(tasksFor(k('grade3'), '2027-01-11'), ['paper','study','lesson','times','muldiv','reading']);   // 연산 매일, 리코더는 기본에서 뺌, 수학 수업 월~금
-  assert.deepEqual(tasksFor(k('grade3'), '2027-01-12'), ['paper','study','lesson','times','muldiv','reading']);
-  assert.deepEqual(tasksFor(k('grade3'), '2027-01-16'), ['reading','review']);
-  assert.deepEqual(tasksFor(k('grade1'), '2027-01-11'), ['paper','study','trace','calc','reading']);
-  assert.deepEqual(tasksFor(k('grade1'), '2027-01-16'), ['reading','review']);
-  assert.deepEqual(tasksFor(k('preschool'), '2027-01-11'), ['paper','trace','calc','reading']);
-  assert.deepEqual(tasksFor(k('preschool'), '2027-01-16'), ['reading']);
+  assert.deepEqual(tasksFor(k('grade3'), '2027-01-11'), ['paper','study','lesson','times','muldiv']);   // 연산 매일, 리코더·책 읽기 없음, 수학 수업 월~금
+  assert.deepEqual(tasksFor(k('grade3'), '2027-01-12'), ['paper','study','lesson','times','muldiv']);
+  assert.deepEqual(tasksFor(k('grade3'), '2027-01-16'), ['review']);
+  assert.deepEqual(tasksFor(k('grade1'), '2027-01-11'), ['paper','study','trace','calc']);
+  assert.deepEqual(tasksFor(k('grade1'), '2027-01-16'), ['review']);
+  assert.deepEqual(tasksFor(k('preschool'), '2027-01-11'), ['paper','trace','calc']);
+  assert.deepEqual(tasksFor(k('preschool'), '2027-01-16'), []);
   assert.deepEqual(tasksFor(k('grade3'), '2027-01-17'), []);
   const kor = { id:'kor', weekdays:[1,2,3,4,5], from:1, to:80, start:'2027-01-04', end:'2027-01-29', doneTo:0 };
   assert.ok(tasksFor(k('grade3', [kor]), '2027-01-12').includes('book:kor'));
@@ -25,10 +25,10 @@ test('dayTasks: 그날 교과 문제가 없으면 study를 뺌, 옛 시간표도
   const k = level => ({ level, schedule: defaultSchedule(level), books: [] });
   assert.ok(!dayTasks(k('grade3'), '2027-01-11', true, false).includes('study'));
   assert.ok(dayTasks(k('grade3'), '2027-01-11', true).includes('study'));
-  assert.deepEqual(dayTasks(k('grade3'), '2027-01-11', false, false), ['lesson','times','muldiv','reading']);
+  assert.deepEqual(dayTasks(k('grade3'), '2027-01-11', false, false), ['lesson','times','muldiv']);
   const old = { level: 'grade3', books: [], schedule: { 0: [], 1: ['paper','times','reading'], 2: [], 3: [], 4: [], 5: [], 6: [] } };
-  assert.deepEqual(dayTasks(old, '2027-01-11', true, false), ['paper','times','reading']);
-  assert.deepEqual(dayTasks(old, '2027-01-11', true), ['paper','times','reading']);
+  assert.deepEqual(dayTasks(old, '2027-01-11', true, false), ['paper','times']);
+  assert.deepEqual(dayTasks(old, '2027-01-11', true), ['paper','times']);
 });
 test('dayTasks: 수업이 없으면(hasLesson false) lesson을 뺌', () => {
   const k = level => ({ level, schedule: defaultSchedule(level), books: [] });
@@ -54,6 +54,12 @@ test('교재 진도 나누기', () => {
 test('신문이 없는 날은 신문·따라 쓰기를 빼고 셈', async () => {
   const { dayTasks } = await import('../site/js/logic/schedule.js');
   const kid = { schedule: defaultSchedule('grade1'), books: [] };
-  assert.deepEqual(dayTasks(kid, '2027-01-11', true), ['paper', 'study', 'trace', 'calc', 'reading']);
-  assert.deepEqual(dayTasks(kid, '2027-01-11', false), ['study', 'calc', 'reading']);
+  assert.deepEqual(dayTasks(kid, '2027-01-11', true), ['paper', 'study', 'trace', 'calc']);
+  assert.deepEqual(dayTasks(kid, '2027-01-11', false), ['study', 'calc']);
+});
+
+test('저장된 일정에 남은 리코더·책 읽기는 할 일로 나오지 않는다 (Review Focus 5)', () => {
+  const old = { level: 'grade3', books: [], schedule: { 0: [], 1: ['paper', 'recorder', 'times', 'reading'], 2: [], 3: [], 4: [], 5: [], 6: ['reading', 'review'] } };
+  assert.deepEqual(tasksFor(old, '2027-01-11'), ['paper', 'times']);
+  assert.deepEqual(tasksFor(old, '2027-01-16'), ['review']);
 });

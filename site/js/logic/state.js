@@ -23,7 +23,7 @@ const BOOKS = {
 };
 
 export function addKid(state, { name, level }) {
-  const kid = { id: name, name, level, input: 'pen', recorder: 'german', schedule: defaultSchedule(level), books: BOOKS[level](), rewards: [] };
+  const kid = { id: name, name, level, input: 'pen', schedule: defaultSchedule(level), books: BOOKS[level](), rewards: [] };
   return {
     ...state,
     kids: [...state.kids, kid],

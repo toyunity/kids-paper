@@ -1,20 +1,19 @@
 // 앱 책장 읽기: 한 쪽씩 큰 글씨, 장 제목, 진행 막대, 앞·뒤(버튼·밀기·←/→), 쪽마다 읽어주기(유아는 저절로).
-// 쪽을 펼칠 때마다 책갈피와 그날 읽은 쪽 범위를 남기고, 5쪽을 읽거나 끝까지 읽으면 '책 읽기'를 한 것으로 한다.
+// 쪽을 펼칠 때마다 책갈피와 그날 읽은 쪽 범위를 남긴다. (책 읽기 할 일은 없앰: 재미 활동 스펙 3.2)
 import { getJson } from '../logic/content.js';
 import { flatPages, bookmarkOf, turnPage } from '../logic/library.js';
-import { doneTask } from '../logic/stamps.js';
 import { todayStr } from '../logic/dates.js';
 import { esc, eul, photoHtml } from '../ui/dom.js';
 import { speak, stopSpeak, wireSay } from '../ui/media.js';
 import { sayBtn } from '../ui/quiz.js';
-import { enqueueDay, enqueueState } from '../sync.js';
+import { enqueueState } from '../sync.js';
 
 export async function render(el, ctx) {
   const { kid } = ctx, id = ctx.params.id, wrap = document.createElement('div');
-  wrap.innerHTML = '<header class="topbar"><button id="shelf">책장으로</button><h1 style="font-size:26px" id="btitle">책</h1><span id="count" class="small"></span></header><div class="page book-page"><p>책을 펼치고 있어요…</p></div>';
+  wrap.innerHTML = '<header class="topbar"><button id="shelf">홈으로</button><h1 style="font-size:26px" id="btitle">책</h1><span id="count" class="small"></span></header><div class="page book-page"><p>책을 펼치고 있어요…</p></div>';
   el.replaceChildren(wrap);
   const $ = s => wrap.querySelector(s);
-  $('#shelf').onclick = () => { stopSpeak(); ctx.go('#/reading'); };
+  $('#shelf').onclick = () => { stopSpeak(); ctx.go('#/'); };
   let book;
   try { book = await getJson(`content/library/${encodeURIComponent(id)}.json`); } catch (e) { console.warn(e); }
   if (!wrap.isConnected) return;
@@ -27,14 +26,7 @@ export async function render(el, ctx) {
   let at = mark >= pages.length - 1 ? 0 : mark;   // 끝까지 읽은 책은 처음부터
 
   async function record(page) {
-    const rec = ctx.state.records[kid.id];
-    const r = turnPage(rec, date, book, page, new Date().toISOString());
-    let kidRec = r.kidRec, st = ctx.state;
-    const entry = kidRec.reading.find(x => x.date === date && x.library === book.id);
-    if (r.done && !rec.days[date]?.tasks?.reading?.done) {
-      kidRec = doneTask(kidRec, date, 'reading', { title: book.title, library: book.id, from: entry.from, to: entry.to, finished: entry.finished }, new Date().toISOString());
-      st = enqueueDay(st, kid.id, date);
-    }
+    const st = ctx.state, { kidRec } = turnPage(st.records[kid.id], date, book, page, new Date().toISOString());
     await ctx.save(enqueueState({ ...st, records: { ...st.records, [kid.id]: kidRec } }, kid.id));
   }
 
@@ -42,8 +34,8 @@ export async function render(el, ctx) {
     stopSpeak();
     if (page >= pages.length) {   // 마지막 쪽 뒤
       $('#count').textContent = '';
-      $('.page').innerHTML = `<section class="sheet stack book-end"><div class="emoji-hero" aria-hidden="true">🎉</div><h2>다 읽었어요!</h2><p>${esc(book.title)}${eul(book.title)} 끝까지 읽었어요.</p><button type="button" class="primary" id="to-shelf">책장으로</button></section>`;
-      $('#to-shelf').onclick = () => ctx.go('#/reading');
+      $('.page').innerHTML = `<section class="sheet stack book-end"><div class="emoji-hero" aria-hidden="true">🎉</div><h2>다 읽었어요!</h2><p>${esc(book.title)}${eul(book.title)} 끝까지 읽었어요.</p><button type="button" class="primary" id="to-shelf">홈으로</button></section>`;
+      $('#to-shelf').onclick = () => ctx.go('#/');
       return;
     }
     at = page;

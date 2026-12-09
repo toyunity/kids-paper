@@ -8,7 +8,6 @@ import { applyStamp, markRedo, weekComplete, addBonus, dayComplete, stampCount }
 import { issueFor, loadIndex, loadIssue, levelView, getJson } from '../logic/content.js';
 import { todayStr, weekday, addDays } from '../logic/dates.js';
 import { exportBackup, importBackup } from '../logic/backup.js';
-import { NOTE_LABEL } from '../logic/extras.js';
 import { ADDSUB_LEVELS, ADDSUB_LABEL, drillChoice, setDrillStage, isMastered } from '../logic/drills.js';
 import { getMedia } from '../store.js';
 import { flushNow, enqueueState, enqueueDay, restoreFromDrive } from '../sync.js';
@@ -20,9 +19,9 @@ import { TITLE } from '../ui/activities.js';
 const DAY = ['일', '월', '화', '수', '목', '금', '토'];
 const WEEK = [1, 2, 3, 4, 5, 6, 0];
 const TABS = [['day', '하루 확인'], ['rewards', '리워드'], ['kids', '아이 설정'], ['books', '책'], ['next', '다음 주 신문'], ['device', '기기·백업']];
-const TASK_NAME = { paper: '신문', study: '교과 문제', lesson: '수학 수업', trace: '따라 쓰기', times: '구구단', muldiv: '연산', calc: '셈하기', recorder: '리코더', reading: '책 읽기', review: '복습 퀴즈' };
+const TASK_NAME = { paper: '신문', study: '교과 문제', lesson: '수학 수업', trace: '따라 쓰기', times: '구구단', muldiv: '연산', calc: '셈하기', review: '복습 퀴즈' };
+const OLD_NAME = { recorder: '리코더', reading: '책 읽기' };   // 없앤 할 일: 지난 기록에만 보인다
 const INPUTS = [['pen', '펜'], ['keyboard', '글자'], ['voice', '말']];
-const RECORDERS = [['german', '저먼식'], ['baroque', '바로크식']];
 const FACE = { fun: '😊 재미있었어요', wow: '😮 신기했어요', meh: '😐 그저 그랬어요' };
 const STAMP = '<svg width="58" height="58" viewBox="0 0 58 58" aria-hidden="true"><circle cx="29" cy="29" r="26.5" fill="none" stroke="#D93A2B" stroke-width="3"/><circle cx="29" cy="29" r="22" fill="none" stroke="#D93A2B" stroke-width="1.2"/><text x="29" y="27" text-anchor="middle" font-family="Jua" font-size="15" fill="#D93A2B">참 잘</text><text x="29" y="41" text-anchor="middle" font-family="Jua" font-size="13" fill="#D93A2B">했어요</text></svg>';
 const LINK_ERR = { 'bad-relay': '중계 주소가 https로 시작하지 않아요.', 'bad-family': '가족 이름 형식이 맞지 않아요.', 'short-code': '가족 코드가 너무 짧아요(12자 이상).', 'bad-link': '받은 설정 링크를 통째로 붙여 넣어 주세요.' };
@@ -129,7 +128,8 @@ async function dayTab(box, ctx, redraw) {
     if (t.startsWith('book:')) { const b = kid.books.find(x => `book:${x.id}` === t); return { text: `${esc(b?.title ?? '')} ${d.from}~${d.to}쪽${d.confirmed ? ' (확인함)' : ''}`, more: '' }; }
     return { text: '', more: '' };
   }
-  const name = t => (t.startsWith('book:') ? '문제집' : TASK_NAME[t]);
+  const name = t => (t.startsWith('book:') ? '문제집' : TASK_NAME[t] ?? OLD_NAME[t] ?? t);
+  const extra = Object.keys(day.tasks).filter(t => !tasks.includes(t) && day.tasks[t]?.done);   // 그날 기록에만 있는 할 일(없앤 할 일 등): 보여 주기만
 
   box.innerHTML = `
     <div class="row">${kidPicker(ctx)}<label>날짜 <input type="date" id="date" value="${date}"></label><span class="j" style="font-size:22px">${esc(kid.name)}의 ${dateLabel(date)}</span></div>
@@ -142,10 +142,10 @@ async function dayTab(box, ctx, redraw) {
       </section>
       <div class="col">
         <section class="sheet done-list"><h2>한 일</h2>
-          ${tasks.length ? tasks.map(t => { const r = result(t), done = !!day.tasks[t]?.done; return `
+          ${tasks.length || extra.length ? [...tasks, ...extra].map(t => { const r = result(t), done = !!day.tasks[t]?.done; return `
             <div class="done-row"><span class="mark-cell" aria-hidden="true">${done ? '✔' : '○'}</span>
               <span><span class="j">${name(t)}</span> ${r.text}</span>
-              ${done && t !== 'lesson' ? `<button type="button" data-redo="${esc(t)}">다시 해 볼까?</button>` : '<span></span>'}
+              ${done && t !== 'lesson' && tasks.includes(t) ? `<button type="button" data-redo="${esc(t)}">다시 해 볼까?</button>` : '<span></span>'}
               ${r.more ? `<div class="more">${r.more}</div>` : ''}</div>`; }).join('') : '<p>이날은 할 일이 없어요.</p>'}
         </section>
         ${issue ? `<section class="note talk"><h2>아이와 이야기해요</h2>${raw.parentTalk.map(t => `<p>${esc(t)}</p>`).join('')}</section>` : ''}
@@ -226,8 +226,6 @@ async function kidsTab(box, ctx, redraw) {
       <p class="small">기록과 드라이브 폴더는 그대로예요. 화면에 보이는 이름만 바뀌어요.</p>
       <h3>수준</h3>${radios('level', LEVELS.map(l => [l, LEVEL_LABEL[l]]), kid.level)}
       <h3>쓰기 방법 (처음에 고를 것)</h3>${radios('input', INPUTS, kid.input)}
-      <h3>리코더 종류</h3>${radios('recorder', RECORDERS, kid.recorder)}
-      <p class="small">저먼식과 바로크식은 ${NOTE_LABEL.fa} 운지만 달라요. 학교에서 쓰는 리코더에 맞춰 주세요.</p>
       ${drillHtml}
       <div class="stack" id="lesson-box">${lessonHtml()}</div>
       <h3>요일별 할 일</h3>
@@ -295,7 +293,7 @@ async function kidsTab(box, ctx, redraw) {
   box.querySelector('#save').onclick = async () => {
     const val = n => box.querySelector(`[name=${n}]:checked`).value;
     const schedule = Object.fromEntries(WEEK.map(d => [d, Object.keys(TASK_NAME).filter(t => box.querySelector(`[data-t="${t}"][data-d="${d}"]`).checked)]));
-    const next = { ...kid, level: val('level'), input: val('input'), recorder: val('recorder'), schedule };
+    const next = { ...kid, level: val('level'), input: val('input'), schedule };
     const rec = ctx.state.records[kid.id], pick = box.querySelector('[name=drill]')?.value;
     const nextDrills = pick ? setDrillStage(rec.drills ?? {}, pick) : rec.drills;   // 같은 단계면 같은 객체: 기록을 지우지 않음
     const mode = box.querySelector('[name=wordMode]')?.value;

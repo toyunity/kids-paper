@@ -1,5 +1,5 @@
 const WITH_PARAM = { paper: 'date', drill: 'kind', review: 'date', study: 'date', lesson: 'date', book: 'id' };
-const FIXED = ['kids', 'reading', 'recorder', 'parent', 'setup'];
+const FIXED = ['kids', 'parent', 'setup'];
 
 export function parseRoute(hash) {
   const [path, query = ''] = hash.replace(/^#\/?/, '').split('?');

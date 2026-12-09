@@ -17,7 +17,7 @@ const STAMP = '<svg width="58" height="58" viewBox="0 0 58 58" aria-hidden="true
 const TASK = {
   paper: ['📰', '신문', '읽고 활동하기'], study: ['🧠', '교과 문제', '10문제'], lesson: ['📐', '수학 수업', ''], trace: ['✏️', '따라 쓰기', '오늘의 단어'],
   times: ['✖️', '구구단', '3분 도전'], muldiv: ['🧮', '연산', '세로셈 계산'], calc: ['➕', '셈하기', '10문제'],
-  recorder: ['🎵', '리코더', '5분 연습'], reading: ['📚', '책 읽기', '읽은 책 적기'], review: ['📝', '복습 퀴즈', '이번 주 신문'],
+  review: ['📝', '복습 퀴즈', '이번 주 신문'],
 };
 const BOARD = 20;   // 도장판 한 장의 칸 수
 // 동기화 점: 빨강=가족 코드 문제나 드라이브 복원 필요, 회색=올릴 것 남음, 초록=다 올림
@@ -27,7 +27,7 @@ const dotHtml = st => { const [cls, label] = syncDot(st); return `<i class="${cl
 const dateLabel = d => { const [, m, day] = d.split('-').map(Number); return `${m}월 ${day}일 ${DAY[weekday(d)]}요일`; };
 const hrefOf = (t, d, today) => {
   const q = d === today ? '' : `?date=${d}`;
-  return { paper: `#/paper/${d}`, study: `#/study/${d}`, lesson: `#/lesson/${d}`, trace: `#/paper/${d}?only=trace`, review: `#/review/${d}`, reading: `#/reading${q}`, recorder: `#/recorder${q}` }[t] ?? `#/drill/${t}${q}`;
+  return { paper: `#/paper/${d}`, study: `#/study/${d}`, lesson: `#/lesson/${d}`, trace: `#/paper/${d}?only=trace`, review: `#/review/${d}` }[t] ?? `#/drill/${t}${q}`;
 };
 
 export async function render(el, ctx) {
