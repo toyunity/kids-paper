@@ -3,7 +3,8 @@ import { weekday, addDays } from './dates.js';
 
 const week = (mwf, tt, sat) => ({ 0: [], 1: mwf, 2: tt, 3: mwf, 4: tt, 5: mwf, 6: sat });
 const DEFAULTS = {
-  grade3: () => week(['paper', 'study', 'times', 'muldiv', 'recorder', 'reading'], ['paper', 'study', 'times', 'recorder', 'reading'], ['reading', 'review']),
+  // 3학년: 연산 매일, 리코더는 기본에서 뺌(부모가 다시 켤 수 있음) — 수학 수업 스펙 6.6
+  grade3: () => week(['paper', 'study', 'times', 'muldiv', 'reading'], ['paper', 'study', 'times', 'muldiv', 'reading'], ['reading', 'review']),
   grade1: () => week(['paper', 'study', 'trace', 'calc', 'reading'], ['paper', 'study', 'trace', 'calc', 'reading'], ['reading', 'review']),
   preschool: () => week(['paper', 'trace', 'calc', 'reading'], ['paper', 'trace', 'calc', 'reading'], ['reading']),
 };

@@ -11,8 +11,7 @@ test('addKid 기본값', () => {
   const s = addKid(emptyState(), { name:'하늘', level:'grade3' });
   const k = s.kids[0];
   assert.equal(k.id, '하늘'); assert.equal(k.input, 'pen'); assert.equal(k.recorder, 'german');
-  assert.deepEqual(k.books.map(b => [b.id, b.title, b.weekdays.join('')]),
-    [['kor','만점왕 국어','12345'], ['sci','과학 오투','135'], ['soc','한끝 사회','24']]);
+  assert.deepEqual(k.books, []);                                     // 3학년 종이 교재 기본값 없음 (앱 수업이 대신)
   assert.deepEqual(addKid(emptyState(), { name:'바다', level:'preschool' }).kids[0].books, []);
   assert.deepEqual(addKid(emptyState(), { name:'구름', level:'grade1' }).kids[0].books.map(b => [b.id, b.title, b.weekdays.join('')]),
     [['kor','만점왕 국어','12345']]);

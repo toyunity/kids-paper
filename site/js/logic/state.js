@@ -17,7 +17,7 @@ export function parseSetup({ relay = '', family = '', code = '' } = {}) {
 
 const book = (id, title, weekdays) => ({ id, title, weekdays, from: null, to: null, start: null, end: null, doneTo: 0 });
 const BOOKS = {
-  grade3: () => [book('kor', '만점왕 국어', [1, 2, 3, 4, 5]), book('sci', '과학 오투', [1, 3, 5]), book('soc', '한끝 사회', [2, 4])],
+  grade3: () => [],   // 종이 교재 대신 앱 수업 (수학 수업 스펙 3장)
   grade1: () => [book('kor', '만점왕 국어', [1, 2, 3, 4, 5])],
   preschool: () => [],
 };
