@@ -26,6 +26,9 @@ export const knownOk = (picks, known, op) => {
   return picks.length === known.length && key(picks) === key(known);
 };
 
+// ③ 식에 보여 줄 두 수: 어림(round) 서술형은 몇백으로 어림한 check의 수, 아니면 문장 속 아는 수
+export const shownOperands = item => (item.round ? item.check.split(' ').filter((_, i) => i !== 1).map(Number) : item.known);
+
 export const wordOptions = (item, rng) => ({ asks: shuffle([item.ask, ...item.decoys], rng), ops: [...OPS], units: shuffle([item.unit, ...item.unitDecoys], rng) });
 
 // 답 칸: rtl이면 오른쪽(일의 자리)부터 채운다(세로셈). faded면 빈 칸에 흐린 답을 보여 준다(보이기만, 채점은 쓴 것만).
@@ -89,7 +92,8 @@ function numUi(item, { mode, faded }, api) {
   const first = [], open = steps ? steps.map((_, k) => !!faded[k]) : [];   // 단계 설명: 흐린 답이면 처음부터, 아니면 [힌트]나 틀렸을 때
   const [a, op, b] = item.check.split(' '), cols = Math.max(a.length, b.length);
   const places = steps && (op === '+' || op === '-') ? columnSteps(+a, +b, op).places : [];
-  const fieldAt = p => { let end = 0; return s.fields.findIndex(f => (end += f.len) > p); };   // 자리 p를 채우는 칸(단계)
+  // 자리 p를 채우는 칸(단계). 답 칸이 없는 자리(130 − 49 = 81의 백)는 마지막 단계가 맡는다
+  const fieldAt = p => { let end = 0; const k = s.fields.findIndex(f => (end += f.len) > p); return k < 0 ? s.fields.length - 1 : k; };
   const changed = p => op === '-' && places[p] && places[p].topAfter !== places[p].top && fieldAt(p) <= s.active;
   // 위에 작게 쓰는 수: 받아올린 1은 아랫자리 단계를 맞힌 뒤, 받아내린 뒤 윗수는 그 자리 단계부터(맨 앞 0은 안 쓴다)
   const mark = p => (op === '+' ? (places[p]?.carryIn && fieldAt(p - 1) < s.active ? 1 : '')
@@ -172,9 +176,11 @@ function wordUi(item, { faded, wordMode, input, index }, api) {
     const at = stage > 0 ? item.text.indexOf(item.ask) : -1;
     return at < 0 ? tok(item.text) : `${tok(item.text.slice(0, at))}<span class="asked">${tok(item.ask)}</span>${tok(item.text.slice(at + item.ask.length))}`;
   };
-  const done = [esc(item.ask), `${a}, ${b}`, `${a} ${opText(item.op)} ${b}`, `${item.answer}${esc(item.unit)}`];
+  // 어림 서술형: ② 아는 수를 누른 뒤 ③ 식부터는 어림한 수로 보여 주고, 답에는 '약'을 붙인다(④ 답 = check)
+  const [x, y] = shownOperands(item), about = item.round ? '약 ' : '';
+  const done = [esc(item.ask), `${a}, ${b}${item.round ? ` → 어림하면 ${x}, ${y}` : ''}`, `${x} ${opText(item.op)} ${y}`, `${about}${item.answer}${esc(item.unit)}`];
   const now = [() => chips('ask', o.asks, sel), () => `${picks.map(p => p.n).join(', ')} <span class="small">(문장 속 수를 눌러요)</span>`,
-    () => `${a} ${chips('op', o.ops, sel)} ${b}`, () => `${slot(s, s.fields[0], 0)} ${chips('unit', o.units, sel)}`];
+    () => `${x} ${chips('op', o.ops, sel)} ${y}`, () => `${about}${slot(s, s.fields[0], 0)} ${chips('unit', o.units, sel)}`];
   const frameHtml = () => { let j = -1; return parts.map(p => ('blank' in p ? slot(s, s.fields[++j], j) : esc(p.text))).join(''); };
   const startWrite = () => {
     api.extra.innerHTML = '<p class="small">⑤ 풀이 쓰기: 묻는 것, 식, 답과 단위를 넣어 써요.</p><div data-w></div><button type="button" class="primary" data-done>다 썼어요</button>';
@@ -226,7 +232,7 @@ function wordUi(item, { faded, wordMode, input, index }, api) {
         const n = Number(f.value), u = o.units[sel], okN = n === item.answer, okU = u === item.unit;
         given.answer ??= n; given.unit ??= u;
         if (!api.check) { if (!okN) f.value = ''; if (!okU) sel = null; }
-        return judge(okN && okU, [!okN && '식을 일의 자리부터 다시 계산해 봐요.', !okU && '단위는 묻는 말 속에 있어요.'].filter(Boolean).join(' '), `${item.answer}${item.unit}`);
+        return judge(okN && okU, [!okN && (item.round ? `몇백으로 어림한 수로 계산해요: ${item.check.replace('-', '−')}` : '식을 일의 자리부터 다시 계산해 봐요.'), !okU && '단위는 묻는 말 속에 있어요.'].filter(Boolean).join(' '), `${about}${item.answer}${item.unit}`);
       }
       const f = stage === 4 && s.fields[s.active];
       if (!f?.value || f.lock) return;
