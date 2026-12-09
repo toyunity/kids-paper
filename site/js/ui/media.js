@@ -13,6 +13,7 @@ export function youtubeId(url) {
 const MIMES = ['audio/webm;codecs=opus', 'audio/mp4', 'audio/webm'];   // 아이패드 Safari는 mp4만 됨
 export const pickAudioMime = isSupported => MIMES.find(t => isSupported(t)) ?? null;
 export const pickVoice = voices => voices.find(v => v.lang === 'ko-KR') ?? voices.find(v => /^ko/i.test(v.lang ?? '')) ?? null;
+export const spokenMath = t => t.replace(/\s*[+−]\s*/g, m => m.includes('+') ? ' 더하기 ' : ' 빼기 ').replace(/(\d)\s*-\s*(\d)/g, '$1 빼기 $2');
 export const splitSentences = text => text.split(/(?<=[.!?])\s+/).map(s => s.trim()).filter(Boolean);
 
 // ---- 읽어주기

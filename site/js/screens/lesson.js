@@ -3,15 +3,16 @@
 import { loadLessonIndex, loadLesson, currentLesson, progressOf, mustLearn, checkSetIndex, fadedSteps, finishLesson } from '../logic/lessons.js';
 import { figHtml } from '../ui/figs.js';
 import { mountItem } from '../ui/items.js';
-import { speak, stopSpeak, splitSentences } from '../ui/media.js';
+import { speak, stopSpeak, splitSentences, spokenMath } from '../ui/media.js';
 import { complete } from '../ui/complete.js';
 import { esc } from '../ui/dom.js';
+import { mediaKey } from '../store.js';
 import { answerText } from '../logic/study.js';
 import { enqueueState } from '../sync.js';
 
 const PHASES = ['알아보기', '같이 풀기', '혼자 풀기', '확인'];
 const ttsOn = () => localStorage.getItem('lesson-tts') !== 'off';
-const read = text => speak(splitSentences(text));
+const read = text => speak(splitSentences(spokenMath(text)));
 const score = rs => ({ correct: rs.filter(r => r.correct).length, total: rs.length });
 
 // 확인 끝 한 줄: ○/✕, 문제와 답, 틀렸으면 풀이(서술형은 모범 풀이). 고르기·OX는 번호 대신 보기 글로.
@@ -59,7 +60,7 @@ export async function render(el, ctx) {
   };
 
   // 이날 수업을 이미 했으면 새 수업을 열지 않고 그날 결과만 보여 준다(하루 한 수업, 기록을 덮어쓰지 않게).
-  // 부모의 '한 번 더'(markRedo)는 done을 지우므로 그때는 다시 열린다.
+  // 수업 칸에는 다시 하기가 없다(markRedo가 막음). 다시 하려면 확인 두 번째 문제 세트나 부모의 [통과로 표시].
   const saved = ctx.state.records[kid.id].days[date]?.tasks?.lesson;
   if (saved?.done) {
     $('#title').textContent = saved.data.title;
@@ -136,7 +137,7 @@ export async function render(el, ctx) {
 
   // 끝: 확인을 다 맞히면 통과. 통과하지 못해도 할 일은 한 것으로 친다.
   const passed = check.every(r => r.correct);
-  const data = { lesson: id, title: lesson.title, passed, practice: score(practice), check: score(check), wrong, write: media.map(m => m.name), typed };
+  const data = { lesson: id, title: lesson.title, passed, practice: score(practice), check: score(check), wrong, write: media.map(m => mediaKey(kid.id, date, m.name)), typed };
   const next = finishLesson(ctx.state.records[kid.id], id, { passed, frames });   // 한 번만 계산: [다시 저장]해도 tries가 두 번 늘지 않게
   showResult(data, checkItems.map((item, i) => row(item, check[i].correct, check[i].given)).join(''),
     passed ? `확인 3문제를 다 맞혔어요! ${currentLesson(index, next) ? '다음 수업이 열렸어요.' : '모든 수업을 마쳤어요!'}` : '이 수업은 다음에 한 번 더 해요.');

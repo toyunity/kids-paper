@@ -162,7 +162,10 @@ test('수업 파일: 하나씩 망가뜨리면 그 오류가 나옴', () => {
   assert.match(bad(l => { l.check[0][2] = { type: 'choice', q: '?', options: ['1', '2'], answer: 0, explain: '.' }; }), /num·word/);
   assert.match(bad(l => { l.check[1].pop(); }), /3문제/);
   assert.match(bad(l => { l.worked[1].ask = '없는 말'; }), /ask/);
-  assert.match(bad(l => { l.worked[1].text = l.worked[1].text.replace('135개', '여러 개'); }), /known: 두 수가 모두 text에 있어야/);
+  assert.match(bad(l => { l.worked[1].text = l.worked[1].text.replace('135개', '여러 개'); }), /known: 두 수가 text에 따로 떨어진 수로 있어야/);
+  // 3자리 수 238 안의 38은 따로 누를 수 없다
+  assert.match(bad(l => { l.worked[1].text = l.worked[1].text.replace('135개', '1235개'); }), /known: 두 수가 text에 따로 떨어진 수로 있어야/);
+  assert.doesNotMatch(bad(l => { l.worked[1].text += ' 구슬 2개도 있어요.'; }), /known/);
   assert.match(bad(l => { l.worked[1].op = '-'; }), /op/);
   assert.match(bad(l => { l.worked[1].frame = '{248} + {999} = {383}'; }), /frame/);
   assert.match(bad(l => { l.worked[1].frame = '{248} + {135} = □'; }), /frame/);

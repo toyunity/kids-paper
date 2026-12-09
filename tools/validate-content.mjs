@@ -264,6 +264,8 @@ const PLACE = { ones: 0, tens: 1, hundreds: 2 };
 const SIMPLE = /^(\d+) ([+\-×÷]) (\d+)$/;   // 수 연산 수 (한 번 계산)
 const numsIn = s => (String(s ?? '').match(/\d+/g) ?? []).map(Number);
 const sameList = (x, y) => x.length === y.length && x.every((v, i) => v === y[i]);
+// 칸 ② 에서 아이는 text의 숫자 덩어리(\d+)만 누를 수 있다. known의 각 수가 그런 덩어리와 하나씩 일치해야 한다(중복도 센다).
+const hasTokens = (known, text) => { const left = String(text).match(/\d+/g) ?? []; return known.every(n => { const i = left.indexOf(String(n)); return i >= 0 && left.splice(i, 1); }); };
 
 // 그림 속 수: b가 있으면 [a, b]와 op가 소유자(카드·문제)의 check와 같아야 함
 function checkFig(fig, check, at, errs) {
@@ -341,7 +343,7 @@ export function validateLesson(L, { units }) {
       else if (it.op !== m[2]) errs.push(`${at}.op: ${it.op}인데 check는 ${m[2]}`);
       const known = Array.isArray(it.known) ? it.known : [];
       if (it.round == null && !(m && sameList(known, [+m[1], +m[3]]))) errs.push(`${at}.known: check의 두 수 [${ops}]와 같은 차례여야 함`);
-      if (known.length !== 2 || known.some(n => !String(it.text).includes(String(n)))) errs.push(`${at}.known: 두 수가 모두 text에 있어야 함`);
+      if (known.length !== 2 || !hasTokens(known, it.text)) errs.push(`${at}.known: 두 수가 text에 따로 떨어진 수로 있어야 함`);
       if (!str(it.text) || !str(it.ask) || !it.text.includes(it.ask)) errs.push(`${at}.ask: text에 그대로 있어야 함`);
       if (!str(it.text) || !Array.isArray(it.decoys) || it.decoys.length !== 2 || !it.decoys.every(d => str(d) && it.text.includes(d))) errs.push(`${at}.decoys: text에 있는 구절 2개`);
       if (!str(it.unit) || !Array.isArray(it.unitDecoys) || it.unitDecoys.length !== 2 || it.unitDecoys.some(u => !str(u) || u === it.unit)) errs.push(`${at}.unitDecoys: unit과 다른 단위 2개`);

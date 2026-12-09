@@ -8,6 +8,7 @@ import { speak, stopSpeak, splitSentences, mountVideo, wireSay } from '../ui/med
 import { renderActivity, recorderField } from '../ui/activities.js';
 import { mountQuiz, sayBtn } from '../ui/quiz.js';
 import { complete, wireDone } from '../ui/complete.js';
+import { mediaKey } from '../store.js';
 
 const DAY = ['일', '월', '화', '수', '목', '금', '토'];
 
@@ -44,7 +45,7 @@ function renderTrace(wrap, ctx, v, issue, date) {
   wrap.querySelector('#home').onclick = () => ctx.go('#/');
   const act = renderActivity(wrap.querySelector('[data-act]'), { type: 'trace', text: v.word.term }, 0, { task: 'trace' });
   wireDone(wrap, ctx, () => (act.filled() ? null : { text: '글자를 따라 써 보세요.', at: '[data-act]' }), async () => {
-    const r = await act.collect(n => `media/${ctx.kid.id}/${date}/${n}`);
+    const r = await act.collect(n => mediaKey(ctx.kid.id, date, n));
     return complete(ctx, date, 'trace', { answers: [r.answer] }, r.media);
   });
 }
@@ -164,7 +165,7 @@ function renderPaper(wrap, ctx, v, issue, date) {
     const miss = acts.findIndex(a => !a.filled());
     return miss >= 0 ? { text: '아직 안 한 칸이 있어요.', at: `[data-act="${miss}"]` } : null;
   }, async () => {
-    const keyOf = n => `media/${kid.id}/${date}/${n}`;
+    const keyOf = n => mediaKey(kid.id, date, n);
     const results = [];
     for (const a of acts) results.push(await a.collect(keyOf));
     const media = results.flatMap(r => r.media);

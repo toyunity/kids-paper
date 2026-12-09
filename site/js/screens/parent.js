@@ -142,7 +142,7 @@ async function dayTab(box, ctx, redraw) {
           ${tasks.length ? tasks.map(t => { const r = result(t), done = !!day.tasks[t]?.done; return `
             <div class="done-row"><span class="mark-cell" aria-hidden="true">${done ? '✔' : '○'}</span>
               <span><span class="j">${name(t)}</span> ${r.text}</span>
-              ${done ? `<button type="button" data-redo="${esc(t)}">다시 해 볼까?</button>` : '<span></span>'}
+              ${done && t !== 'lesson' ? `<button type="button" data-redo="${esc(t)}">다시 해 볼까?</button>` : '<span></span>'}
               ${r.more ? `<div class="more">${r.more}</div>` : ''}</div>`; }).join('') : '<p>이날은 할 일이 없어요.</p>'}
         </section>
         ${issue ? `<section class="note talk"><h2>아이와 이야기해요</h2>${raw.parentTalk.map(t => `<p>${esc(t)}</p>`).join('')}</section>` : ''}

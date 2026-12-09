@@ -11,6 +11,7 @@ export function applyStamp(kidRec, date) {
 }
 
 export function markRedo(kidRec, date, taskId) {
+  if (taskId === 'lesson') return kidRec;   // 수업은 다시 열면 다음 수업이 열려 그날 기록을 덮어씀
   const day = kidRec.days[date] ?? { tasks: {}, redo: [] };
   const task = { ...day.tasks[taskId], done: false };
   const redo = day.redo.includes(taskId) ? day.redo : [...day.redo, taskId];

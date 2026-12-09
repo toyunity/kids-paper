@@ -55,3 +55,9 @@ test('할 일 완료 기록', () => {
   const r2 = doneTask({ days:{}, stamps:[] }, '2027-01-12', 'times', null, 'T');
   assert.equal(r2.days['2027-01-12'].tasks.times.done, true);
 });
+test('수업 칸은 다시 하기가 없다: done·redo 그대로', () => {
+  const rec = { days: { '2026-12-21': { tasks: { lesson: { done: true } }, redo: [] } } };
+  const r = markRedo(rec, '2026-12-21', 'lesson');
+  assert.equal(r.days['2026-12-21'].tasks.lesson.done, true);
+  assert.deepEqual(r.days['2026-12-21'].redo, []);
+});

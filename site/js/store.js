@@ -39,8 +39,9 @@ export async function saveState(state) {
   }
 }
 
+export const mediaKey = (kid, date, name) => `media/${kid}/${date}/${name}`;
 export async function putMedia(kid, date, name, blob) {
-  const key = `media/${kid}/${date}/${name}`;
+  const key = mediaKey(kid, date, name);
   await kvSet(key, blob);
   return key;
 }
