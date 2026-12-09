@@ -49,6 +49,7 @@ for (const [name, change] of [
   ['책장 책을 바꾸면', put => { put('site/content/library/x.json', '{}'); }],
   ['교육과정 계획을 바꾸면', put => { put('tools/curriculum.json', '{}'); }],
   ['문제 폴더에 html을 넣으면', put => { put('site/content/problems/x.html', '<script>'); }],
+  ['수업 파일을 바꾸면', put => { put('site/content/lessons/m3-1-01.json', '{}'); }],
   ['문제 파일 이름이 날짜가 아니면', put => { put('site/content/problems/latest.json', '{}'); }],
 ]) {
   test(`${name} 아무것도 합치지 않음`, () => {

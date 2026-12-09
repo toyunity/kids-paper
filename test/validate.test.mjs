@@ -1,7 +1,7 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { answerValue, evalCheck, validateProblems, validateBooks, validateLibraryBook, validateCurriculum, validateAll } from '../tools/validate-content.mjs';
+import { answerValue, evalCheck, validateProblems, validateBooks, validateLibraryBook, validateCurriculum, validateAll, validateLesson, validateLessonIndex } from '../tools/validate-content.mjs';
 
 const S = id => ({ sources: ['https://a.example/1', 'https://b.example/2'], units: [{ id, title: '단원', standards: [], concepts: ['개념'] }] });
 const cur = () => ({
@@ -120,4 +120,92 @@ test('수학 수업을 여는 주부터 3학년 교과 문제는 국어 3·과�
   assert.match(validateProblems(noMath, cur(), '2026-12-07').join(), /수학 3문제/);   // 날짜가 없으면 지금 규칙
   assert.deepEqual(validateCurriculum(c), []);
   assert.match(validateCurriculum({ ...cur(), mathLessonsFrom: '2026-12-08' }).join(), /mathLessonsFrom/);   // 월요일이 아님
+});
+
+// ---- 수학 수업 파일 ----
+const UNITS = new Set(['m3-1']);
+const NUM = (a, op, b, answer, layout = 'vertical') => ({ type: 'num', check: `${a} ${op} ${b}`, answer, layout, explain: `${a} ${op} ${b} = ${answer}` });
+const WORD = (a, b) => ({
+  type: 'word', text: `하늘이는 구슬 ${a}개를, 바다는 ${b}개를 가졌어요. 모두 몇 개인지 구해요. 한 개의 무게나 구슬 색은 묻지 않아요.`,
+  ask: '모두 몇 개', decoys: ['한 개의 무게', '구슬 색'], known: [a, b], op: '+', check: `${a} + ${b}`, answer: a + b,
+  unit: '개', unitDecoys: ['명', '장'], frame: `{${a}} + {${b}} = {${a + b}}`, model: '합치기', explain: '두 수를 더해요.',
+});
+const lesson = () => ({
+  id: 'm3-1-01', unit: 'm3-1', title: '세 자리 수 덧셈', goal: '받아올림이 있는 덧셈을 해요.', carries: [1, 2],
+  learn: [
+    { say: '수 모형으로 248을 나타내요.', fig: { fig: 'blocks', a: 248 } },
+    { say: '248에 135를 더해요.', fig: { fig: 'vertical', a: 248, b: 135, op: '+', frames: ['show', 'ones'] }, check: '248 + 135' },
+    { say: '일의 자리에서 10이 되면 십의 자리로 올려요.', fig: { fig: 'blocks', a: 248, b: 135, op: '+', frames: ['show', 'ones', 'carry-ones'] }, check: '248 + 135' },
+  ],
+  worked: [
+    { ...NUM(248, '+', 135, 383), steps: [
+      { say: '일의 자리: 8 + 5 = 13, 3을 쓰고 1을 올려요.', frame: 'ones', check: '8 + 5 - 10', value: 3 },
+      { say: '십의 자리: 4 + 3 + 1 = 8.', frame: 'tens', check: '4 + 3 + 1', value: 8 },
+      { say: '백의 자리: 2 + 1 = 3.', frame: 'hundreds', check: '2 + 1', value: 3 },
+    ] },
+    WORD(248, 135),
+  ],
+  practice: [NUM(362, '+', 129, 491), NUM(127, '+', 256, 383), NUM(345, '+', 218, 563, 'row'),
+    { type: 'choice', q: '248 + 135의 일의 자리 숫자는?', options: ['2', '3', '8'], answer: 1, explain: '8 + 5 = 13이라서 3.' }, WORD(365, 127)],
+  check: [[NUM(156, '+', 229, 385), NUM(238, '+', 154, 392), WORD(156, 229)], [NUM(274, '+', 118, 392), NUM(185, '+', 237, 422), WORD(238, 154)]],
+});
+const bad = f => { const l = lesson(); f(l); return validateLesson(l, { units: UNITS }).join('\n'); };
+
+test('수업 파일: 맞는 수업은 오류 없음', () => assert.deepEqual(validateLesson(lesson(), { units: UNITS }), []));
+test('수업 파일: 하나씩 망가뜨리면 그 오류가 나옴', () => {
+  assert.match(bad(l => { l.worked[0].answer = 384; }), /answer/);
+  assert.match(bad(l => { l.worked[0].steps[0].value = 4; }), /value/);
+  assert.match(bad(l => { l.worked[0].steps[0].check = '8 + 5'; }), /check/);
+  assert.match(bad(l => { l.learn[1].fig.b = 136; }), /fig/);
+  assert.match(bad(l => { l.learn[2].fig.frames.push('borrow-tens'); }), /frames/);
+  assert.match(bad(l => { l.learn[0].say = '가'.repeat(101); }), /100자/);
+  assert.match(bad(l => { l.check[0][2] = { type: 'choice', q: '?', options: ['1', '2'], answer: 0, explain: '.' }; }), /num·word/);
+  assert.match(bad(l => { l.check[1].pop(); }), /3문제/);
+  assert.match(bad(l => { l.worked[1].ask = '없는 말'; }), /ask/);
+  assert.match(bad(l => { l.worked[1].known = [248, 999]; }), /known/);
+  assert.match(bad(l => { l.worked[1].op = '-'; }), /op/);
+  assert.match(bad(l => { l.worked[1].frame = '{248} + {999} = {383}'; }), /frame/);
+  assert.match(bad(l => { l.worked[1].frame = '{248} + {135} = □'; }), /frame/);
+  assert.match(bad(l => { l.practice[0] = { ...NUM(487, '+', 312, 700, 'row'), q: '487 + 312를 어림하면?', check: '400 + 300', round: 100 }; }), /round/);
+  assert.match(bad(l => { l.worked[1] = NUM(100, '+', 200, 300); l.practice[4] = NUM(100, '+', 200, 300); l.check.forEach((s, i) => { s[2] = NUM(100, '+', 200, 300); }); }), /서술형/);
+  assert.match(bad(l => { l.unit = 'm3-9'; }), /unit/);
+  assert.match(bad(l => { l.carries = [2, 2]; }), /carries/);
+  assert.match(bad(l => { l.borrows = [1, 1]; l.practice[0] = NUM(523, '-', 100, 423); }), /borrows/);
+  assert.match(bad(l => { l.worked[1].text += ' 전쟁'; }), /금지/);
+});
+test('수업 파일: 마지막 단계는 윗자리 전체, 어림은 반올림한 수와 맞으면 통과', () => {
+  const ok = l => validateLesson(l, { units: UNITS });
+  const big = { ...NUM(785, '+', 467, 1252), steps: [
+    { say: '일', frame: 'ones', check: '5 + 7 - 10', value: 2 }, { say: '십', frame: 'tens', check: '8 + 6 + 1 - 10', value: 5 },
+    { say: '백', frame: 'hundreds', check: '7 + 4 + 1', value: 12 }] };
+  const l = lesson(); l.carries = [1, 3]; l.worked[0] = big; l.practice[0] = NUM(785, '+', 467, 1252); l.practice[1] = NUM(365, '+', 478, 843);
+  assert.deepEqual(ok(l), []);
+  big.steps[2].value = 2; big.steps[2].check = '2';
+  assert.match(ok(l).join(), /value/);
+  const r = lesson(); r.practice[0] = { ...NUM(487, '+', 312, 800, 'row'), q: '487 + 312를 어림하면?', check: '500 + 300', round: 100 };
+  assert.deepEqual(ok(r), []);
+});
+
+const LIDX = () => ({ math3: [{ unit: 'm3-1', title: '덧셈과 뺄셈', from: '2026-12-07', lessons: [{ id: 'm3-1-01', title: '세 자리 수 덧셈' }] }] });
+test('수업 목록: from·id 검사', () => {
+  assert.deepEqual(validateLessonIndex(LIDX(), cur()), []);
+  const m = f => { const x = LIDX(); f(x); return validateLessonIndex(x, cur()).join('\n'); };
+  assert.match(m(x => { x.math3[0].from = '2026-12-14'; }), /from/);
+  assert.match(m(x => { x.math3[0].lessons.push({ id: 'm3-1-01', title: '또' }); }), /id/);
+  assert.match(m(x => { x.math3[0].lessons[0].id = 'm3-2-01'; }), /id/);
+  assert.match(m(x => { x.math3[0].unit = 'm3-9'; }), /unit/);
+  assert.match(m(x => { x.math3[0].lessons[0].title = ''; }), /title/);
+});
+test('validateAll: 수업 목록과 파일이 맞는지', () => {
+  const root = mkdtempSync(tmpdir() + '/content-'); mkdirSync(`${root}/lessons`);
+  const w = (p, v) => writeFileSync(`${root}/${p}`, JSON.stringify(v));
+  w('index.json', { issues: [], spares: [] }); w('curriculum.json', cur()); w('lessons/index.json', LIDX()); w('lessons/m3-1-01.json', lesson());
+  assert.deepEqual(validateAll(root, `${root}/curriculum.json`), []);
+  w('lessons/m3-1-02.json', lesson());
+  w('lessons/m3-1-01.json', { ...lesson(), title: '다른 제목' });
+  const errs = validateAll(root, `${root}/curriculum.json`);
+  assert.ok(errs.some(e => e.includes('m3-1-02') && e.includes('목록에 없음')), errs.join('\n'));
+  assert.ok(errs.some(e => e.includes('m3-1-01') && e.includes('title')), errs.join('\n'));
+  const x = LIDX(); x.math3[0].lessons.push({ id: 'm3-1-03', title: '없는 파일' }); w('lessons/index.json', x);
+  assert.ok(validateAll(root, `${root}/curriculum.json`).some(e => e.includes('m3-1-03의 파일이 없음')));
 });

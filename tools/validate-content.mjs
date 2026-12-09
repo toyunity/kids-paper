@@ -6,6 +6,7 @@ import { SECTION_OF_DAY } from '../site/js/logic/content.js';
 import { STUDY_MIX, studyMixFor } from '../site/js/logic/study.js';
 import { weekday, addDays } from '../site/js/logic/dates.js';
 import { LEVELS } from '../site/js/logic/state.js';
+import { carryCount, borrowCount } from '../site/js/logic/drills.js';
 
 export const BANNED = ['살해', '살인', '사망자', '시신', '폭행', '총격', '전쟁', '테러', '자살', '성범죄', '마약', '학대', '납치'];
 const SECTIONS = ['뉴스', '속담', '책', '위인', '과학', '마음돌봄'];
@@ -253,6 +254,138 @@ export function validateCurriculum(cur) {
   return errs;
 }
 
+// 수학 수업 (스펙 math-lessons): 사람이 쓴 수업 파일의 수는 전부 다시 계산해서 맞춘다.
+const FIG_FRAMES = {
+  blocks: ['show', 'ones', 'tens', 'hundreds', 'carry-ones', 'carry-tens', 'borrow-tens', 'borrow-hundreds', 'result'],
+  vertical: ['show', 'ones', 'tens', 'hundreds', 'result'],
+};
+const PLACE = { ones: 0, tens: 1, hundreds: 2 };
+const SIMPLE = /^(\d+) ([+\-×÷]) (\d+)$/;   // 수 연산 수 (한 번 계산)
+const numsIn = s => (String(s ?? '').match(/\d+/g) ?? []).map(Number);
+const sameList = (x, y) => x.length === y.length && x.every((v, i) => v === y[i]);
+
+// 그림 속 수: b가 있으면 [a, b]와 op가 소유자(카드·문제)의 check와 같아야 함
+function checkFig(fig, check, at, errs) {
+  const frames = fig?.frames ?? ['show'];
+  if (!FIG_FRAMES[fig?.fig]) return void errs.push(`${at}.fig: blocks나 vertical이어야 함`);
+  if (!Number.isInteger(fig.a)) errs.push(`${at}.a: 정수여야 함`);
+  if (!Array.isArray(frames) || frames.some(f => !FIG_FRAMES[fig.fig].includes(f))) errs.push(`${at}.frames: ${fig.fig}에 없는 이름 (${[].concat(frames)})`);
+  else for (const f of frames) {
+    if (f.startsWith('carry-') && fig.op !== '+') errs.push(`${at}.frames: ${f}는 op가 +일 때만`);
+    if (f.startsWith('borrow-') && fig.op !== '-') errs.push(`${at}.frames: ${f}는 op가 -일 때만`);
+  }
+  if (fig.b == null) return;
+  const m = SIMPLE.exec(check ?? '');
+  if (!(fig.op === '+' || fig.op === '-')) errs.push(`${at}.op: b가 있으면 +나 -`);
+  else if (!m) errs.push(`${at}: fig에 b가 있으면 같은 곳에 '수 연산 수' 꼴 check가 필요`);
+  else if (+m[1] !== fig.a || +m[3] !== fig.b || m[2] !== fig.op) errs.push(`${at}: fig(${fig.a} ${fig.op} ${fig.b})가 check(${check})와 다름`);
+}
+
+// 풀이 단계: check가 value가 되고, value는 그 자리의 답 숫자(마지막 단계는 남은 윗자리 전체)
+function checkSteps(steps, answer, at, errs) {
+  steps.forEach((s, j) => {
+    const sa = `${at}.steps[${j}]`, i = PLACE[s?.frame];
+    if (!str(s?.say) || s.say.length > 100) errs.push(`${sa}.say: 100자 이하여야 함`);
+    if (i == null) return void errs.push(`${sa}.frame: ones/tens/hundreds 중 하나`);
+    if (evalCheck(s.check) !== s.value) errs.push(`${sa}.check: ${s.check} = ${evalCheck(s.check)}인데 value는 ${s.value}`);
+    const want = j === steps.length - 1 ? Math.floor(answer / 10 ** i) : Math.floor(answer / 10 ** i) % 10;
+    if (s.value !== want) errs.push(`${sa}.value: ${s.frame} 자리 답은 ${want}인데 ${s.value}`);
+  });
+}
+
+export function validateLesson(L, { units }) {
+  const errs = [];
+  let words = 0;
+  const kind = (arr, at, [lo, hi], unit) => Array.isArray(arr) && arr.length >= lo && arr.length <= hi || (errs.push(`${at}: ${lo === hi ? lo : `${lo}~${hi}`}${unit}여야 함`), false);
+
+  const item = (it, at, numWordOnly) => {
+    const t = it?.type;
+    if (numWordOnly && t !== 'num' && t !== 'word') return void errs.push(`${at}.type: 확인 문제는 num·word만 (${t})`);
+    if (!str(it?.explain)) errs.push(`${at}.explain: 풀이가 없음`);
+    if (t === 'ox') return void (typeof it.answer !== 'boolean' && errs.push(`${at}.answer: true/false여야 함`), !str(it.q) && errs.push(`${at}.q: 없음`));
+    if (t === 'choice') {
+      if (!str(it.q)) errs.push(`${at}.q: 없음`);
+      if (!Array.isArray(it.options) || it.options.length < 2 || !it.options.every(str)) errs.push(`${at}.options: 2개 이상 필요`);
+      else if (!Number.isInteger(it.answer) || it.answer < 0 || it.answer >= it.options.length) errs.push(`${at}.answer: options 범위 밖`);
+      return;
+    }
+    if (t !== 'num' && t !== 'word') return void errs.push(`${at}.type: 알 수 없는 종류 ${t}`);
+    const ops = numsIn(it.check), m = SIMPLE.exec(it.check ?? '');
+    if (evalCheck(it.check) == null) errs.push(`${at}.check: 계산할 수 없음 (${it.check})`);
+    else if (evalCheck(it.check) !== it.answer) errs.push(`${at}.answer: ${it.check} = ${evalCheck(it.check)}인데 ${it.answer}`);
+    if (it.round != null) {
+      if (it.round !== 100) errs.push(`${at}.round: 100만 쓸 수 있음`);
+      const r = numsIn(t === 'num' ? it.q : it.text).map(n => Math.round(n / 100) * 100);
+      if (!sameList(r, ops)) errs.push(`${at}.round: ${t === 'num' ? 'q' : 'text'}의 수를 몇백으로 어림하면 [${r}]인데 check는 [${ops}]`);
+    }
+    if (t === 'num') {
+      if (!['vertical', 'row'].includes(it.layout)) errs.push(`${at}.layout: vertical이나 row`);
+      if (it.layout === 'vertical' && !/^\d+ [+-] \d+$/.test(it.check ?? '')) errs.push(`${at}.check: 세로셈은 '수 + 수'나 '수 - 수' 꼴`);
+      if (it.q != null && !str(it.q)) errs.push(`${at}.q: 글이어야 함`);
+      if (it.fig) checkFig(it.fig, it.check, `${at}.fig`, errs);
+      if (it.steps != null) Array.isArray(it.steps) ? checkSteps(it.steps, it.answer, at, errs) : errs.push(`${at}.steps: 목록이어야 함`);
+    } else {
+      words++;
+      // ponytail: 서술형은 지금 계산 한 번만. 뒤 단원에서 두 번 계산 문제가 필요하면 여기를 푼다.
+      if (!m) errs.push(`${at}.check: 서술형은 '수 연산 수' 한 번 계산만 (${it.check})`);
+      else if (it.op !== m[2]) errs.push(`${at}.op: ${it.op}인데 check는 ${m[2]}`);
+      const known = Array.isArray(it.known) ? it.known : [];
+      if (it.round == null && !(m && sameList(known, [+m[1], +m[3]]))) errs.push(`${at}.known: check의 두 수 [${ops}]와 같은 차례여야 함`);
+      if (known.length !== 2 || known.some(n => !String(it.text).includes(String(n)))) errs.push(`${at}.known: 두 수가 모두 text에 있어야 함`);
+      if (!str(it.text) || !str(it.ask) || !it.text.includes(it.ask)) errs.push(`${at}.ask: text에 그대로 있어야 함`);
+      if (!Array.isArray(it.decoys) || it.decoys.length !== 2 || !it.decoys.every(d => str(d) && it.text.includes(d))) errs.push(`${at}.decoys: text에 있는 구절 2개`);
+      if (!str(it.unit) || !Array.isArray(it.unitDecoys) || it.unitDecoys.length !== 2 || it.unitDecoys.some(u => !str(u) || u === it.unit)) errs.push(`${at}.unitDecoys: unit과 다른 단위 2개`);
+      if (!str(it.model)) errs.push(`${at}.model: 없음`);
+      const blanks = [...String(it.frame ?? '').matchAll(/\{(\d+)\}/g)].map(b => +b[1]);
+      const okBlank = new Set([...known, ...ops, it.answer]);
+      if (blanks.some(n => !okBlank.has(n))) errs.push(`${at}.frame: 빈칸 ${blanks.filter(n => !okBlank.has(n))}은 known·피연산자·답이 아님`);
+      if (!blanks.includes(it.answer)) errs.push(`${at}.frame: 답(${it.answer}) 칸이 없음`);
+    }
+    // 받아올림·받아내림 범위: 어림이 아닌 a + b, a - b에만
+    if (m && it.round == null && (m[2] === '+' || m[2] === '-')) {
+      const [name, n] = m[2] === '+' ? ['carries', carryCount(+m[1], +m[3])] : ['borrows', borrowCount(+m[1], +m[3])];
+      if (L[name] && !inRange(n, L[name])) errs.push(`${at}.check: ${it.check}은 ${n}번인데 ${name}는 [${L[name]}]`);
+    }
+  };
+
+  for (const k of ['id', 'title', 'goal']) if (!str(L?.[k])) errs.push(`${k}: 없음`);
+  if (!units?.has(L?.unit)) errs.push(`unit: ${L?.unit}은 3학년 수학 단원이 아님`);
+  for (const k of ['carries', 'borrows']) if (L?.[k] != null && !(Array.isArray(L[k]) && L[k].length === 2 && L[k].every(Number.isInteger) && L[k][0] <= L[k][1])) errs.push(`${k}: [작은 수, 큰 수]여야 함`);
+  if (kind(L?.learn, 'learn', [3, 6], '장')) L.learn.forEach((c, i) => {
+    const at = `learn[${i}]`;
+    if (!str(c?.say) || c.say.length > 100) errs.push(`${at}.say: 100자 이하여야 함`);
+    if (c?.check != null && evalCheck(c.check) == null) errs.push(`${at}.check: 계산할 수 없음 (${c.check})`);
+    if (c?.fig) checkFig(c.fig, c.check, `${at}.fig`, errs);
+  });
+  if (kind(L?.worked, 'worked', [2, 3], '개')) L.worked.forEach((it, i) => item(it, `worked[${i}]`));
+  if (kind(L?.practice, 'practice', [5, 5], '문제')) L.practice.forEach((it, i) => item(it, `practice[${i}]`));
+  if (Array.isArray(L?.check) && L.check.length === 2) L.check.forEach((set, i) => { if (kind(set, `check[${i}]`, [3, 3], '문제')) set.forEach((it, j) => item(it, `check[${i}][${j}]`, true)); });
+  else errs.push('check: 두 벌이어야 함');
+  if (!words) errs.push('서술형: word 문제가 하나 이상 있어야 함');
+  banned(L, '', errs);
+  return errs;
+}
+
+// 수업 목록 site/content/lessons/index.json: { math3: [{ unit, title, from, lessons: [{ id, title }] }] }
+export function validateLessonIndex(index, curriculum) {
+  const errs = [], ids = new Set();
+  const unitIds = new Set((curriculum?.levels?.grade3?.수학?.units ?? []).map(u => u.id));
+  if (!Array.isArray(index?.math3)) return ['math3: 단원 목록이 없음'];
+  index.math3.forEach((u, i) => {
+    const at = `math3[${i}]`;
+    if (!unitIds.has(u?.unit)) errs.push(`${at}.unit: ${u?.unit}은 3학년 수학 단원이 아님`);
+    const first = (curriculum?.weeks ?? []).find(w => w?.grade3?.수학 === u?.unit)?.monday;
+    if (u?.from !== first) errs.push(`${at}.from: ${u?.unit}이 처음 나오는 월요일은 ${first}`);
+    if (!str(u?.title)) errs.push(`${at}.title: 없음`);
+    (Array.isArray(u?.lessons) ? u.lessons : []).forEach((l, j) => {
+      if (!str(l?.id) || ids.has(l.id) || !l.id.startsWith(`${u?.unit}-`)) errs.push(`${at}.lessons[${j}].id: 없거나 겹치거나 '${u?.unit}-'로 시작하지 않음 (${l?.id})`);
+      ids.add(l?.id);
+      if (!str(l?.title)) errs.push(`${at}.lessons[${j}].title: 없음`);
+    });
+  });
+  return errs;
+}
+
 export function validateAll(root = 'site/content', curPath = 'tools/curriculum.json') {
   const errs = [];
   const read = p => { try { return JSON.parse(readFileSync(p, 'utf8')); } catch (e) { errs.push(`${p}: JSON을 읽을 수 없음 (${e.message})`); return null; } };
@@ -304,6 +437,24 @@ export function validateAll(root = 'site/content', curPath = 'tools/curriculum.j
       else if (e.title !== b.title) errs.push(`books.json: ${b.id}의 제목이 책장 책(${e.title})과 다름 — 다 읽은 책 표시가 제목으로 맞춤`);
     }
   } else for (const b of books?.books ?? []) if (b?.library != null) errs.push(`books.json: ${b.id}의 library ${b.library}이 책장에 없음`);
+  if (existsSync(`${root}/lessons/index.json`)) {
+    const idx = read(`${root}/lessons/index.json`);
+    if (!cur) errs.push(`lessons/index.json: 교육과정 계획(${curPath})이 없어 검사할 수 없음`);
+    else if (idx) {
+      tag('lessons/index.json', validateLessonIndex(idx, cur));
+      const units = new Set((cur.levels?.grade3?.수학?.units ?? []).map(u => u.id));
+      const files = list('lessons').filter(f => f !== 'index');
+      const entries = (Array.isArray(idx.math3) ? idx.math3 : []).flatMap(u => (u?.lessons ?? []).map(l => ({ ...l, unit: u.unit })));
+      for (const f of files) if (!entries.some(e => e.id === f)) errs.push(`lessons/index.json: lessons/${f}.json이 목록에 없음`);
+      for (const e of entries) {
+        if (!files.includes(e.id)) { errs.push(`lessons/index.json: ${e.id}의 파일이 없음`); continue; }
+        const lesson = read(`${root}/lessons/${e.id}.json`);
+        if (!lesson) continue;
+        tag(`lessons/${e.id}.json`, validateLesson(lesson, { units }));
+        for (const k of ['id', 'unit', 'title']) if (lesson[k] !== e[k]) errs.push(`lessons/index.json: ${e.id}의 ${k}가 수업 파일과 다름`);
+      }
+    }
+  }
   return errs;
 }
 
