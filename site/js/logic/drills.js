@@ -39,11 +39,43 @@ export function divProblem(level, rng) {
   }
 }
 
+// 세 자리 덧셈·뺄셈 (스펙 6.5): 덧셈 두 단계, 뺄셈 세 단계, 섞기
+export const ADDSUB_LEVELS = ['carry1', 'carry2', 'borrow1', 'borrow2', 'zero', 'mix'];
+export const ADDSUB_LABEL = { carry1: '받아올림 한 번', carry2: '받아올림 여러 번', borrow1: '받아내림 한 번', borrow2: '받아내림 두 번', zero: '0이 있는 뺄셈', mix: '섞기' };
+
+// 일의 자리부터 올림(내림)을 이어 가며, 올림(내림)이 생긴 자리 수를 센다
+export function carryCount(a, b) {
+  let c = 0, n = 0;
+  for (; a || b; a = Math.floor(a / 10), b = Math.floor(b / 10)) { c = a % 10 + b % 10 + c >= 10 ? 1 : 0; n += c; }
+  return n;
+}
+export function borrowCount(a, b) {
+  let c = 0, n = 0;
+  for (; a || b; a = Math.floor(a / 10), b = Math.floor(b / 10)) { c = a % 10 - c < b % 10 ? 1 : 0; n += c; }
+  return n;
+}
+
+const noZero = a => a % 10 && Math.floor(a / 10) % 10;   // 일·십의 자리에 0이 없음
+export function addsubProblem(level, rng) {
+  for (;;) {
+    const a = int(rng, 100, 999);
+    if (level.startsWith('carry')) {
+      const b = int(rng, 100, 999), n = carryCount(a, b);
+      if (level === 'carry1' ? n !== 1 || a + b > 999 : n < 2) continue;
+      return { kind: 'addsub', level, op: '+', a, b, answer: a + b };
+    }
+    const b = rng() < 0.3 ? int(rng, 10, 99) : int(rng, 100, 999);
+    if (b >= a) continue;
+    const n = borrowCount(a, b);
+    if (level === 'zero' ? noZero(a) || n < 1 : !noZero(a) || n !== (level === 'borrow1' ? 1 : 2)) continue;
+    return { kind: 'addsub', level, op: '-', a, b, answer: a - b };
+  }
+}
+
+const ready = history => history.length >= 2 && history.slice(-2).every(x => x >= 0.9);
 export function nextLevel(levels, current, history) {
   const i = levels.indexOf(current);
-  const last2 = history.slice(-2);
-  if (last2.length === 2 && last2.every(x => x >= 0.9) && i < levels.length - 1) return levels[i + 1];
-  return current;
+  return ready(history) && i < levels.length - 1 ? levels[i + 1] : current;
 }
 
 const timesWeight = s => !s ? 1 : 1 + 3 * Math.min(s.wrong, 3) + (s.lastMs > 3000 ? 2 : 0) + (s.lastOk === false ? 2 : 0);
@@ -101,7 +133,16 @@ export function preschoolProblem(kind, rng) {
   return { kind: 'shape', prompt: '이 모양의 이름은?', answer: i, visual: SHAPES[i], choices: SHAPES };
 }
 
+// 덧셈·뺄셈 '섞기'를 통과하고 구구단 2~9단 별을 다 모으면(또는 부모가 고르면) 곱셈·나눗셈
+export const drillStage = drills => (drills.stage === 'muldiv'
+  || (drills.addsub?.passed && [2, 3, 4, 5, 6, 7, 8, 9].every(d => isMastered(drills.times?.stats ?? {}, d))) ? 'muldiv' : 'addsub');
+
 export function sessionPlan(kidLevel, drillsRec, rng) {
+  if (kidLevel === 'grade3' && drillStage(drillsRec) === 'addsub') {
+    const level = drillsRec.addsub?.level ?? ADDSUB_LEVELS[0];
+    if (level !== 'mix') return Array.from({ length: 10 }, () => addsubProblem(level, rng));
+    return shuffle(ADDSUB_LEVELS.slice(0, 5).flatMap(lv => [addsubProblem(lv, rng), addsubProblem(lv, rng)]), rng);
+  }
   if (kidLevel === 'grade3') {
     const mul = Array.from({ length: 10 }, () => ({ kind: 'mul', ...mulProblem(drillsRec.mul?.level ?? MUL_LEVELS[0], rng) }));
     const div = Array.from({ length: 5 }, () => ({ kind: 'div', ...divProblem(drillsRec.div?.level ?? DIV_LEVELS[0], rng) }));
@@ -113,7 +154,8 @@ export function sessionPlan(kidLevel, drillsRec, rng) {
 }
 
 // 한 회의 정답률을 기록하고, 두 회 연속 90% 이상이면 다음 단계로 올린다(올라가면 기록을 새로 시작).
-const LEVELS_OF = { mul: MUL_LEVELS, div: DIV_LEVELS };
+// 마지막 단계에서 그 조건이 되면 passed를 단다. 한 번 단 표시는 남는다.
+const LEVELS_OF = { mul: MUL_LEVELS, div: DIV_LEVELS, addsub: ADDSUB_LEVELS };
 export function updateLevels(drillsRec, rates) {
   const out = { ...drillsRec };
   for (const [key, rate] of Object.entries(rates)) {
@@ -123,6 +165,7 @@ export function updateLevels(drillsRec, rates) {
     const level = cur.level ?? LEVELS_OF[key][0];
     const next = nextLevel(LEVELS_OF[key], level, history);
     out[key] = { ...cur, level: next, history: next === level ? history : [] };
+    if (next === level && ready(history)) out[key].passed = true;
   }
   return out;
 }
