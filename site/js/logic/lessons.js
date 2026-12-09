@@ -45,3 +45,13 @@ export async function loadLessonIndex() {
   try { return await getJson('content/lessons/index.json'); } catch (e) { return / 404$/.test(e.message) ? null : undefined; }
 }
 export const loadLesson = id => getJson(`content/lessons/${id}.json`);
+
+// 하루 확인용: 틀린 문제 하나를 글 몇 줄로. given이 없거나 모양이 달라도 깨지지 않는다.
+export function wrongView({ where, item, given }) {
+  const base = { where: where === 'practice' ? '혼자 풀기' : '확인', explain: item.explain };
+  if (item.type === 'word') return { ...base, q: item.text, explain: `${item.model} ${item.explain}`, answer: `${item.answer}${item.unit}`,
+    given: `${given?.answer ?? ''}${given?.unit ?? ''}${given?.ask && given.ask !== item.ask ? ` (묻는 것: ${given.ask})` : ''}` };
+  if (item.type === 'choice') return { ...base, q: item.q, given: item.options[given] ?? '', answer: item.options[item.answer] };
+  if (item.type === 'ox') return { ...base, q: item.q, given: given == null ? '' : given ? 'O' : 'X', answer: item.answer ? 'O' : 'X' };
+  return { ...base, q: item.q ?? item.check, given: given == null ? '' : String(given), answer: String(item.answer) };
+}

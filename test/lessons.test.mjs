@@ -64,3 +64,16 @@ test('목표 진도', () => {
   assert.equal(targetUnit(INDEX, '2026-12-21').unit, 'm3-2');
   assert.equal(targetUnit(INDEX, '2026-12-01'), null);
 });
+
+test('틀린 문제 한 칸: 문제 글, 아이 답, 정답, 풀이', async () => {
+  const { wrongView } = await import('../site/js/logic/lessons.js');
+  const num = wrongView({ where: 'check', item: { type: 'num', check: '341 + 226', answer: 567, explain: 'e' }, given: 557 });
+  assert.deepEqual(num, { where: '확인', q: '341 + 226', given: '557', answer: '567', explain: 'e' });
+  const ch = wrongView({ where: 'practice', item: { type: 'choice', q: 'Q', options: ['6', '60'], answer: 1, explain: 'e' }, given: 0 });
+  assert.deepEqual([ch.where, ch.given, ch.answer], ['혼자 풀기', '6', '60']);
+  const ox = wrongView({ where: 'practice', item: { type: 'ox', q: 'Q', answer: true, explain: 'e' }, given: false });
+  assert.deepEqual([ox.given, ox.answer], ['X', 'O']);
+  const w = wrongView({ where: 'check', item: { type: 'word', text: 'T', ask: 'A', answer: 386, unit: '장', model: 'M', explain: 'e' }, given: { ask: 'B', answer: 300, unit: '명' } });
+  assert.deepEqual([w.q, w.given, w.answer, w.explain], ['T', '300명 (묻는 것: B)', '386장', 'M e']);
+  assert.equal(wrongView({ where: 'check', item: { type: 'num', check: '1 + 1', answer: 2, explain: 'e' } }).given, '');
+});

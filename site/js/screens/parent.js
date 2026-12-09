@@ -2,7 +2,7 @@
 import { checkPin, LEVELS, LEVEL_LABEL, setupFromLink, addKidToDevice, renameKid, removeFromDevice } from '../logic/state.js';
 import { dayTasks } from '../logic/schedule.js';
 import { loadProblems, hasStudyOn, answerText } from '../logic/study.js';
-import { loadLessonIndex, hasLessonOn } from '../logic/lessons.js';
+import { loadLessonIndex, hasLessonOn, progressOf, lessonList, currentLesson, needsHelp, markPassed, setWordMode, targetUnit, wrongView } from '../logic/lessons.js';
 import { booksFor, finishedTitles, loadBooks } from '../logic/books.js';
 import { applyStamp, markRedo, weekComplete, addBonus, dayComplete, stampCount } from '../logic/stamps.js';
 import { issueFor, loadIndex, loadIssue, levelView, getJson } from '../logic/content.js';
@@ -116,6 +116,10 @@ async function dayTab(box, ctx, redraw) {
     if (t === 'trace') return { text: '', more: answerHtml(d.answers) };
     if (['times', 'muldiv', 'calc'].includes(t)) return { text: `${d.correct}/${d.total}개 맞힘`, more: '' };
     if (t === 'study') return { text: `${d.correct}/${d.total}개 맞힘`, more: (d.wrong ?? []).map(q => `<div class="ans"><span class="small">${esc(q.subject)} · 틀린 문제</span>${esc(q.q)}<span>정답: ${esc(answerText(q))}</span><span class="small">풀이: ${esc(q.explain)}</span></div>`).join('') };
+    if (t === 'lesson') return { text: `${esc(d.title)} · 혼자 풀기 ${d.practice?.correct}/${d.practice?.total} · 확인 ${d.check?.correct}/${d.check?.total} · ${d.passed ? '통과' : '한 번 더'}`, more:
+      (d.wrong ?? []).map(wrongView).map(w => `<div class="ans"><span class="small">${w.where} · 틀린 문제</span>${esc(w.q)}<span>아이 답: ${esc(w.given) || '없음'} → 정답: ${esc(w.answer)}</span><span class="small">풀이: ${esc(w.explain)}</span></div>`).join('')
+      + (d.write?.length ? `<div class="ans"><span class="small">직접 쓴 풀이</span>${answerHtml(d.write)}</div>` : '')
+      + (d.typed ?? []).map(x => `<div class="ans"><span class="small">쓴 풀이 · ${{ worked: '같이 풀기', practice: '혼자 풀기', check: '확인' }[x.where] ?? ''} ${x.no + 1}번</span>${esc(x.text)}</div>`).join('') };
     if (t === 'recorder') return { text: `${d.minutes ?? 5}분 연습`, more: '' };
     if (t === 'review') return { text: `${d.correct}/${d.total}${d.perfect ? ' 만점 (보너스)' : ''}`, more: '' };
     if (t === 'reading') return { text: '', more: rec.reading.filter(x => x.date === date).map(x => `<div class="ans"><span class="j">${esc(x.title || '제목 없음')}</span> ${x.library ? `앱 책장 ${x.from}~${x.to}쪽 ` : ''}${x.finished ? '다 읽음' : x.pages ? `${x.pages}쪽` : ''}${x.bonus ? ' (보너스)' : ''} ${x.face ? FACE[x.face] : ''} ${x.cover ? answerHtml(x.cover) : ''} ${x.feeling ? answerHtml(x.feeling) : ''}</div>`).join('') };
@@ -185,15 +189,33 @@ function rewardsTab(box, ctx) {
 }
 
 // ---------- 아이 설정
-function kidsTab(box, ctx, redraw) {
+async function kidsTab(box, ctx, redraw) {
   const kid = ctx.state.kids.find(k => k.id === view.kidId);
   const radios = (name, list, cur) => `<div class="choice">${list.map(([v, l]) => `<input type="radio" name="${name}" id="${name}-${v}" value="${v}" ${v === cur ? 'checked' : ''}><label for="${name}-${v}">${l}</label>`).join('')}</div>`;
   // 3학년 연산 단계 (스펙 6.5): 구몬에서 이미 한 단계를 건너뛸 때 부모가 고른다
+  const lessonIndex = kid.level === 'grade3' ? await loadLessonIndex() : null;
+  if (!box.isConnected) return;
   const drills = ctx.state.records[kid.id]?.drills ?? {};
   const stars = [2, 3, 4, 5, 6, 7, 8, 9].filter(d => isMastered(drills.times?.stats ?? {}, d)).length;
   const drillHtml = kid.level !== 'grade3' ? '' : `<h3>연산 단계</h3>
       <label>지금 단계 <select name="drill">${[...ADDSUB_LEVELS.map(l => [l, ADDSUB_LABEL[l]]), ['muldiv', '곱셈·나눗셈']].map(([v, l]) => `<option value="${v}" ${v === drillChoice(drills) ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
       <p class="small">두 번 연달아 90% 이상 맞히면 다음 단계로 가요. 덧셈·뺄셈 '섞기'를 통과하고 구구단 별 8개를 모으면 곱셈·나눗셈으로 넘어가요. 지금 별 ${stars}개.</p>`;
+  // 수학 수업 (3학년만): 지금 수업, 목표 진도, 도움 표시, 통과로 표시, 서술형 풀이 쓰기 방식
+  const lessonHtml = () => {
+    if (kid.level !== 'grade3') return '';
+    const prog = progressOf(ctx.state.records[kid.id]), list = lessonList(lessonIndex), cur = currentLesson(lessonIndex, ctx.state.records[kid.id]);
+    const head = '<h3>수학 수업</h3>';
+    if (lessonIndex === undefined) return `${head}<p class="small">수업 목록을 가져오지 못했어요(인터넷 확인).</p>`;
+    if (!list.length) return `${head}<p class="small">아직 수업이 없어요.</p>`;
+    const inUnit = list.filter(l => cur && l.unit === cur.unit), target = targetUnit(lessonIndex, todayStr());
+    const late = cur && target && lessonIndex.math3.findIndex(u => u.unit === cur.unit) < lessonIndex.math3.findIndex(u => u.unit === target.unit);
+    return `${head}
+      <p id="lesson-now">${cur ? `지금 수업: ${esc(cur.unitTitle)} ${inUnit.findIndex(l => l.id === cur.id) + 1}/${inUnit.length}: ${esc(cur.title)}` : '모든 수업을 마쳤어요'}
+        ${cur && needsHelp(prog, cur.id) ? '<strong class="err">도움이 필요해요</strong>' : ''}</p>
+      ${target ? `<p class="small">목표 진도: ${esc(target.title)} ${late ? '<span class="subj">목표보다 늦어요</span>' : ''}</p>` : ''}
+      ${cur ? '<div class="row" id="pass-row"><button type="button" id="pass">통과로 표시</button></div>' : ''}
+      <label>서술형 풀이 쓰기 <select name="wordMode">${[['frame', '빈칸 채우기'], ['write', '직접 쓰기']].map(([v, l]) => `<option value="${v}" ${v === prog.wordMode ? 'selected' : ''}>${l}</option>`).join('')}</select></label>`;
+  };
   box.innerHTML = `<div class="row">${kidPicker(ctx)}</div>
     <section class="sheet stack" style="max-width:900px">
       <h3>이름</h3>
@@ -204,6 +226,7 @@ function kidsTab(box, ctx, redraw) {
       <h3>리코더 종류</h3>${radios('recorder', RECORDERS, kid.recorder)}
       <p class="small">저먼식과 바로크식은 ${NOTE_LABEL.fa} 운지만 달라요. 학교에서 쓰는 리코더에 맞춰 주세요.</p>
       ${drillHtml}
+      <div class="stack" id="lesson-box">${lessonHtml()}</div>
       <h3>요일별 할 일</h3>
       <div class="table-wrap"><table class="sched"><thead><tr><th></th>${WEEK.map(d => `<th>${DAY[d]}</th>`).join('')}</tr></thead>
         <tbody>${Object.entries(TASK_NAME).map(([t, n]) => `<tr><th>${n}</th>${WEEK.map(d => `<td><input type="checkbox" data-t="${t}" data-d="${d}" aria-label="${DAY[d]}요일 ${n}" ${(kid.schedule[d] ?? []).includes(t) ? 'checked' : ''}></td>`).join('')}</tr>`).join('')}</tbody></table></div>
@@ -253,14 +276,30 @@ function kidsTab(box, ctx, redraw) {
       redraw();
     };
   });
+  const wirePass = () => {
+    const cur = currentLesson(lessonIndex, ctx.state.records[kid.id]);
+    box.querySelector('#pass')?.addEventListener('click', () => {
+      box.querySelector('#pass-row').innerHTML = `<span>지금 수업을 통과로 할까요?</span><button type="button" id="pass-yes">통과</button><button type="button" id="pass-no">그만두기</button>`;
+      box.querySelector('#pass-no').onclick = () => { box.querySelector('#lesson-box').innerHTML = lessonHtml(); wirePass(); };
+      box.querySelector('#pass-yes').onclick = async () => {
+        const rec = ctx.state.records[kid.id];
+        if (!(await ctx.save(enqueueState({ ...ctx.state, records: { ...ctx.state.records, [kid.id]: markPassed(rec, cur.id) } }, kid.id)))) return;
+        box.querySelector('#lesson-box').innerHTML = lessonHtml(); wirePass();
+      };
+    });
+  };
+  wirePass();
   box.querySelector('#save').onclick = async () => {
     const val = n => box.querySelector(`[name=${n}]:checked`).value;
     const schedule = Object.fromEntries(WEEK.map(d => [d, Object.keys(TASK_NAME).filter(t => box.querySelector(`[data-t="${t}"][data-d="${d}"]`).checked)]));
     const next = { ...kid, level: val('level'), input: val('input'), recorder: val('recorder'), schedule };
     const rec = ctx.state.records[kid.id], pick = box.querySelector('[name=drill]')?.value;
     const nextDrills = pick ? setDrillStage(rec.drills ?? {}, pick) : rec.drills;   // 같은 단계면 같은 객체: 기록을 지우지 않음
+    const mode = box.querySelector('[name=wordMode]')?.value;
+    const nextRec = mode && mode !== progressOf(rec).wordMode ? setWordMode(rec, mode) : rec;   // 바뀐 것만
     const st = setKid(ctx, next);
-    await ctx.save(enqueueState(nextDrills === rec.drills ? st : { ...st, records: { ...st.records, [kid.id]: { ...rec, drills: nextDrills } } }, kid.id));
+    const merged = nextDrills === rec.drills && nextRec === rec ? rec : { ...nextRec, drills: nextDrills };
+    await ctx.save(enqueueState(merged === rec ? st : { ...st, records: { ...st.records, [kid.id]: merged } }, kid.id));
     box.querySelector('#msg').textContent = '저장했어요.';
   };
 }
