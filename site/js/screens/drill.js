@@ -55,7 +55,7 @@ export function render(el, ctx) {
   const box = (f, idx) => {
     const n = f.len, cells = [];
     for (let j = 0; j < n; j++) cells.push(f.rtl ? f.value[n - 1 - j] ?? '' : f.value[j] ?? '');
-    return `<button class="cells ${idx === active ? 'on' : ''}" data-f="${idx}" aria-label="답 칸">${cells.map(c => `<span>${c}</span>`).join('')}</button>`;
+    return `<button class="slots ${idx === active ? 'on' : ''}" data-f="${idx}" aria-label="답 칸">${cells.map(c => `<span>${c}</span>`).join('')}</button>`;
   };
   const digits = n => String(n).split('').map(d => `<span>${d}</span>`).join('');
 
