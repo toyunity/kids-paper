@@ -108,6 +108,7 @@
   { "week": "<월요일>", "levels": { "grade3": { "<날짜>": [문제 10개], … 월~금 }, "grade1": { … } } }
   ```
 - 하루 문제 수(`site/js/logic/study.js`의 `STUDY_MIX`): 3학년 국어 3·수학 3·과학 2·사회 2, 1학년 국어 5·수학 5. 그 주 평일 5일 모두 만든다(3학년 50, 1학년 50).
+  - **`tools/curriculum.json`에 `mathLessonsFrom`(월요일 날짜)이 있으면, 그 주부터 3학년은 국어 3·과학 2·사회 2만 만든다(`LESSON_MIX`, 하루 7문제, 한 주 35문제).** 3학년 수학은 앱 수업이 맡으므로 수학 문제를 만들지 않는다. 1학년은 그대로다.
 - 문제 하나: `{"subject","unit","type":"ox"|"choice","q","options"?,"answer","explain","check"?}`
   - `unit`은 그 주 `weeks`에 적힌 그 과목 단원 id와 같아야 한다. 문제 내용은 `curriculum.json`의 그 단원 `concepts` 안에서 낸다.
   - `ox`의 `answer`는 true/false, `choice`의 `answer`는 정답 보기 번호(0부터). 보기는 3~4개.

@@ -110,3 +110,14 @@ test('check가 있으면 정답과 같은 값의 다른 보기는 거절(어느 
   assert.match(validateProblems(twin(['약 900명이라서 열 수 없어요.', '약 900명이라서 열 수 있어요.', '약 800명']), cur(), '2026-12-07').join(), /같은 값/);
   assert.deepEqual(validateProblems(twin(['약 900명이라서 열 수 없어요.', '약 1000명이 넘어서 열 수 있어요.', '약 800명']), cur(), '2026-12-07'), []);
 });
+
+test('수학 수업을 여는 주부터 3학년 교과 문제는 국어 3·과학 2·사회 2 (Review Focus 5)', () => {
+  const c = { ...cur(), mathLessonsFrom: '2026-12-07' };
+  const noMath = change(g => { for (const d of DAYS) g.levels.grade3[d] = day('grade3', { 국어: 3, 과학: 2, 사회: 2 }); });
+  assert.deepEqual(validateProblems(noMath, c, '2026-12-07'), []);
+  assert.match(validateProblems(good(), c, '2026-12-07').join(), /수학/);    // 수학이 남아 있으면 거절
+  assert.deepEqual(validateProblems(good(), { ...cur(), mathLessonsFrom: '2026-12-14' }, '2026-12-07'), []);   // 그 전 주는 지금 규칙
+  assert.match(validateProblems(noMath, cur(), '2026-12-07').join(), /수학 3문제/);   // 날짜가 없으면 지금 규칙
+  assert.deepEqual(validateCurriculum(c), []);
+  assert.match(validateCurriculum({ ...cur(), mathLessonsFrom: '2026-12-08' }).join(), /mathLessonsFrom/);   // 월요일이 아님
+});

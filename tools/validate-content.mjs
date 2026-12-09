@@ -3,7 +3,7 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { SECTION_OF_DAY } from '../site/js/logic/content.js';
-import { STUDY_MIX } from '../site/js/logic/study.js';
+import { STUDY_MIX, studyMixFor } from '../site/js/logic/study.js';
 import { weekday, addDays } from '../site/js/logic/dates.js';
 import { LEVELS } from '../site/js/logic/state.js';
 
@@ -140,7 +140,7 @@ export function validateProblems(file, curriculum, name) {
   const plan = (curriculum?.weeks ?? []).find(w => w.monday === name);
   if (!plan) return [...errs, `weeks: 교육과정 계획에 ${name} 주가 없음`];
   const weekdays = [0, 1, 2, 3, 4].map(n => addDays(name, n));
-  for (const [level, mix] of Object.entries(STUDY_MIX)) {
+  for (const [level, mix] of Object.entries(studyMixFor(name, curriculum))) {
     const days = file?.levels?.[level];
     if (!days || typeof days !== 'object') { errs.push(`levels.${level}: 없음`); continue; }
     for (const [date, items] of Object.entries(days)) {
@@ -243,6 +243,7 @@ export function validateCurriculum(cur) {
   }
   const weeks = Array.isArray(cur?.weeks) ? cur.weeks : [];
   if (!weeks.length) errs.push('weeks: 없음');
+  if (cur?.mathLessonsFrom != null && !(DATE.test(cur.mathLessonsFrom) && weekday(cur.mathLessonsFrom) === 1)) errs.push(`mathLessonsFrom: 월요일 날짜여야 함 (${cur.mathLessonsFrom})`);
   weeks.forEach((w, i) => {
     if (!DATE.test(w?.monday ?? '') || weekday(w.monday) !== 1) errs.push(`weeks[${i}].monday: 월요일 날짜여야 함 (${w?.monday})`);
     if (i && !(w?.monday > weeks[i - 1]?.monday)) errs.push(`weeks[${i}].monday: 날짜 차례가 맞지 않음`);

@@ -3,6 +3,9 @@ import { weekday, addDays } from './dates.js';
 import { getJson } from './content.js';
 
 export const STUDY_MIX = { grade3: { 국어: 3, 수학: 3, 과학: 2, 사회: 2 }, grade1: { 국어: 5, 수학: 5 } };
+// curriculum.json mathLessonsFrom(월요일) 주부터 3학년 수학은 앱 수업이 맡는다 (수학 수업 스펙 6.7). 앱은 과목 수를 쓰지 않고 검사기만 쓴다.
+export const LESSON_MIX = { grade3: { 국어: 3, 과학: 2, 사회: 2 }, grade1: STUDY_MIX.grade1 };
+export const studyMixFor = (monday, curriculum) => (curriculum?.mathLessonsFrom && monday >= curriculum.mathLessonsFrom ? LESSON_MIX : STUDY_MIX);
 
 export const mondayOf = date => addDays(date, weekday(date) === 0 ? -6 : 1 - weekday(date));
 export const problemsPath = date => `content/problems/${mondayOf(date)}.json`;
