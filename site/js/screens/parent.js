@@ -17,7 +17,7 @@ import { esc, eul } from '../ui/dom.js';
 const DAY = ['일', '월', '화', '수', '목', '금', '토'];
 const WEEK = [1, 2, 3, 4, 5, 6, 0];
 const TABS = [['day', '하루 확인'], ['rewards', '리워드'], ['kids', '아이 설정'], ['books', '책'], ['next', '다음 주 신문'], ['device', '기기·백업']];
-const TASK_NAME = { paper: '신문', study: '교과 문제', trace: '따라 쓰기', times: '구구단', muldiv: '곱셈·나눗셈', calc: '셈하기', recorder: '리코더', reading: '책 읽기', review: '복습 퀴즈' };
+const TASK_NAME = { paper: '신문', study: '교과 문제', trace: '따라 쓰기', times: '구구단', muldiv: '연산', calc: '셈하기', recorder: '리코더', reading: '책 읽기', review: '복습 퀴즈' };
 const INPUTS = [['pen', '펜'], ['keyboard', '글자'], ['voice', '말']];
 const RECORDERS = [['german', '저먼식'], ['baroque', '바로크식']];
 const FACE = { fun: '😊 재미있었어요', wow: '😮 신기했어요', meh: '😐 그저 그랬어요' };

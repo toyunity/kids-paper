@@ -1,11 +1,11 @@
-// 연산 화면: times(구구단 3분), muldiv(곱셈 10 + 나눗셈 5, 세로셈), calc(1학년·유아 셈하기)
+// 연산 화면: times(구구단 3분), muldiv(3학년 연산: 덧셈·뺄셈 10 또는 곱셈 10 + 나눗셈 5, 세로셈), calc(1학년·유아 셈하기)
 import { makeRng, pickTimesFact, recordTimes, isMastered, sessionPlan, updateLevels } from '../logic/drills.js';
 import { doneTask } from '../logic/stamps.js';
 import { todayStr } from '../logic/dates.js';
 import { esc } from '../ui/dom.js';
 import { enqueueDay } from '../sync.js';
 
-const TITLE = { times: '구구단', muldiv: '곱셈 나눗셈', calc: '셈하기' };
+const TITLE = { times: '구구단', muldiv: '연산', calc: '셈하기' };
 const TIMES_MS = 3 * 60 * 1000;
 const SHAPE_SVG = {
   동그라미: '<circle cx="60" cy="60" r="48"/>',
@@ -35,7 +35,7 @@ export function render(el, ctx) {
   let cur, fields, active, t0;
   const deadline = Date.now() + TIMES_MS;
 
-  // 입력 칸: rtl은 오른쪽(일의 자리)부터 채운다(세로셈 곱셈)
+  // 입력 칸: rtl은 오른쪽(일의 자리)부터 채운다(세로셈)
   const field = (len, rtl = false) => ({ len, rtl, value: '' });
 
   function next() {
@@ -43,7 +43,7 @@ export function render(el, ctx) {
     if (kind === 'times' ? Date.now() >= deadline : i >= plan.length) return finish();
     cur = kind === 'times' ? { kind: 'times', ...pickTimesFact(stats, rng) } : plan[i];
     if (kind !== 'times') $('#meta').textContent = `${i + 1} / ${plan.length}`;
-    fields = cur.kind === 'mul' ? [field(String(cur.answer).length, true)]
+    fields = cur.kind === 'mul' || cur.kind === 'addsub' ? [field(String(cur.answer).length, true)]
       : cur.kind === 'div' ? (rec.drills.div?.level === 'd2r' ? [field(2), field(1)] : [field(2)])
       : cur.choices ? [] : [field(cur.kind === 'times' ? 2 : 3)];
     active = 0; t0 = Date.now();
@@ -62,8 +62,8 @@ export function render(el, ctx) {
   function draw() {
     const q = $('#q'), p = cur;
     if (p.kind === 'times') q.innerHTML = `<div class="big">${p.a} × ${p.b} = ${box(fields[0], 0)}</div>`;
-    else if (p.kind === 'mul') q.innerHTML = `<div class="vert">
-        <div class="vrow">${digits(p.a)}</div><div class="vrow"><span class="op">×</span>${digits(p.b)}</div>
+    else if (p.kind === 'mul' || p.kind === 'addsub') q.innerHTML = `<div class="vert">
+        <div class="vrow">${digits(p.a)}</div><div class="vrow"><span class="op">${{ mul: '×', '+': '+', '-': '−' }[p.op ?? p.kind]}</span>${digits(p.b)}</div>
         <div class="vline"></div><div class="vrow">${box(fields[0], 0)}</div></div>`;
     else if (p.kind === 'div') q.innerHTML = `<div class="big">${p.a} ÷ ${p.b} = ${box(fields[0], 0)}${fields[1] ? ` <span class="small">나머지</span> ${box(fields[1], 1)}` : ''}</div>`;
     else q.innerHTML = `<p class="prompt">${esc(p.prompt)}</p>${visual(p)}${p.choices
@@ -93,7 +93,7 @@ export function render(el, ctx) {
 
   function check(choice) {
     const p = cur, num = s => (s === '' ? NaN : Number(s));
-    if (p.kind === 'mul') return fields[0].value.split('').reverse().join('') === String(p.answer);
+    if (p.kind === 'mul' || p.kind === 'addsub') return fields[0].value.split('').reverse().join('') === String(p.answer);
     if (p.kind === 'div') return num(fields[0].value) === p.answer.q && (!fields[1] || num(fields[1].value) === p.answer.r);
     if (p.choices) return typeof p.choices[0] === 'number' ? p.choices[choice] === p.answer : choice === p.answer;
     return num(fields[0].value) === (p.kind === 'times' ? p.a * p.b : p.answer);
@@ -126,7 +126,7 @@ export function render(el, ctx) {
     finished = true;
     let drills = rec.drills;
     if (kind === 'times') drills = { ...drills, times: { ...drills.times, stats } };
-    else if (kind === 'muldiv') drills = updateLevels(drills, { mul: mulOk / 10, div: divOk / 5 });
+    else if (kind === 'muldiv') drills = updateLevels(drills, plan[0].kind === 'addsub' ? { addsub: correct / total } : { mul: mulOk / 10, div: divOk / 5 });
     else drills = updateLevels(drills, { calc: correct / Math.max(1, total) });
     const kidRec = doneTask({ ...rec, drills }, ctx.params.date ?? todayStr(), kind, { correct, total }, new Date().toISOString());
     const date = ctx.params.date ?? todayStr();
