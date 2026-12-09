@@ -137,6 +137,15 @@ export function preschoolProblem(kind, rng) {
 export const drillStage = drills => (drills.stage === 'muldiv'
   || (drills.addsub?.passed && [2, 3, 4, 5, 6, 7, 8, 9].every(d => isMastered(drills.times?.stats ?? {}, d))) ? 'muldiv' : 'addsub');
 
+// 부모 화면 '연산 단계': 지금 단계(덧셈·뺄셈 단계 id 또는 'muldiv')와 바꾸기. 같은 것을 고르면 기록을 그대로 둔다.
+export const drillChoice = drills => (drillStage(drills) === 'muldiv' ? 'muldiv' : drills.addsub?.level ?? ADDSUB_LEVELS[0]);
+export function setDrillStage(drills, choice) {
+  if (choice === drillChoice(drills)) return drills;
+  if (choice === 'muldiv') return { ...drills, stage: 'muldiv' };
+  const { stage, ...rest } = drills;
+  return { ...rest, addsub: { level: choice, history: [] } };
+}
+
 export function sessionPlan(kidLevel, drillsRec, rng) {
   if (kidLevel === 'grade3' && drillStage(drillsRec) === 'addsub') {
     const level = drillsRec.addsub?.level ?? ADDSUB_LEVELS[0];

@@ -103,3 +103,15 @@ test('섞기 통과는 남는다 (Review Focus 3)', () => {
   assert.equal(d.addsub.passed, true);
   assert.deepEqual(updateLevels({ addsub: { level: 'carry1', history: [1] } }, { addsub: 0.9 }).addsub, { level: 'carry2', history: [] });
 });
+
+import { drillChoice, setDrillStage } from '../site/js/logic/drills.js';
+test('부모가 연산 단계를 바꿈 (Review Focus 2)', () => {
+  const d0 = { addsub: { level: 'borrow1', history: [0.95] }, mul: { level: '2x1c', history: [] } };
+  assert.equal(setDrillStage(d0, 'borrow1'), d0);   // 그대로 저장하면 기록을 지우지 않음
+  assert.deepEqual(setDrillStage(d0, 'zero').addsub, { level: 'zero', history: [] });
+  const m = setDrillStage(d0, 'muldiv');
+  assert.equal(drillStage(m), 'muldiv'); assert.equal(drillChoice(m), 'muldiv'); assert.deepEqual(m.mul, d0.mul);
+  const back = setDrillStage(m, 'carry2');
+  assert.equal(drillStage(back), 'addsub'); assert.equal('stage' in back, false); assert.equal(back.addsub.level, 'carry2');
+  assert.equal(drillChoice({}), 'carry1');
+});

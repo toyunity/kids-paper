@@ -8,6 +8,7 @@ import { issueFor, loadIndex, loadIssue, levelView, getJson } from '../logic/con
 import { todayStr, weekday, addDays } from '../logic/dates.js';
 import { exportBackup, importBackup } from '../logic/backup.js';
 import { NOTE_LABEL } from '../logic/extras.js';
+import { ADDSUB_LEVELS, ADDSUB_LABEL, drillChoice, setDrillStage, isMastered } from '../logic/drills.js';
 import { getMedia } from '../store.js';
 import { flushNow, enqueueState, enqueueDay, restoreFromDrive } from '../sync.js';
 import { resetPenSeen } from '../ui/pad.js';
@@ -186,6 +187,12 @@ function rewardsTab(box, ctx) {
 function kidsTab(box, ctx, redraw) {
   const kid = ctx.state.kids.find(k => k.id === view.kidId);
   const radios = (name, list, cur) => `<div class="choice">${list.map(([v, l]) => `<input type="radio" name="${name}" id="${name}-${v}" value="${v}" ${v === cur ? 'checked' : ''}><label for="${name}-${v}">${l}</label>`).join('')}</div>`;
+  // 3학년 연산 단계 (스펙 6.5): 구몬에서 이미 한 단계를 건너뛸 때 부모가 고른다
+  const drills = ctx.state.records[kid.id]?.drills ?? {};
+  const stars = [2, 3, 4, 5, 6, 7, 8, 9].filter(d => isMastered(drills.times?.stats ?? {}, d)).length;
+  const drillHtml = kid.level !== 'grade3' ? '' : `<h3>연산 단계</h3>
+      <label>지금 단계 <select name="drill">${[...ADDSUB_LEVELS.map(l => [l, ADDSUB_LABEL[l]]), ['muldiv', '곱셈·나눗셈']].map(([v, l]) => `<option value="${v}" ${v === drillChoice(drills) ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+      <p class="small">두 번 연달아 90% 이상 맞히면 다음 단계로 가요. 덧셈·뺄셈 '섞기'를 통과하고 구구단 별 8개를 모으면 곱셈·나눗셈으로 넘어가요. 지금 별 ${stars}개.</p>`;
   box.innerHTML = `<div class="row">${kidPicker(ctx)}</div>
     <section class="sheet stack" style="max-width:900px">
       <h3>이름</h3>
@@ -195,6 +202,7 @@ function kidsTab(box, ctx, redraw) {
       <h3>쓰기 방법 (처음에 고를 것)</h3>${radios('input', INPUTS, kid.input)}
       <h3>리코더 종류</h3>${radios('recorder', RECORDERS, kid.recorder)}
       <p class="small">저먼식과 바로크식은 ${NOTE_LABEL.fa} 운지만 달라요. 학교에서 쓰는 리코더에 맞춰 주세요.</p>
+      ${drillHtml}
       <h3>요일별 할 일</h3>
       <div class="table-wrap"><table class="sched"><thead><tr><th></th>${WEEK.map(d => `<th>${DAY[d]}</th>`).join('')}</tr></thead>
         <tbody>${Object.entries(TASK_NAME).map(([t, n]) => `<tr><th>${n}</th>${WEEK.map(d => `<td><input type="checkbox" data-t="${t}" data-d="${d}" aria-label="${DAY[d]}요일 ${n}" ${(kid.schedule[d] ?? []).includes(t) ? 'checked' : ''}></td>`).join('')}</tr>`).join('')}</tbody></table></div>
@@ -248,7 +256,10 @@ function kidsTab(box, ctx, redraw) {
     const val = n => box.querySelector(`[name=${n}]:checked`).value;
     const schedule = Object.fromEntries(WEEK.map(d => [d, Object.keys(TASK_NAME).filter(t => box.querySelector(`[data-t="${t}"][data-d="${d}"]`).checked)]));
     const next = { ...kid, level: val('level'), input: val('input'), recorder: val('recorder'), schedule };
-    await ctx.save(enqueueState(setKid(ctx, next), kid.id));
+    const rec = ctx.state.records[kid.id], pick = box.querySelector('[name=drill]')?.value;
+    const nextDrills = pick ? setDrillStage(rec.drills ?? {}, pick) : rec.drills;   // 같은 단계면 같은 객체: 기록을 지우지 않음
+    const st = setKid(ctx, next);
+    await ctx.save(enqueueState(nextDrills === rec.drills ? st : { ...st, records: { ...st.records, [kid.id]: { ...rec, drills: nextDrills } } }, kid.id));
     box.querySelector('#msg').textContent = '저장했어요.';
   };
 }
