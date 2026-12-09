@@ -38,3 +38,10 @@ test('reviewStudyItems: 그 날들의 틀린 교과 문제를 모음', () => {
   assert.deepEqual(reviewStudyItems(rec, ['2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10']), [p(1), p(2), p(3)]);
   assert.deepEqual(reviewStudyItems({ days: {} }, ['2026-12-07']), []);
 });
+test('reviewStudyItems: 수학 수업에서 틀린 문제는 넣지 않음 (스펙 6.9)', () => {
+  const rec = { days: { '2026-12-09': { tasks: {
+    study: { done: true, data: { correct: 9, total: 10, wrong: [p(1)] } },
+    lesson: { done: true, data: { lesson: 'm3-1-01', passed: false, wrong: [{ where: 'check', item: { type: 'num', check: '341 + 226', answer: 567 }, given: 557 }] } },
+  } } } };
+  assert.deepEqual(reviewStudyItems(rec, ['2026-12-09']), [p(1)]);
+});

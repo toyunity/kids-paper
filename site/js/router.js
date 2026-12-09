@@ -1,4 +1,4 @@
-const WITH_PARAM = { paper: 'date', drill: 'kind', review: 'date', study: 'date', book: 'id' };
+const WITH_PARAM = { paper: 'date', drill: 'kind', review: 'date', study: 'date', lesson: 'date', book: 'id' };
 const FIXED = ['kids', 'reading', 'recorder', 'parent', 'setup'];
 
 export function parseRoute(hash) {

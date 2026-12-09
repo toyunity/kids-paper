@@ -6,6 +6,7 @@ test('parseRoute', () => {
   assert.deepEqual(parseRoute('#/drill/times'), { name: 'drill', params: { kind: 'times' } });
   assert.deepEqual(parseRoute('#/review/2027-01-16'), { name: 'review', params: { date: '2027-01-16' } });
   assert.deepEqual(parseRoute('#/study/2026-12-08'), { name: 'study', params: { date: '2026-12-08' } });
+  assert.deepEqual(parseRoute('#/lesson/2026-12-10'), { name: 'lesson', params: { date: '2026-12-10' } });
   assert.deepEqual(parseRoute('#/book/l-sejong'), { name: 'book', params: { id: 'l-sejong' } });
   assert.deepEqual(parseRoute('#/setup?relay=https%3A%2F%2Fx&family=%EC%9A%B0&code=abc'),
     { name: 'setup', params: { relay: 'https://x', family: '우', code: 'abc' } });

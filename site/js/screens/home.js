@@ -3,7 +3,8 @@ import { dayTasks, openDates, bookPagesFor } from '../logic/schedule.js';
 import { dayComplete, stampCount, nextReward, rewardsDue, doneTask } from '../logic/stamps.js';
 import { issueFor, loadIndex, loadIssue, levelView, heroOf } from '../logic/content.js';
 import { todayStr, weekday } from '../logic/dates.js';
-import { mondayOf, loadProblems, hasStudyOn } from '../logic/study.js';
+import { mondayOf, loadProblems, hasStudyOn, studyFor } from '../logic/study.js';
+import { loadLessonIndex, hasLessonOn, currentLesson } from '../logic/lessons.js';
 import { splitSentences } from '../ui/media.js';
 import { esc, photoHtml } from '../ui/dom.js';
 import { enqueueDay } from '../sync.js';
@@ -14,7 +15,7 @@ const LOCK = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke
 const CHECK = '<svg class="tick" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#D93A2B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="다 했어요"><path d="M4 13l5 5L20 6"/></svg>';
 const STAMP = '<svg width="58" height="58" viewBox="0 0 58 58" aria-hidden="true"><circle cx="29" cy="29" r="26.5" fill="none" stroke="#D93A2B" stroke-width="3"/><circle cx="29" cy="29" r="22" fill="none" stroke="#D93A2B" stroke-width="1.2"/><text x="29" y="27" text-anchor="middle" font-family="Jua" font-size="15" fill="#D93A2B">참 잘</text><text x="29" y="41" text-anchor="middle" font-family="Jua" font-size="13" fill="#D93A2B">했어요</text></svg>';
 const TASK = {
-  paper: ['📰', '신문', '읽고 활동하기'], study: ['🧠', '교과 문제', '10문제'], trace: ['✏️', '따라 쓰기', '오늘의 단어'],
+  paper: ['📰', '신문', '읽고 활동하기'], study: ['🧠', '교과 문제', '10문제'], lesson: ['📐', '수학 수업', ''], trace: ['✏️', '따라 쓰기', '오늘의 단어'],
   times: ['✖️', '구구단', '3분 도전'], muldiv: ['🧮', '연산', '세로셈 계산'], calc: ['➕', '셈하기', '10문제'],
   recorder: ['🎵', '리코더', '5분 연습'], reading: ['📚', '책 읽기', '읽은 책 적기'], review: ['📝', '복습 퀴즈', '이번 주 신문'],
 };
@@ -26,7 +27,7 @@ const dotHtml = st => { const [cls, label] = syncDot(st); return `<i class="${cl
 const dateLabel = d => { const [, m, day] = d.split('-').map(Number); return `${m}월 ${day}일 ${DAY[weekday(d)]}요일`; };
 const hrefOf = (t, d, today) => {
   const q = d === today ? '' : `?date=${d}`;
-  return { paper: `#/paper/${d}`, study: `#/study/${d}`, trace: `#/paper/${d}?only=trace`, review: `#/review/${d}`, reading: `#/reading${q}`, recorder: `#/recorder${q}` }[t] ?? `#/drill/${t}${q}`;
+  return { paper: `#/paper/${d}`, study: `#/study/${d}`, lesson: `#/lesson/${d}`, trace: `#/paper/${d}?only=trace`, review: `#/review/${d}`, reading: `#/reading${q}`, recorder: `#/recorder${q}` }[t] ?? `#/drill/${t}${q}`;
 };
 
 export async function render(el, ctx) {
@@ -41,9 +42,12 @@ export async function render(el, ctx) {
   }
   const probs = {};   // 교과 문제 파일(주마다 하나). 시간표에 study가 없는 아이는 가져오지 않는다.
   if (Object.values(kid.schedule).some(l => l?.includes('study'))) for (const m of new Set(openDates(today).map(mondayOf))) probs[m] = await loadProblems(m);
+  const lessons = Object.values(kid.schedule).some(l => l?.includes('lesson')) ? await loadLessonIndex() : null;   // 수업 목록(못 받으면 undefined)
   if (!wrap.isConnected) return;
 
-  const tasksOf = d => dayTasks(kid, d, !index || !!issueFor(d, index), hasStudyOn(probs[mondayOf(d)], kid.level, d));
+  // 마지막 수업을 통과한 날에도 이미 한 칸은 남긴다
+  const hasLesson = d => hasLessonOn(lessons, rec) || !!rec.days[d]?.tasks?.lesson;
+  const tasksOf = d => dayTasks(kid, d, !index || !!issueFor(d, index), hasStudyOn(probs[mondayOf(d)], kid.level, d), hasLesson(d));
   const stamped = d => rec.stamps.some(s => s.kind === 'day' && s.date === d);
   const isDone = (d, t) => !!rec.days[d]?.tasks?.[t]?.done;
   const [yesterday] = openDates(today);
@@ -59,7 +63,9 @@ export async function render(el, ctx) {
         ${done ? `<span class="tsub">부모님 확인 기다려요</span>${CHECK}` : `<button type="button" data-book="${esc(book.id)}" data-date="${d}">다 했어요</button>`}</div>`;
     }
     const [ico, name, sub] = TASK[t];
-    const what = t === 'paper' ? issues[d]?.title : t === 'trace' ? issues[d] && `'${issues[d].word.term}' 따라 쓰기` : null;
+    const n = t === 'study' && studyFor(probs[mondayOf(d)], kid.level, d)?.length;
+    const what = t === 'paper' ? issues[d]?.title : t === 'trace' ? issues[d] && `'${issues[d].word.term}' 따라 쓰기`
+      : n ? `${n}문제` : t === 'lesson' ? (done ? rec.days[d].tasks.lesson.data?.title : currentLesson(lessons, rec)?.title) : null;
     return `<a class="tile ${done ? 'done' : ''}" href="${hrefOf(t, d, today)}"><span class="ico" aria-hidden="true">${ico}</span>
       <span><span class="j tname">${name}</span><span class="tsub">${redo ? '한 번 더 해요' : esc(what ?? sub)}</span></span>${done && !redo ? CHECK : ''}</a>`;
   }
