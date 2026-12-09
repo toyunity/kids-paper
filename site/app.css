@@ -324,3 +324,47 @@ a.tile:focus-visible { outline: 3px solid var(--news); outline-offset: 3px; }
 .fig .box { fill: none; stroke: var(--stamp); stroke-width: 3; stroke-dasharray: 8 6; }
 .fig .in { transition: opacity .6s; }
 @starting-style { .fig .in { opacity: 0; } }
+
+/* 수업 문제 칸 (items.js): 숫자패드·답 칸·세로셈은 연산 화면 것을 그대로 쓰고, 서술형 네 단계와 빈칸 풀이만 더한다 */
+.item .sheet, .item [data-body] { display: grid; gap: 14px; align-content: start; }
+.drill.item { padding-top: 16px; padding-bottom: 16px; }
+.item .sheet { padding: 20px 24px; }
+.inav .primary { min-height: 56px; }
+.item [data-w] > h2 { display: none; }   /* 직접 쓰기 칸의 '생각 쓰기' 제목 대신 ⑤ 풀이 쓰기 */
+.item .vert { justify-self: center; }
+.item .prompt { font-size: 28px; }
+.item .big { font-size: 48px; }
+.inav .fb { flex: 1; min-height: 0; margin: 0; font-size: 24px; }
+.inav [data-next] { margin-left: auto; }
+.slots .faded { color: #B9C3D6; }
+.vrow .now { background: var(--marker-soft); border-radius: 8px; }
+.vrow .x { text-decoration: line-through 4px var(--stamp); }
+.vrow.marks { min-height: 34px; font-size: 30px; color: var(--stamp); }
+.stepbox { display: grid; gap: 6px; }
+.stepbox .tag { font: 18px var(--display); color: var(--news); }
+.stepbox .say { font: 24px/1.4 var(--display); }
+.wordq { font: 24px/1.6 var(--text); word-break: keep-all; }
+/* 문장 속 수: 줄 간격은 그대로 두고 누르는 자리만 48px로 넓힌다(::before) */
+.wordq .num { position: relative; min-height: 0; min-width: 48px; padding: 0 4px; line-height: 1.3; border: 2px solid transparent; border-bottom: 3px solid var(--news); border-radius: 6px; font-family: var(--display); }
+.wordq .num::before { content: ''; position: absolute; inset: -8px 0; }
+.wordq.tap .num { border-color: var(--news); }
+.wordq .num[aria-pressed=true] { background: var(--marker); }
+.wordq .asked { box-shadow: inset 0 -10px 0 var(--marker); }
+.four { display: grid; gap: 8px; }
+.four .st { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 10px; align-items: center; padding: 4px 12px; border: 2px solid #C9D3E3; border-radius: 12px; font: 22px var(--display); }
+.four .ok { border-color: var(--ink); }
+.four .now { border-color: var(--news); box-shadow: 0 0 0 3px #CFE0FA; }
+.four .wait { color: #A5AEC0; }
+.four .n { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 2px solid currentColor; }
+.four .ok .n { background: var(--ink); color: #fff; border-color: var(--ink); }
+.chips { display: inline-flex; gap: 8px; flex-wrap: wrap; vertical-align: middle; }
+.chips button { min-height: 48px; padding: 0 16px; font: 20px var(--display); }
+.chips [aria-pressed=true] { background: var(--ink); color: #fff; }
+.frame { font: 22px/2.2 var(--display); word-break: keep-all; padding: 10px 16px; border: 2px solid var(--ink); border-radius: 12px; background: #FFFDF3; }
+/* 빈칸·④ 답 칸: 글자 칸 대신 밑줄 하나(시안), 켜진 칸은 형광펜 */
+.frame .slots, .four .slots { gap: 0; padding: 0 6px; vertical-align: middle; border-bottom: 3px solid var(--news); border-radius: 0; }
+.frame .slots span, .four .slots span { width: 18px; height: 48px; font-size: 28px; border: 0; border-radius: 0; background: none; }
+.frame .slots.on, .four .slots.on { background: var(--marker); }
+.frame .slots.on span, .four .slots.on span { box-shadow: none; }
+.chk { display: flex; align-items: center; gap: 12px; min-height: 48px; font: 20px var(--display); }
+.chk input { width: 28px; height: 28px; min-height: 0; }
