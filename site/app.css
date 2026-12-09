@@ -376,10 +376,8 @@ a.tile:focus-visible { outline: 3px solid var(--news); outline-offset: 3px; }
 .steps4 span { padding: 6px 12px; border: 2px solid #C9D3E3; border-radius: 999px; color: var(--muted); white-space: nowrap; }
 .steps4 .done { color: var(--ink); border-color: var(--ink); }
 .steps4 .now { background: var(--ink); color: #fff; border-color: var(--ink); }
-.learn { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px 20px; align-items: center; }   /* 가로: 그림 왼쪽·글 오른쪽 */
-.learn .lnav { grid-column: 1 / -1; }
-/* 세로: 알아보기는 위아래, 숫자판을 줄여 수 쓰기 문제가 숫자판까지 한 화면에 */
-@media (orientation: portrait) { .learn { grid-template-columns: minmax(0, 1fr); } .item .numpad button { min-height: 64px; } }
+.learn { display: grid; gap: 12px; }   /* 시안 learn-가로: 가로·세로 모두 그림 위, 글, 넘기기 줄 */
+@media (orientation: portrait) { .item .numpad button { min-height: 64px; } }   /* 세로: 수 쓰기 문제가 숫자판까지 한 화면에 */
 .say-row { display: flex; gap: 12px; align-items: flex-start; }
 .say-row p { font: 26px/1.45 var(--display); word-break: keep-all; }
 .lnav { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }

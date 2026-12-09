@@ -100,7 +100,7 @@ async function dayTab(box, ctx, redraw) {
   box.innerHTML = '<p>불러오고 있어요…</p>';
   let index = null, raw = null;
   try { index = await loadIndex(); if (issueFor(date, index)) raw = await loadIssue(date, index); } catch (e) { console.warn(e); }
-  const probs = await loadProblems(date), lessons = await loadLessonIndex();
+  const [probs, lessons] = await Promise.all([loadProblems(date), loadLessonIndex()]);
   const issue = raw && levelView(raw, kid.level);
   if (!box.isConnected) return;
   const rec = ctx.state.records[kid.id], day = rec.days[date] ?? { tasks: {}, redo: [] };

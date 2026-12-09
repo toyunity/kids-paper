@@ -23,6 +23,16 @@ function row(item, ok, given) {
   return `<div class="row1"><span class="${ok ? 'o' : 'x'}" role="img" aria-label="${ok ? '맞음' : '틀림'}">${ok ? '○' : '✕'}</span><span>${q}</span>
     ${ok ? '' : `<div class="fix">${esc(item.type === 'word' ? item.model : item.explain)}</div>`}</div>`;
 }
+const missedRows = (wrong, where) => wrong.filter(w => w.where === where).map(w => row(w.item, false, w.given)).join('');
+// 결과 화면(시안 '확인 끝'): 수업을 끝낼 때와, 다 한 날 칸을 다시 눌렀을 때 같이 쓴다
+const resultHtml = (data, checkRows, note) => `<div class="page"><div class="sheet res">
+    <h2>확인 ${data.check.total}문제 중 ${data.check.correct}개 맞혔어요</h2>
+    ${checkRows}
+    ${data.wrong.some(w => w.where === 'practice') ? `<h3>혼자 풀기에서 틀린 문제</h3>${missedRows(data.wrong, 'practice')}` : ''}
+    <p class="note">${note}</p>
+    <p class="err" id="msg" aria-live="polite" hidden></p>
+    <div class="row"><button type="button" class="primary" id="back">홈으로</button><button type="button" id="retry" hidden>다시 저장</button></div>
+  </div></div>`;
 
 export async function render(el, ctx) {
   const kid = ctx.kid, date = ctx.params.date;
@@ -41,6 +51,20 @@ export async function render(el, ctx) {
   drawTts();
   const step = (k, i, n) => { $('#steps').innerHTML = PHASES.map((p, j) => `<span class="${j < k ? 'done' : j === k ? 'now' : ''}">${p}${j === k && n ? ` ${i}/${n}` : ''}</span>`).join(''); };
   step(0);
+  const showResult = (data, checkRows, note) => {
+    step(4);
+    main.innerHTML = resultHtml(data, checkRows, note);
+    scrollTo(0, 0);
+    $('#back').onclick = () => ctx.go('#/');
+  };
+
+  // 이날 수업을 이미 했으면 새 수업을 열지 않고 그날 결과만 보여 준다(하루 한 수업, 기록을 덮어쓰지 않게).
+  // 부모의 '한 번 더'(markRedo)는 done을 지우므로 그때는 다시 열린다.
+  const saved = ctx.state.records[kid.id].days[date]?.tasks?.lesson;
+  if (saved?.done) {
+    $('#title').textContent = saved.data.title;
+    return showResult(saved.data, missedRows(saved.data.wrong, 'check'), saved.data.passed ? '확인 3문제를 다 맞혔어요! 오늘 수업은 다 했어요.' : '이 수업은 다음에 한 번 더 해요.');
+  }
 
   const index = await loadLessonIndex(), cur = currentLesson(index, ctx.state.records[kid.id]);
   let lesson = null;
@@ -85,7 +109,8 @@ export async function render(el, ctx) {
   await new Promise(res => cards(main, { k: 0, extra: mustLearn(prog, id) ? '' : '<button type="button" data-skip>그림 설명 건너뛰기</button>', onEnd: res }));
 
   // 2~4. 문제: 혼자 풀기·확인의 틀린 문제와 빈칸 풀이 결과(frameOk)를 모은다. 같이 풀기는 흐린 답·도움이 있어서 넣지 않는다.
-  const media = [], frames = [], wrong = [];
+  // 글자로 쓴 풀이(미디어 없이 글만 있는 given.write)는 맞힌 문제도 typed에 남긴다.
+  const media = [], frames = [], wrong = [], typed = [];
   let no = 0;   // 문제마다 다른 번호: 직접 쓰기 그림 이름(lesson-a<번호>)이 겹치지 않게
   async function run(k, where, items, mode, label = () => '') {
     const rs = [];
@@ -99,6 +124,7 @@ export async function render(el, ctx) {
       rs.push(r); media.push(...r.media);
       if (where && r.frameOk != null) frames.push(r.frameOk);
       if (where && !r.correct) wrong.push({ where, item, given: r.given });
+      if (typeof r.given?.write === 'string' && !r.media.length) typed.push({ where: where ?? 'worked', no: i, text: r.given.write });
     }
     return rs;
   }
@@ -110,20 +136,10 @@ export async function render(el, ctx) {
 
   // 끝: 확인을 다 맞히면 통과. 통과하지 못해도 할 일은 한 것으로 친다.
   const passed = check.every(r => r.correct);
-  const data = { lesson: id, title: lesson.title, passed, practice: score(practice), check: score(check), wrong, write: media.map(m => m.name) };
+  const data = { lesson: id, title: lesson.title, passed, practice: score(practice), check: score(check), wrong, write: media.map(m => m.name), typed };
   const next = finishLesson(ctx.state.records[kid.id], id, { passed, frames });   // 한 번만 계산: [다시 저장]해도 tries가 두 번 늘지 않게
-  const missed = wrong.filter(w => w.where === 'practice');
-  step(4);
-  main.innerHTML = `<div class="page"><div class="sheet res">
-    <h2>확인 ${check.length}문제 중 ${score(check).correct}개 맞혔어요</h2>
-    ${checkItems.map((item, i) => row(item, check[i].correct, check[i].given)).join('')}
-    ${missed.length ? `<h3>혼자 풀기에서 틀린 문제</h3>${missed.map(w => row(w.item, false, w.given)).join('')}` : ''}
-    <p class="note">${passed ? '확인 3문제를 다 맞혔어요! 다음 수업이 열렸어요.' : '이 수업은 다음에 한 번 더 해요.'}</p>
-    <p class="err" id="msg" aria-live="polite" hidden></p>
-    <div class="row"><button type="button" class="primary" id="back">홈으로</button><button type="button" id="retry" hidden>다시 저장</button></div>
-  </div></div>`;
-  scrollTo(0, 0);
-  $('#back').onclick = () => ctx.go('#/');
+  showResult(data, checkItems.map((item, i) => row(item, check[i].correct, check[i].given)).join(''),
+    passed ? `확인 3문제를 다 맞혔어요! ${currentLesson(index, next) ? '다음 수업이 열렸어요.' : '모든 수업을 마쳤어요!'}` : '이 수업은 다음에 한 번 더 해요.');
   const save = async () => {
     $('#retry').hidden = true;
     Object.assign($('#msg'), { textContent: '저장하고 있어요…', hidden: false });

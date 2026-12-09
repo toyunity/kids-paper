@@ -34,6 +34,7 @@ export async function render(el, ctx) {
   const { kid, state } = ctx, rec = state.records[kid.id], today = todayStr();
   const wrap = document.createElement('div');
   el.replaceChildren(wrap);
+  const lessonsP = Object.values(kid.schedule).some(l => l?.includes('lesson')) ? loadLessonIndex() : null;   // 수업 목록(못 받으면 undefined)은 먼저 걸어 둔다
   let index = null;
   try { index = await loadIndex(); } catch (e) { console.warn(e); }   // 인터넷이 없으면 신문이 있다고 보고 할 일을 보여 준다
   const issues = {};
@@ -42,7 +43,7 @@ export async function render(el, ctx) {
   }
   const probs = {};   // 교과 문제 파일(주마다 하나). 시간표에 study가 없는 아이는 가져오지 않는다.
   if (Object.values(kid.schedule).some(l => l?.includes('study'))) for (const m of new Set(openDates(today).map(mondayOf))) probs[m] = await loadProblems(m);
-  const lessons = Object.values(kid.schedule).some(l => l?.includes('lesson')) ? await loadLessonIndex() : null;   // 수업 목록(못 받으면 undefined)
+  const lessons = await lessonsP;
   if (!wrap.isConnected) return;
 
   // 마지막 수업을 통과한 날에도 이미 한 칸은 남긴다
