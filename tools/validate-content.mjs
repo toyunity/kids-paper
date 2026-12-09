@@ -3,7 +3,8 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { SECTION_OF_DAY } from '../site/js/logic/content.js';
-import { STUDY_MIX, studyMixFor } from '../site/js/logic/study.js';
+import { STUDY_MIX, studyMixFor, mondayOf } from '../site/js/logic/study.js';
+import { layoutCrossword } from '../site/js/logic/crossword.js';
 import { weekday, addDays } from '../site/js/logic/dates.js';
 import { LEVELS } from '../site/js/logic/state.js';
 import { carryCount, borrowCount } from '../site/js/logic/drills.js';
@@ -77,7 +78,71 @@ const ACT = {
   draw: a => str(a.prompt) && [1, 2, 3].includes(a.panels),
   balance: a => Array.isArray(a.pairs) && a.pairs.length > 0 && a.pairs.every(p => Array.isArray(p) && p.length === 2),
   pick: a => str(a.q) && Array.isArray(a.options) && Number.isInteger(a.answer) && a.answer >= 0 && a.answer < a.options.length,
+  crossword: a => Array.isArray(a.words) && a.words.length > 0 && a.words.every(w => str(w?.answer) && str(w?.clue)),
+  hanja: a => str(a.char) && Array.isArray(a.words) && Array.isArray(a.answer) && Array.isArray(a.notes),
 };
+
+// 신문 뒷면 재미 활동 규칙 (재미 활동 스펙 3.1): 이 날짜부터의 신문과 비축분에만. 그 전 신문은 예전 규칙.
+export const FUN_FROM = '2026-12-14';
+export const WRITING = ['write', 'opinion', 'imagine'];
+const LONG_ASK = ['세 문장', '네 문장', '두 가지', '세 가지'];
+const CROSS_N = { grade3: [3, 5], grade1: [2, 3] };
+
+function checkFun(issue, level, L, at, errs) {
+  const acts = Array.isArray(L.activities) ? L.activities : [];
+  const writes = acts.filter(a => WRITING.includes(a?.type));
+  if (level === 'grade3' && writes.length > 1) errs.push(`${at}.activities: 쓰기 활동(write·opinion·imagine)은 하루 1개까지 (지금 ${writes.length}개)`);
+  acts.forEach((a, i) => {
+    const ai = `${at}.activities[${i}]`;
+    if (WRITING.includes(a?.type)) {
+      if (!str(a.example)) errs.push(`${ai}.example: 쓰기에는 예시 답(example)이 있어야 함`);
+      for (const p of LONG_ASK) if (String(a.prompt ?? '').includes(p)) errs.push(`${ai}.prompt: '${p}' 같은 긴 쓰기 요구는 안 됨 (한 문장으로)`);
+    }
+    if (a?.type === 'crossword' && ACT.crossword(a)) {
+      const n = CROSS_N[level];
+      if (!n) errs.push(`${ai}: crossword는 3학년·1학년만`);
+      else if (!inRange(a.words.length, n)) errs.push(`${ai}.words: crossword 낱말은 ${n.join('~')}개`);
+      const answers = a.words.map(w => w.answer);
+      if (answers.some(x => !/^[가-힣]{2,4}$/.test(x)) || new Set(answers).size !== answers.length) errs.push(`${ai}.words: 답은 서로 다른 한글 2~4글자`);
+      a.words.forEach((w, j) => { if (w.clue.includes(w.answer)) errs.push(`${ai}.words[${j}].clue: 뜻풀이에 답이 들어 있음`); });
+      if (!layoutCrossword(a.words)) errs.push(`${ai}.words: 낱말이 겹치는 글자로 하나로 이어지지 않거나 판이 9×9를 넘음`);
+      if (level === 'grade3' && answers.filter(x => L.body.includes(x)).length < 2) errs.push(`${ai}.words: 답 2개 이상이 3학년 본문에 그대로 있어야 함`);
+    }
+    if (a?.type === 'hanja') {
+      if (level !== 'grade3') { errs.push(`${ai}: hanja는 3학년만`); return; }
+      if (!ACT.hanja(a)) return;
+      const h = (Array.isArray(issue.word?.hanja) ? issue.word.hanja : []).find(x => x?.char === a.char);
+      if (!h) errs.push(`${ai}.char: 오늘의 단어 한자(word.hanja)의 글자여야 함`);
+      if (!inRange(a.words.length, [4, 6]) || a.words.some(w => !str(w)) || new Set(a.words).size !== a.words.length) errs.push(`${ai}.words: 서로 다른 낱말 4~6개`);
+      else if (h && a.words.some(w => !w.includes(h.eum) && !(h.eumBase && w.includes(h.eumBase)))) errs.push(`${ai}.words: 모든 낱말에 음 '${h.eum}'${h.eumBase ? `(또는 '${h.eumBase}')` : ''}이 있어야 함`);
+      const ans = a.answer;
+      if (!ans.every(k => Number.isInteger(k) && k >= 0 && k < a.words.length) || new Set(ans).size !== ans.length || !inRange(ans.length, [2, 3]) || ans.length >= a.words.length) errs.push(`${ai}.answer: 서로 다른 번호 2~3개, 전부는 안 됨`);
+      if (a.notes.length !== a.words.length || a.notes.some(x => !str(x))) errs.push(`${ai}.notes: 낱말마다 한 줄씩 (words와 같은 수)`);
+    }
+  });
+}
+
+// 한 주(월~금) 규칙: 최대는 늘, 최소는 다섯 날이 다 있을 때만. 기준일 전 주는 보지 않는다.
+export function validateWeeks(issues) {
+  const errs = [], weeks = new Map();
+  for (const x of issues) {
+    if (!x?.date || x.date < FUN_FROM || weekday(x.date) < 1 || weekday(x.date) > 5) continue;
+    const m = mondayOf(x.date);
+    weeks.set(m, [...(weeks.get(m) ?? []), x]);
+  }
+  for (const [m, list] of [...weeks].sort()) {
+    const acts = lv => list.flatMap(x => (Array.isArray(x.levels?.[lv]?.activities) ? x.levels[lv].activities : []));
+    const count = (lv, f) => acts(lv).filter(f).length;
+    const w3 = count('grade3', a => WRITING.includes(a?.type)), w1 = count('grade1', a => WRITING.includes(a?.type));
+    if (w3 > 3) errs.push(`week ${m}: 3학년 쓰기는 한 주 3개까지 (지금 ${w3}개)`);
+    if (w1 > 2) errs.push(`week ${m}: 1학년 쓰기는 한 주 2개까지 (지금 ${w1}개)`);
+    if (new Set(list.map(x => x.date)).size < 5) continue;
+    if (w3 < 2) errs.push(`week ${m}: 3학년 쓰기는 한 주 2개 이상 (지금 ${w3}개)`);
+    if (count('grade3', a => a?.type === 'crossword') < 1) errs.push(`week ${m}: 3학년 crossword가 한 주에 1개 이상 있어야 함`);
+    if (count('grade3', a => a?.type === 'hanja') < 1) errs.push(`week ${m}: 3학년 hanja가 한 주에 1개 이상 있어야 함`);
+  }
+  return errs;
+}
 
 function walkText(v, at, out) {
   if (typeof v === 'string') out.push([at, v]);
@@ -85,7 +150,8 @@ function walkText(v, at, out) {
   else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) walkText(x, at ? `${at}.${k}` : k, out);
 }
 
-export function validateIssue(issue, { bookIds = new Set() } = {}) {
+export function validateIssue(issue, { bookIds = new Set(), spare = false } = {}) {
+  const fun = spare || (typeof issue?.date === 'string' && issue.date >= FUN_FROM);
   const errs = [];
   if (!SECTIONS.includes(issue.section)) errs.push(`section: ${issue.section}은 없는 분야`);
   const daySections = issue.date && SECTION_OF_DAY[weekday(issue.date)];
@@ -117,10 +183,11 @@ export function validateIssue(issue, { bookIds = new Set() } = {}) {
     if (!inRange(acts.length, rule.acts)) errs.push(`${at}.activities: ${rule.acts.join('~')}개여야 함`);
     acts.forEach((a, i) => { if (!ACT[a?.type]?.(a)) errs.push(`${at}.activities[${i}]: 형식이 맞지 않음 (${a?.type})`); });
     if (level === 'preschool' && acts.some(a => !['draw', 'pick', 'write'].includes(a.type))) errs.push(`${at}.activities: 유아는 draw, pick, write만`);
+    if (fun && level !== 'preschool') checkFun(issue, level, L, at, errs);
     if (rule.kinds) {
       const n = k => quiz.filter(q => q?.kind === k).length;
       if (Object.entries(rule.kinds).some(([k, c]) => n(k) !== c) || quiz.some(q => !(q?.kind in rule.kinds))) errs.push(`${at}.quiz: kind는 fact 2, word 1, think 1이어야 함`);
-      if (!acts.some(a => a?.type === 'write' || a?.type === 'opinion')) errs.push(`${at}.activities: write나 opinion이 하나 이상 있어야 함`);
+      if (!fun && !acts.some(a => a?.type === 'write' || a?.type === 'opinion')) errs.push(`${at}.activities: write나 opinion이 하나 이상 있어야 함`);
     }
   }
   if (w.term && !issue.levels?.grade3?.body?.includes(w.term)) errs.push('word.term: 3학년 본문에 없음');
@@ -414,12 +481,15 @@ export function validateAll(root = 'site/content', curPath = 'tools/curriculum.j
     const files = list(dir), listed = [...(index[key] ?? [])].sort();
     for (const f of files) if (!listed.includes(f)) errs.push(`index.json: ${dir}/${f}.json이 목록에 없음`);
     for (const f of listed) if (!files.includes(f)) errs.push(`index.json: ${f}의 파일이 없음`);
+    const seen = [];
     for (const f of files) {
       const issue = read(`${root}/${dir}/${f}.json`);
       if (!issue) continue;
       if (dir === 'issues' && issue.date !== f) errs.push(`${dir}/${f}.json: date가 파일 이름과 다름`);
-      tag(`${dir}/${f}.json`, validateIssue(issue, { bookIds }));
+      tag(`${dir}/${f}.json`, validateIssue(issue, { bookIds, spare: dir === 'spares' }));
+      seen.push(issue);
     }
+    if (dir === 'issues') tag('issues', validateWeeks(seen));
   }
   for (const f of list('problems')) {
     if (!DATE.test(f)) { errs.push(`problems/${f}.json: 이름은 그 주 월요일 날짜여야 함`); continue; }
