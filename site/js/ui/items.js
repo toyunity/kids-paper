@@ -20,6 +20,12 @@ const ieyo = v => { const c = String(v).at(-1), h = c.charCodeAt(0) - 0xAC00; re
 
 export const parseFrame = frame => frame.split(/\{(\d+)\}/).map((s, i) => (i % 2 ? { blank: Number(s) } : { text: s })).filter(p => p.text !== '');
 
+// ② 아는 수: 빼기·나누기는 누른 차례가 known과 같아야 하고(큰 수 먼저), 더하기·곱하기는 차례 상관없다
+export const knownOk = (picks, known, op) => {
+  const key = xs => (op === '-' || op === '÷' ? xs : [...xs].sort((x, y) => x - y)).join();
+  return picks.length === known.length && key(picks) === key(known);
+};
+
 export const wordOptions = (item, rng) => ({ asks: shuffle([item.ask, ...item.decoys], rng), ops: [...OPS], units: shuffle([item.unit, ...item.unitDecoys], rng) });
 
 // 답 칸: rtl이면 오른쪽(일의 자리)부터 채운다(세로셈). faded면 빈 칸에 흐린 답을 보여 준다(보이기만, 채점은 쓴 것만).
@@ -36,7 +42,7 @@ export function mountItem(el, item, { mode = 'practice', faded = [], wordMode = 
     el.innerHTML = `<div class="drill item">
       <div class="sheet"><div data-body></div><div data-extra></div>
         <p class="note" data-ex hidden></p>
-        <div class="row inav"><button type="button" data-hint hidden>💡 힌트</button>${onLearn && mode === 'worked' ? '<button type="button" data-learn>그림 다시 보기</button>' : ''}<p class="fb" data-fb aria-live="polite" hidden></p><button type="button" class="primary" data-next hidden>다음 ▶</button></div>
+        <div class="row inav"><button type="button" data-hint hidden>💡 힌트</button>${onLearn && mode !== 'check' ? '<button type="button" data-learn>그림 다시 보기</button>' : ''}<p class="fb" data-fb aria-live="polite" hidden></p><button type="button" class="primary" data-next hidden>다음 ▶</button></div>
       </div>${PAD}</div>`;
     const root = el.firstElementChild, $ = q => root.querySelector(q);
     const s = { fields: [], active: 0 };
@@ -158,10 +164,16 @@ function wordUi(item, { faded, wordMode, input, index }, api) {
     api.say('다시 해 봐요.', 'no', hint);
     api.draw();
   };
-  const tok = t => t.split(/(\d+)/).map((x, i) => (i % 2 ? `<button type="button" class="num" data-n="${x}" aria-pressed="${(stage > 1 ? item.known : picks).includes(+x)}">${x}</button>` : esc(x))).join('');
-  const textHtml = () => { const at = stage > 0 ? item.text.indexOf(item.ask) : -1; return at < 0 ? tok(item.text) : `${tok(item.text.slice(0, at))}<span class="asked">${tok(item.ask)}</span>${tok(item.text.slice(at + item.ask.length))}`; };
+  // 문장 속 수는 자리(i)로 누른다: 같은 수가 두 번 나와도([5, 5]) 둘 다 고를 수 있게
+  const textHtml = () => {
+    let i = 0;
+    const num = (x, k) => `<button type="button" class="num" data-n="${x}" data-i="${k}" aria-pressed="${stage > 1 ? item.known.includes(+x) : picks.some(p => p.i === k)}">${x}</button>`;
+    const tok = t => t.split(/(\d+)/).map((x, j) => (j % 2 ? num(x, i++) : esc(x))).join('');
+    const at = stage > 0 ? item.text.indexOf(item.ask) : -1;
+    return at < 0 ? tok(item.text) : `${tok(item.text.slice(0, at))}<span class="asked">${tok(item.ask)}</span>${tok(item.text.slice(at + item.ask.length))}`;
+  };
   const done = [esc(item.ask), `${a}, ${b}`, `${a} ${opText(item.op)} ${b}`, `${item.answer}${esc(item.unit)}`];
-  const now = [() => chips('ask', o.asks, sel), () => `${picks.join(', ')} <span class="small">(문장 속 수를 눌러요)</span>`,
+  const now = [() => chips('ask', o.asks, sel), () => `${picks.map(p => p.n).join(', ')} <span class="small">(문장 속 수를 눌러요)</span>`,
     () => `${a} ${chips('op', o.ops, sel)} ${b}`, () => `${slot(s, s.fields[0], 0)} ${chips('unit', o.units, sel)}`];
   const frameHtml = () => { let j = -1; return parts.map(p => ('blank' in p ? slot(s, s.fields[++j], j) : esc(p.text))).join(''); };
   const startWrite = () => {
@@ -170,8 +182,10 @@ function wordUi(item, { faded, wordMode, input, index }, api) {
   };
   const finishWrite = async () => {
     if (!write.filled()) return api.say('풀이를 먼저 써 봐요.');
-    api.extra.querySelector('[data-done]').hidden = true;   // collect를 두 번 부르지 않게
-    const r = await write.collect(n => n);
+    const btn = api.extra.querySelector('[data-done]');
+    btn.hidden = true;   // collect를 두 번 부르지 않게
+    let r;
+    try { r = await write.collect(n => n); } catch { btn.hidden = false; return api.say('다시 눌러 주세요.', 'no'); }   // 그림 저장이 실패해도 멈추지 않게
     given.write = r.answer;   // 펜·말은 미디어 이름, 글자는 쓴 글
     api.extra.insertAdjacentHTML('beforeend', `<div class="note"><b>이렇게 쓸 수 있어요</b><p>${esc(item.model)}</p></div>
       <div>${CHECKS.map(c => `<label class="chk"><input type="checkbox"> ${c}</label>`).join('')}</div>`);
@@ -188,14 +202,14 @@ function wordUi(item, { faded, wordMode, input, index }, api) {
         const right = o.asks[sel] === item.ask; if (!right) sel = null;
         return judge(right, '문제의 마지막 문장에서 무엇을 묻는지 찾아요.', item.ask);
       }
-      if (stage === 1 && d.n != null) {   // 누른 차례가 known과 같아야 한다(빼기는 큰 수 먼저). 같은 수를 다시 누르면 뺀다
-        const n = +d.n;
-        picks = picks.includes(n) ? picks.filter(x => x !== n) : [...picks, n];
+      if (stage === 1 && d.n != null) {   // 같은 자리를 다시 누르면 뺀다
+        const i = +d.i;
+        picks = picks.some(p => p.i === i) ? picks.filter(p => p.i !== i) : [...picks, { i, n: +d.n }];
         if (picks.length < item.known.length) return api.draw();
-        given.known ??= picks;
-        const right = picks.every((x, i) => x === item.known[i]);
+        const ns = picks.map(p => p.n);
+        given.known ??= ns;
         picks = [];
-        return judge(right, item.op === '-' ? '문장 속 수 두 개를 눌러요. 빼기는 큰 수를 먼저 눌러요.' : '문장 속 수 두 개를 나온 차례대로 눌러요.', `${a}, ${b}`);
+        return judge(knownOk(ns, item.known, item.op), `문장 속 수 두 개를 눌러요.${{ '-': ' 빼기는 큰 수를 먼저 눌러요.', '÷': ' 나누기는 나누어지는 수를 먼저 눌러요.' }[item.op] ?? ''}`, `${a}, ${b}`);
       }
       if (stage === 2 && d.op != null) {
         sel = +d.op; given.op ??= o.ops[sel];

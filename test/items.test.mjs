@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { parseFrame, wordOptions } from '../site/js/ui/items.js';
+import { parseFrame, wordOptions, knownOk } from '../site/js/ui/items.js';
 import { makeRng } from '../site/js/logic/drills.js';
 test('빈칸 풀이 읽기', () => {
   assert.deepEqual(parseFrame('어제 {238}번, 답은 {413}번입니다.'), [{ text: '어제 ' }, { blank: 238 }, { text: '번, 답은 ' }, { blank: 413 }, { text: '번입니다.' }]);
@@ -10,4 +10,14 @@ test('서술형 보기', () => {
   assert.deepEqual([...o.asks].sort(), ['모두 몇 번', '어제 238번', '오늘 175번'].sort());
   assert.deepEqual([...o.units].sort(), ['개', '명', '번'].sort());
   assert.deepEqual(o.ops, ['+', '-', '×', '÷']);
+});
+test('아는 수 누른 차례: 더하기·곱하기는 상관없고, 빼기·나누기는 큰 수 먼저', () => {
+  assert.equal(knownOk([132, 254], [132, 254], '+'), true);
+  assert.equal(knownOk([254, 132], [132, 254], '+'), true);
+  assert.equal(knownOk([6, 4], [4, 6], '×'), true);
+  assert.equal(knownOk([132, 132], [132, 254], '+'), false);
+  assert.equal(knownOk([158, 302], [302, 158], '-'), false);
+  assert.equal(knownOk([302, 158], [302, 158], '-'), true);
+  assert.equal(knownOk([3, 12], [12, 3], '÷'), false);
+  assert.equal(knownOk([5, 5], [5, 5], '+'), true);
 });
