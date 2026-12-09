@@ -15,6 +15,7 @@ import { flushNow, enqueueState, enqueueDay, restoreFromDrive } from '../sync.js
 import { resetPenSeen } from '../ui/pad.js';
 import { rewardEditor } from '../ui/rewards.js';
 import { esc, eul } from '../ui/dom.js';
+import { TITLE } from '../ui/activities.js';
 
 const DAY = ['일', '월', '화', '수', '목', '금', '토'];
 const WEEK = [1, 2, 3, 4, 5, 6, 0];
@@ -83,6 +84,8 @@ function actAnswer(a, v) {
     case 'opinion': return `<div>${esc(a.sides[v?.side] ?? '')} — 왜냐하면 ${answerHtml(v?.why)}</div>`;
     case 'balance': return a.pairs.map((p, j) => `<q>${esc(p[v?.[j]] ?? '')}</q>`).join(' ');
     case 'pick': return esc(a.options[v] ?? '');
+    case 'crossword': return a.words.map((w, j) => `<span>${v?.words?.[j]?.ok ? '✔' : '✗'} ${esc(w.answer)}${v?.words?.[j]?.revealed ? '(정답 봄)' : ''}</span>`).join(' ');
+    case 'hanja': return `<div>${esc(a.char)} · 고른 말: ${(v?.picked ?? []).map(k => esc(a.words[k])).join(', ') || '없음'} · 정답: ${a.answer.map(k => esc(a.words[k])).join(', ')}${v?.ok ? ' ✔' : v?.revealed ? ' (정답 봄)' : ''}</div>`;
     default: return answerHtml(v);
   }
 }
@@ -112,7 +115,7 @@ async function dayTab(box, ctx, redraw) {
   function result(t) {
     const r = day.tasks[t], d = r?.data ?? {};
     if (!r?.done) return { text: day.redo.includes(t) ? '다시 하는 중' : '아직 안 했어요', more: '' };
-    if (t === 'paper') return { text: `퀴즈 ${d.quiz?.correct}/${d.quiz?.total}`, more: (issue?.activities ?? []).map((a, i) => `<div class="ans"><span class="small">${esc(a.prompt ?? a.q ?? a.type)}</span>${actAnswer(a, d.answers?.[i])}</div>`).join('') + (d.read ? `<div class="ans"><span class="small">소리 내서 읽기</span>${answerHtml(d.read)}</div>` : '') };
+    if (t === 'paper') return { text: `퀴즈 ${d.quiz?.correct}/${d.quiz?.total}`, more: (issue?.activities ?? []).map((a, i) => `<div class="ans"><span class="small">${esc(a.prompt ?? a.q ?? TITLE[a.type] ?? a.type)}</span>${actAnswer(a, d.answers?.[i])}</div>`).join('') + (d.read ? `<div class="ans"><span class="small">소리 내서 읽기</span>${answerHtml(d.read)}</div>` : '') };
     if (t === 'trace') return { text: '', more: answerHtml(d.answers) };
     if (['times', 'muldiv', 'calc'].includes(t)) return { text: `${d.correct}/${d.total}개 맞힘`, more: '' };
     if (t === 'study') return { text: `${d.correct}/${d.total}개 맞힘`, more: (d.wrong ?? []).map(q => `<div class="ans"><span class="small">${esc(q.subject)} · 틀린 문제</span>${esc(q.q)}<span>정답: ${esc(answerText(q))}</span><span class="small">풀이: ${esc(q.explain)}</span></div>`).join('') };

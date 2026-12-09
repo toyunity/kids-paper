@@ -186,6 +186,28 @@ input, select, textarea { font: inherit; font-size: 20px; min-height: 56px; padd
 .bal { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center; }
 .bal button { min-height: 64px; font-size: 19px; border-radius: 14px; }
 .emoji-btn { font-size: 56px; min-width: 104px; min-height: 104px; border-radius: 20px; }
+.cw { --cw: 58px; display: grid; gap: 4px; justify-content: center; }
+.cw-cell { position: relative; width: var(--cw); height: var(--cw); padding: 0; border-radius: 8px; font-family: var(--display); font-size: 28px; background: #fff; }
+.cw-cell.sel { background: var(--marker-soft); }
+.cw-cell.cur { box-shadow: 0 0 0 4px var(--news); }
+.cw-cell.lock { background: #E5F4E8; }
+.cw-no { position: absolute; top: 1px; left: 4px; font-family: var(--text); font-size: 12px; }
+.cw-clues { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.cw-clues ol { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.cw-clue { width: 100%; text-align: left; font-size: 16px; min-height: 44px; }
+.cw-clue[aria-pressed=true] { background: var(--marker-soft); }
+.cw-chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.cw-chips button { min-width: 60px; min-height: 60px; font-size: 26px; border-radius: 14px; }
+.hj-card { display: flex; align-items: center; gap: 16px; }
+.hj-char { font-size: 72px; line-height: 1; padding: 8px 18px; border: 3px solid var(--ink); border-radius: 16px; background: #fff; }
+.hj-card .j { font-size: 24px; }
+.hj-words { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.hj-w { display: grid; gap: 4px; }
+.hj-w button { min-height: 60px; font-size: 22px; border-radius: 30px; }
+.hj-w [aria-pressed=true] { box-shadow: 0 0 0 4px var(--stamp); }
+.hj-w .right { background: var(--marker-soft); box-shadow: 0 0 0 4px var(--stamp); }
+.hj-w .miss { border-style: dashed; color: var(--muted); }
+.hj-w button:disabled { opacity: 1; }
 .rec-on { color: var(--stamp); font-family: var(--display); }
 .rec-on::before { content: ''; display: inline-block; width: 12px; height: 12px; margin-right: 8px; border-radius: 50%; background: var(--stamp); animation: blink 1s infinite; }
 @keyframes blink { 50% { opacity: .2; } }

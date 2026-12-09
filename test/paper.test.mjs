@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { gradeQuiz, highlightSegments, evidenceIndex, mediaName } from '../site/js/logic/paper.js';
+import { gradeQuiz, highlightSegments, evidenceIndex, mediaName, gradeHanja } from '../site/js/logic/paper.js';
 
 test('채점', () => {
   const q = [{ type:'ox', answer:true }, { type:'choice', answer:2 }, { type:'pick', answer:0 }];
@@ -16,4 +16,10 @@ test('미디어 이름은 활동마다 고정 (Review Focus 4)', () => {
   assert.equal(mediaName('read', null, null, 'audio/webm;codecs=opus'), 'paper-read.webm');
   assert.equal(mediaName('voice', 2, 1, 'audio/mp4'), 'paper-a2-p1-voice.m4a');   // 상상하기 칸마다 따로
   assert.equal(mediaName('draw', 0, null, 'image/jpeg', 'trace'), 'trace-a0.jpg');       // 따라 쓰기 할 일은 신문과 따로
+});
+test('같은 한자 찾기 채점은 고른 집합이 답과 같을 때만', () => {
+  assert.equal(gradeHanja([1, 0], [0, 1]), true);
+  assert.equal(gradeHanja([0], [0, 1]), false);
+  assert.equal(gradeHanja([0, 1, 2], [0, 1]), false);
+  assert.equal(gradeHanja([0, 2], [0, 1]), false);
 });

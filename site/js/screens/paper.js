@@ -151,7 +151,7 @@ function renderPaper(wrap, ctx, v, issue, date) {
   } });
 
   // 활동
-  const acts = v.activities.map((a, i) => renderActivity($(`[data-act="${i}"]`), a, i, { input: kid.input }));
+  const acts = v.activities.map((a, i) => renderActivity($(`[data-act="${i}"]`), a, i, { input: kid.input, hanja: issue.word?.hanja }));
   wireSay(wrap, { before: stopReading }).then(voice => {
     if (!wrap.isConnected) return;
     if (!voice) return void speakBtn.insertAdjacentHTML('afterend', '<span class="small">이 기기에 한국어 읽어주기 음성이 없어요. 설정에서 한국어 음성을 받아 주세요.</span>');

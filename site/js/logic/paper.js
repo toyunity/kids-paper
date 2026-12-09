@@ -20,3 +20,6 @@ export function mediaName(kind, actIndex, panel, mime, task = 'paper') {
   if (kind === 'read') return `${task}-read.${ext}`;
   return `${task}-a${actIndex}${panel == null ? '' : `-p${panel}`}${kind === 'voice' ? '-voice' : ''}.${ext}`;
 }
+
+// 같은 한자 찾기: 고른 번호 집합이 답과 같을 때만 맞음
+export const gradeHanja = (picked, answer) => picked.length === answer.length && answer.every(k => picked.includes(k));
