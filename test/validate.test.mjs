@@ -154,7 +154,7 @@ const bad = f => { const l = lesson(); f(l); return validateLesson(l, { units: U
 test('수업 파일: 맞는 수업은 오류 없음', () => assert.deepEqual(validateLesson(lesson(), { units: UNITS }), []));
 test('수업 파일: 하나씩 망가뜨리면 그 오류가 나옴', () => {
   assert.match(bad(l => { l.worked[0].answer = 384; }), /answer/);
-  assert.match(bad(l => { l.worked[0].steps[0].value = 4; }), /value/);
+  assert.match(bad(l => { l.worked[0].steps[0].value = 4; }), /ones 자리 답은 3인데 4/);
   assert.match(bad(l => { l.worked[0].steps[0].check = '8 + 5'; }), /check/);
   assert.match(bad(l => { l.learn[1].fig.b = 136; }), /fig/);
   assert.match(bad(l => { l.learn[2].fig.frames.push('borrow-tens'); }), /frames/);
@@ -162,7 +162,7 @@ test('수업 파일: 하나씩 망가뜨리면 그 오류가 나옴', () => {
   assert.match(bad(l => { l.check[0][2] = { type: 'choice', q: '?', options: ['1', '2'], answer: 0, explain: '.' }; }), /num·word/);
   assert.match(bad(l => { l.check[1].pop(); }), /3문제/);
   assert.match(bad(l => { l.worked[1].ask = '없는 말'; }), /ask/);
-  assert.match(bad(l => { l.worked[1].known = [248, 999]; }), /known/);
+  assert.match(bad(l => { l.worked[1].text = l.worked[1].text.replace('135개', '여러 개'); }), /known: 두 수가 모두 text에 있어야/);
   assert.match(bad(l => { l.worked[1].op = '-'; }), /op/);
   assert.match(bad(l => { l.worked[1].frame = '{248} + {999} = {383}'; }), /frame/);
   assert.match(bad(l => { l.worked[1].frame = '{248} + {135} = □'; }), /frame/);
@@ -208,4 +208,17 @@ test('validateAll: 수업 목록과 파일이 맞는지', () => {
   assert.ok(errs.some(e => e.includes('m3-1-01') && e.includes('title')), errs.join('\n'));
   const x = LIDX(); x.math3[0].lessons.push({ id: 'm3-1-03', title: '없는 파일' }); w('lessons/index.json', x);
   assert.ok(validateAll(root, `${root}/curriculum.json`).some(e => e.includes('m3-1-03의 파일이 없음')));
+});
+
+test('수업 파일: 잘못된 칸이 있어도 던지지 않고 오류로 알림', () => {
+  const l = lesson();
+  delete l.worked[1].text; l.worked[1].frame = 5; l.worked[1].unitDecoys = 'x';
+  l.worked[0].steps = 'x'; l.learn[0] = null; l.learn[1].fig = 'x'; l.practice[0] = null; l.check[0] = 'x'; l.check[1][0] = null;
+  const errs = validateLesson(l, { units: UNITS });
+  assert.ok(errs.some(e => e.includes('worked[1].ask')), errs.join('\n'));
+  assert.ok(errs.some(e => e.includes('worked[0].steps')), errs.join('\n'));
+  assert.doesNotThrow(() => validateLesson({}, { units: UNITS }));
+  assert.doesNotThrow(() => validateLesson(null, { units: UNITS }));
+  const cu = cur(); cu.levels.grade3.수학.units.push(null);
+  assert.doesNotThrow(() => validateLessonIndex({ math3: [null, { unit: 'm3-1', lessons: 'x' }] }, cu));
 });

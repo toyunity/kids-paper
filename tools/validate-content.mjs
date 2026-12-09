@@ -138,7 +138,7 @@ const DATE = /^\d{4}-\d{2}-\d{2}$/;
 export function validateProblems(file, curriculum, name) {
   const errs = [];
   if (file?.week !== name) errs.push(`week: 파일 이름(${name})과 같아야 함`);
-  const plan = (curriculum?.weeks ?? []).find(w => w.monday === name);
+  const plan = (Array.isArray(curriculum?.weeks) ? curriculum.weeks : []).find(w => w.monday === name);
   if (!plan) return [...errs, `weeks: 교육과정 계획에 ${name} 주가 없음`];
   const weekdays = [0, 1, 2, 3, 4].map(n => addDays(name, n));
   for (const [level, mix] of Object.entries(studyMixFor(name, curriculum))) {
@@ -333,7 +333,7 @@ export function validateLesson(L, { units }) {
       if (it.round == null && !(m && sameList(known, [+m[1], +m[3]]))) errs.push(`${at}.known: check의 두 수 [${ops}]와 같은 차례여야 함`);
       if (known.length !== 2 || known.some(n => !String(it.text).includes(String(n)))) errs.push(`${at}.known: 두 수가 모두 text에 있어야 함`);
       if (!str(it.text) || !str(it.ask) || !it.text.includes(it.ask)) errs.push(`${at}.ask: text에 그대로 있어야 함`);
-      if (!Array.isArray(it.decoys) || it.decoys.length !== 2 || !it.decoys.every(d => str(d) && it.text.includes(d))) errs.push(`${at}.decoys: text에 있는 구절 2개`);
+      if (!str(it.text) || !Array.isArray(it.decoys) || it.decoys.length !== 2 || !it.decoys.every(d => str(d) && it.text.includes(d))) errs.push(`${at}.decoys: text에 있는 구절 2개`);
       if (!str(it.unit) || !Array.isArray(it.unitDecoys) || it.unitDecoys.length !== 2 || it.unitDecoys.some(u => !str(u) || u === it.unit)) errs.push(`${at}.unitDecoys: unit과 다른 단위 2개`);
       if (!str(it.model)) errs.push(`${at}.model: 없음`);
       const blanks = [...String(it.frame ?? '').matchAll(/\{(\d+)\}/g)].map(b => +b[1]);
@@ -369,7 +369,7 @@ export function validateLesson(L, { units }) {
 // 수업 목록 site/content/lessons/index.json: { math3: [{ unit, title, from, lessons: [{ id, title }] }] }
 export function validateLessonIndex(index, curriculum) {
   const errs = [], ids = new Set();
-  const unitIds = new Set((curriculum?.levels?.grade3?.수학?.units ?? []).map(u => u.id));
+  const unitIds = new Set((curriculum?.levels?.grade3?.수학?.units ?? []).map(u => u?.id));
   if (!Array.isArray(index?.math3)) return ['math3: 단원 목록이 없음'];
   index.math3.forEach((u, i) => {
     const at = `math3[${i}]`;
@@ -442,9 +442,9 @@ export function validateAll(root = 'site/content', curPath = 'tools/curriculum.j
     if (!cur) errs.push(`lessons/index.json: 교육과정 계획(${curPath})이 없어 검사할 수 없음`);
     else if (idx) {
       tag('lessons/index.json', validateLessonIndex(idx, cur));
-      const units = new Set((cur.levels?.grade3?.수학?.units ?? []).map(u => u.id));
+      const units = new Set((cur.levels?.grade3?.수학?.units ?? []).map(u => u?.id));
       const files = list('lessons').filter(f => f !== 'index');
-      const entries = (Array.isArray(idx.math3) ? idx.math3 : []).flatMap(u => (u?.lessons ?? []).map(l => ({ ...l, unit: u.unit })));
+      const entries = (Array.isArray(idx.math3) ? idx.math3 : []).flatMap(u => (Array.isArray(u?.lessons) ? u.lessons : []).map(l => ({ ...l, unit: u.unit })));
       for (const f of files) if (!entries.some(e => e.id === f)) errs.push(`lessons/index.json: lessons/${f}.json이 목록에 없음`);
       for (const e of entries) {
         if (!files.includes(e.id)) { errs.push(`lessons/index.json: ${e.id}의 파일이 없음`); continue; }
