@@ -302,3 +302,25 @@ a.tile:focus-visible { outline: 3px solid var(--news); outline-offset: 3px; }
 .book-nav { justify-content: space-between; }
 .book-nav button { min-width: 160px; min-height: 60px; font-size: 22px; }
 .book-end { text-align: center; justify-items: center; }
+
+/* 수학 그림 틀: 수 모형·세로셈 (js/ui/figs.js). 새로 생긴 것(.in)은 서서히 나타난다 */
+.fig { display: block; max-width: 100%; height: auto; margin: 0 auto; background: #FBFDFF; border: 2px dashed var(--rule); border-radius: 12px; font-family: var(--display); }
+.fig text { fill: var(--ink); }
+.fig .hd, .fig .cap { font-size: 22px; }
+.fig .num { font-size: 30px; }
+.fig .dig { font-size: 56px; }
+.fig .sm { font-size: 30px; fill: var(--stamp); }
+.fig .now { fill: var(--marker-soft); }
+.fig .now-v { fill: var(--marker); }
+.fig [data-block] rect { fill: #E8F0FB; stroke: var(--ink); stroke-width: 2; }
+.fig [data-block] path { fill: none; stroke: var(--rule); }
+.fig .new rect { fill: var(--marker); }
+.fig .x { opacity: .4; }
+.fig .ghost { fill: none; stroke: var(--muted); stroke-width: 2; stroke-dasharray: 5 4; }
+.fig .rule { stroke: var(--ink); stroke-width: 4; }
+.fig .strike { stroke: var(--stamp); stroke-width: 3; stroke-linecap: round; }
+.fig .arrow { fill: none; stroke: var(--stamp); stroke-width: 4; stroke-linecap: round; }
+.fig .head { fill: var(--stamp); }
+.fig .box { fill: none; stroke: var(--stamp); stroke-width: 3; stroke-dasharray: 8 6; }
+.fig .in { transition: opacity .6s; }
+@starting-style { .fig .in { opacity: 0; } }
