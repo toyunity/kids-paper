@@ -56,6 +56,15 @@ export function borrowCount(a, b) {
 }
 
 const noZero = a => a % 10 && Math.floor(a / 10) % 10;   // 일·십의 자리에 0이 없음
+// 0인 자리가 받아내림을 하는지 (130 − 49의 일의 자리, 302 − 158의 십의 자리)
+function borrowsAtZero(a, b) {
+  for (let c = 0; a; a = Math.floor(a / 10), b = Math.floor(b / 10)) {
+    const nb = a % 10 - c < b % 10 ? 1 : 0;
+    if (a % 10 === 0 && nb) return true;
+    c = nb;
+  }
+  return false;
+}
 export function addsubProblem(level, rng) {
   for (;;) {
     const a = int(rng, 100, 999);
@@ -67,7 +76,7 @@ export function addsubProblem(level, rng) {
     const b = rng() < 0.3 ? int(rng, 10, 99) : int(rng, 100, 999);
     if (b >= a) continue;
     const n = borrowCount(a, b);
-    if (level === 'zero' ? noZero(a) || n < 1 : !noZero(a) || n !== (level === 'borrow1' ? 1 : 2)) continue;
+    if (level === 'zero' ? !borrowsAtZero(a, b) : !noZero(a) || n !== (level === 'borrow1' ? 1 : 2)) continue;
     return { kind: 'addsub', level, op: '-', a, b, answer: a - b };
   }
 }
@@ -136,6 +145,9 @@ export function preschoolProblem(kind, rng) {
 // 덧셈·뺄셈 '섞기'를 통과하고 구구단 2~9단 별을 다 모으면(또는 부모가 고르면) 곱셈·나눗셈
 export const drillStage = drills => (drills.stage === 'muldiv'
   || (drills.addsub?.passed && [2, 3, 4, 5, 6, 7, 8, 9].every(d => isMastered(drills.times?.stats ?? {}, d))) ? 'muldiv' : 'addsub');
+
+// 곱셈·나눗셈으로 한 번 넘어가면 stage로 적어 둔다. 구구단 별은 마지막 답 하나로 꺼질 수 있어서, 적어 두지 않으면 섞기로 되돌아간다.
+export const lockStage = drills => (drills.stage !== 'muldiv' && drillStage(drills) === 'muldiv' ? { ...drills, stage: 'muldiv' } : drills);
 
 // 부모 화면 '연산 단계': 지금 단계(덧셈·뺄셈 단계 id 또는 'muldiv')와 바꾸기. 같은 것을 고르면 기록을 그대로 둔다.
 export const drillChoice = drills => (drillStage(drills) === 'muldiv' ? 'muldiv' : drills.addsub?.level ?? ADDSUB_LEVELS[0]);

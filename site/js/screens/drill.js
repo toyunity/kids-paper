@@ -1,5 +1,5 @@
 // 연산 화면: times(구구단 3분), muldiv(3학년 연산: 덧셈·뺄셈 10 또는 곱셈 10 + 나눗셈 5, 세로셈), calc(1학년·유아 셈하기)
-import { makeRng, pickTimesFact, recordTimes, isMastered, sessionPlan, updateLevels } from '../logic/drills.js';
+import { makeRng, pickTimesFact, recordTimes, isMastered, sessionPlan, updateLevels, lockStage } from '../logic/drills.js';
 import { doneTask } from '../logic/stamps.js';
 import { todayStr } from '../logic/dates.js';
 import { esc } from '../ui/dom.js';
@@ -128,6 +128,7 @@ export function render(el, ctx) {
     if (kind === 'times') drills = { ...drills, times: { ...drills.times, stats } };
     else if (kind === 'muldiv') drills = updateLevels(drills, plan[0].kind === 'addsub' ? { addsub: correct / total } : { mul: mulOk / 10, div: divOk / 5 });
     else drills = updateLevels(drills, { calc: correct / Math.max(1, total) });
+    if (kid.level === 'grade3') drills = lockStage(drills);   // 섞기 통과 + 별 8개가 된 순간을 남긴다 (구구단 쪽에서 별을 채워도)
     const kidRec = doneTask({ ...rec, drills }, ctx.params.date ?? todayStr(), kind, { correct, total }, new Date().toISOString());
     const date = ctx.params.date ?? todayStr();
     await ctx.save(enqueueDay({ ...ctx.state, records: { ...ctx.state.records, [kid.id]: kidRec } }, kid.id, date));

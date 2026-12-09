@@ -115,3 +115,20 @@ test('부모가 연산 단계를 바꿈 (Review Focus 2)', () => {
   assert.equal(drillStage(back), 'addsub'); assert.equal('stage' in back, false); assert.equal(back.addsub.level, 'carry2');
   assert.equal(drillChoice({}), 'carry1');
 });
+
+import { lockStage } from '../site/js/logic/drills.js';
+test('곱셈·나눗셈으로 한 번 넘어가면 구구단 한 문제가 느려져도 돌아가지 않음', () => {
+  let stars = {}; for (let a = 2; a <= 9; a++) for (let b = 1; b <= 9; b++) stars = recordTimes(stars, `${a}x${b}`, true, 2000);
+  const d = lockStage({ addsub: { level: 'mix', passed: true }, times: { stats: stars } });
+  assert.equal(d.stage, 'muldiv');
+  assert.equal(drillStage({ ...d, times: { stats: recordTimes(stars, '7x3', true, 3500) } }), 'muldiv');   // 7단 별이 꺼져도
+  const notYet = { addsub: { level: 'mix', passed: true } };
+  assert.equal(lockStage(notYet), notYet);   // 아직 아니면 그대로
+});
+
+test('0이 있는 뺄셈은 0인 자리에서 받아내림을 한다 (130 − 49, 302 − 158)', () => {
+  // 0인 자리가 받아내림을 하는지: 그 자리 수 0에서 (아래 자리에 빌려준 1을 빼고) 아래 수를 뺄 수 없으면 받아내림
+  const borrowsAtZero = (a, b) => { let c = 0; for (let k = 0; k < 3; k++) { const da = Math.floor(a / 10 ** k) % 10, db = Math.floor(b / 10 ** k) % 10, nb = da - c < db ? 1 : 0; if (da === 0 && nb) return true; c = nb; } return false; };
+  assert.deepEqual([[130, 49], [302, 158], [410, 120], [360, 170]].map(([a, b]) => borrowsAtZero(a, b)), [true, true, false, false]);
+  for (const p of all(() => addsubProblem('zero', rng))) assert.ok(borrowsAtZero(p.a, p.b), `${p.a} − ${p.b}`);
+});
