@@ -70,6 +70,9 @@ export function layoutCrossword(words) {
   return { rows, cols, cells, words: out };
 }
 
+// 열쇠 목록 차례: 그 방향 낱말의 번호(no) 차례대로 L.words의 번호(k)
+export const clueOrder = (L, dir) => L.words.map((w, k) => k).filter(k => L.words[k].dir === dir).sort((a, b) => L.words[a].no - L.words[b].no);
+
 // 낱말마다, 그 낱말 칸이 모두 정답 글자면 true
 export const checkCrossword = (L, grid) => L.words.map(w => wordCells(w).every(([r, c]) => grid[r]?.[c] === L.cells[r][c]));
 

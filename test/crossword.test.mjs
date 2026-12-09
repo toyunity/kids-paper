@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { layoutCrossword, wordCells, checkCrossword, revealWord, syllableBank } from '../site/js/logic/crossword.js';
+import { layoutCrossword, wordCells, checkCrossword, revealWord, syllableBank, clueOrder } from '../site/js/logic/crossword.js';
 
 test('겹치는 글자로 이어 붙인다', () => {
   const L = layoutCrossword([{ answer: '한지', clue: '가' }, { answer: '지혜', clue: '나' }, { answer: '혜성', clue: '다' }]);
@@ -41,4 +41,14 @@ test('글자 조각은 판의 서로 다른 글자이고 결정적', () => {
   const L = layoutCrossword([{ answer: '한지', clue: '가' }, { answer: '지혜', clue: '나' }]);
   assert.deepEqual([...syllableBank(L)].sort(), ['지', '한', '혜'].sort());
   assert.deepEqual(syllableBank(L), syllableBank(L));
+});
+
+test('열쇠 목록은 번호 차례 (놓인 차례가 아니라)', () => {
+  const L = layoutCrossword([{ answer: '체온', clue: '가' }, { answer: '기온', clue: '나' }, { answer: '기름', clue: '다' }]);
+  for (const dir of ['across', 'down']) {
+    const ks = clueOrder(L, dir);
+    assert.deepEqual(ks.map(k => L.words[k].no), ks.map((_, i) => i + 1));
+    assert.ok(ks.every(k => L.words[k].dir === dir));
+  }
+  assert.equal(clueOrder(L, 'across').length + clueOrder(L, 'down').length, 3);
 });

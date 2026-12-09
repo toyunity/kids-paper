@@ -2,7 +2,7 @@
 import { createPad } from './pad.js';
 import { startRecording } from './media.js';
 import { mediaName, gradeHanja } from '../logic/paper.js';
-import { layoutCrossword, wordCells, checkCrossword, revealWord, syllableBank } from '../logic/crossword.js';
+import { layoutCrossword, wordCells, checkCrossword, revealWord, syllableBank, clueOrder } from '../logic/crossword.js';
 import { esc } from './dom.js';
 
 export const TITLE = { write: '생각 쓰기', trace: '따라 쓰기', opinion: '내 생각은?', imagine: '상상해 보기', draw: '그림 그리기', balance: '둘 중 하나', pick: '골라 보기', crossword: '낱말 퍼즐', hanja: '같은 한자 찾기' };
@@ -84,7 +84,7 @@ function crossword(body, act) {
   const locked = (r, c) => cellsOf.some((cs, w) => done(w) && cs.some(([a, b]) => a === r && b === c));
   const label = w => (L.words[w].dir === 'across' ? `${L.words[w].no}` : CIRCLED[L.words[w].no - 1]);
   const startAt = (r, c) => L.words.map((w, k) => (w.row === r && w.col === c ? label(k) : null)).filter(Boolean).join(' ');
-  const clue = dir => L.words.map((w, k) => (w.dir === dir ? `<li><button type="button" class="cw-clue" data-w="${k}"><b>${label(k)}</b> ${esc(w.clue)} <span data-mark="${k}"></span></button></li>` : '')).join('');
+  const clue = dir => clueOrder(L, dir).map(k => `<li><button type="button" class="cw-clue" data-w="${k}"><b>${label(k)}</b> ${esc(L.words[k].clue)} <span data-mark="${k}"></span></button></li>`).join('');
   body.innerHTML = `<p class="prompt-line">열쇠를 읽고 칸을 눌러 글자 조각으로 채워요.</p>
     <div class="cw" style="grid-template-columns: repeat(${L.cols}, var(--cw))">${L.cells.map((row, r) => row.map((ch, c) => (ch
       ? `<button type="button" class="cw-cell" data-r="${r}" data-c="${c}" aria-label="${r + 1}째 줄 ${c + 1}째 칸"><span class="cw-no">${startAt(r, c)}</span><span data-ch></span></button>`

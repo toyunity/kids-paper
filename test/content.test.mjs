@@ -156,8 +156,16 @@ test('한 주 규칙', () => {
   assert.deepEqual(validateWeeks(full.slice(0, 4)), []);   // 만드는 중인 주: 최소 규칙 안 봄
   assert.ok(validateWeeks([...full.slice(0, 3), day('2026-12-17', [W, B]), day('2026-12-18', [W, B])]).some(e => e.includes('쓰기')));   // 쓰기 4개
   assert.ok(validateWeeks([day('2026-12-14', [C, B]), ...full.slice(1, 2), day('2026-12-16', [B, B]), ...full.slice(3)]).some(e => e.includes('쓰기')));   // 다 있는 주에 쓰기 0개
-  assert.ok(validateWeeks(full.map(x => ({ ...x, levels: { ...x.levels, grade3: { activities: x.levels.grade3.activities.map(a => (a === H ? B : a)) } } }))).some(e => e.includes('hanja')));
+  const noH = full.map(x => ({ ...x, levels: { ...x.levels, grade3: { activities: x.levels.grade3.activities.map(a => (a === H ? B : a)) } } }));
+  assert.ok(validateWeeks(noH.map((x, i) => (i === 2 ? { ...x, word: { hanja: [{ char: '泰' }] } } : x))).some(e => e.includes('hanja')));   // 한자어 날이 있는데 한자 찾기가 없음
+  assert.deepEqual(validateWeeks(noH), []);   // 한자어 날이 하나도 없으면 한자 찾기를 요구하지 않음 (한 주가 통째로 비축분이 되지 않게)
   assert.ok(validateWeeks(full.map(x => ({ ...x, levels: { ...x.levels, grade3: { activities: x.levels.grade3.activities.map(a => (a === C ? B : a)) } } }))).some(e => e.includes('crossword')));
   assert.ok(validateWeeks(full.map(x => ({ ...x, levels: { ...x.levels, grade1: { activities: [W] } } }))).some(e => e.includes('1학년')));   // 1학년 쓰기 5개
   assert.deepEqual(validateWeeks([day('2026-12-07', [W, W]), day('2026-12-08', [W, W]), day('2026-12-09', [W, W]), day('2026-12-10', [W, W]), day('2026-12-11', [W, W])]), []);   // 기준일 전 주는 안 봄
+});
+
+test('imagine은 항목 1개만 (항목마다 쓰기 칸이 생김)', () => {
+  const im = items => mutF(c => c.levels.grade3.activities[1] = { type: 'imagine', prompt: '상상해서 한 문장으로 써 보세요.', items, example: '하늘을 나는 자전거요.' });
+  assert.deepEqual(im(['나만의 발명품']), []);
+  assert.ok(im(['깃털', '지방']).some(e => e.includes('items')));
 });

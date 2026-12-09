@@ -97,6 +97,7 @@ function checkFun(issue, level, L, at, errs) {
     if (WRITING.includes(a?.type)) {
       if (!str(a.example)) errs.push(`${ai}.example: 쓰기에는 예시 답(example)이 있어야 함`);
       for (const p of LONG_ASK) if (String(a.prompt ?? '').includes(p)) errs.push(`${ai}.prompt: '${p}' 같은 긴 쓰기 요구는 안 됨 (한 문장으로)`);
+      if (a.type === 'imagine' && a.items?.length !== 1) errs.push(`${ai}.items: imagine은 항목 1개만 (항목마다 쓰기 칸이 생김)`);
     }
     if (a?.type === 'crossword' && ACT.crossword(a)) {
       const n = CROSS_N[level];
@@ -139,7 +140,9 @@ export function validateWeeks(issues) {
     if (new Set(list.map(x => x.date)).size < 5) continue;
     if (w3 < 2) errs.push(`week ${m}: 3학년 쓰기는 한 주 2개 이상 (지금 ${w3}개)`);
     if (count('grade3', a => a?.type === 'crossword') < 1) errs.push(`week ${m}: 3학년 crossword가 한 주에 1개 이상 있어야 함`);
-    if (count('grade3', a => a?.type === 'hanja') < 1) errs.push(`week ${m}: 3학년 hanja가 한 주에 1개 이상 있어야 함`);
+    // 한자 찾기는 한자어 단어(word.hanja) 날에만 낼 수 있다. 그런 날이 없는 주는 요구하지 않는다(한 주가 통째로 비축분이 되지 않게).
+    const hanjaDay = list.some(x => Array.isArray(x.word?.hanja) && x.word.hanja.length);
+    if (hanjaDay && count('grade3', a => a?.type === 'hanja') < 1) errs.push(`week ${m}: 3학년 hanja가 한 주에 1개 이상 있어야 함 (한자어 단어인 날에 넣기)`);
   }
   return errs;
 }
