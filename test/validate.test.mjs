@@ -173,6 +173,20 @@ test('수업 파일: 하나씩 망가뜨리면 그 오류가 나옴', () => {
   assert.match(bad(l => { l.borrows = [1, 1]; l.practice[0] = NUM(523, '-', 100, 423); }), /borrows/);
   assert.match(bad(l => { l.worked[1].text += ' 전쟁'; }), /금지/);
 });
+test('수업 파일: 그림의 받아올림·받아내림 단계는 실제 셈과 맞아야 함', () => {
+  const card = (a, op, b, frames) => l => { l.learn[2] = { say: '그림', fig: { fig: 'blocks', a, b, op, frames }, check: `${a} ${op} ${b}` }; };
+  const ok = f => { const l = lesson(); f(l); return validateLesson(l, { units: UNITS }); };
+  assert.match(bad(card(213, '+', 145, ['show', 'carry-ones'])), /frames/);          // 일의 자리 3 + 5: 받아올림 없음
+  assert.match(bad(card(248, '+', 135, ['show', 'carry-tens'])), /frames/);          // 십의 자리 4 + 3 + 1: 받아올림 없음
+  assert.match(bad(card(358, '-', 124, ['show', 'borrow-tens'])), /frames/);         // 일의 자리 8 − 4: 받아내림 없음
+  assert.match(bad(card(352, '-', 127, ['show', 'borrow-hundreds'])), /frames/);     // 십의 자리 4 − 2: 받아내림 없음
+  assert.match(bad(card(248, '+', 135, ['show', 'ones', 'carry-ones', 'carry-ones'])), /frames/);   // 같은 이름 두 번
+  assert.match(bad(card(302, '-', 158, ['show', 'borrow-tens', 'borrow-hundreds'])), /frames/);     // 0인 십: 백을 두 번 풂
+  assert.match(bad(l => { l.learn[2] = { say: '그림', fig: { fig: 'blocks', a: 248, op: '+', frames: ['carry-ones'] } }; }), /frames/);   // b 없음
+  assert.deepEqual(ok(card(302, '-', 158, ['show', 'borrow-hundreds', 'borrow-tens', 'ones', 'tens', 'hundreds', 'result'])), []);
+  assert.deepEqual(ok(card(130, '-', 49, ['show', 'borrow-tens', 'ones', 'borrow-hundreds', 'tens', 'hundreds', 'result'])), []);
+  assert.deepEqual(ok(card(785, '+', 467, ['show', 'ones', 'carry-ones', 'tens', 'carry-tens', 'hundreds', 'result'])), []);
+});
 test('수업 파일: 마지막 단계는 윗자리 전체, 어림은 반올림한 수와 맞으면 통과', () => {
   const ok = l => validateLesson(l, { units: UNITS });
   const big = { ...NUM(785, '+', 467, 1252), steps: [

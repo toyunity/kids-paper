@@ -7,6 +7,7 @@ import { STUDY_MIX, studyMixFor } from '../site/js/logic/study.js';
 import { weekday, addDays } from '../site/js/logic/dates.js';
 import { LEVELS } from '../site/js/logic/state.js';
 import { carryCount, borrowCount } from '../site/js/logic/drills.js';
+import { columnSteps } from '../site/js/ui/figs.js';
 
 export const BANNED = ['살해', '살인', '사망자', '시신', '폭행', '총격', '전쟁', '테러', '자살', '성범죄', '마약', '학대', '납치'];
 const SECTIONS = ['뉴스', '속담', '책', '위인', '과학', '마음돌봄'];
@@ -270,9 +271,18 @@ function checkFig(fig, check, at, errs) {
   if (!FIG_FRAMES[fig?.fig]) return void errs.push(`${at}.fig: blocks나 vertical이어야 함`);
   if (!Number.isInteger(fig.a)) errs.push(`${at}.a: 정수여야 함`);
   if (!Array.isArray(frames) || frames.some(f => !FIG_FRAMES[fig.fig].includes(f))) errs.push(`${at}.frames: ${fig.fig}에 없는 이름 (${[].concat(frames)})`);
-  else for (const f of frames) {
-    if (f.startsWith('carry-') && fig.op !== '+') errs.push(`${at}.frames: ${f}는 op가 +일 때만`);
-    if (f.startsWith('borrow-') && fig.op !== '-') errs.push(`${at}.frames: ${f}는 op가 -일 때만`);
+  else {
+    // 받아올림·받아내림 단계는 그 셈에 실제로 있을 때만: [자리 번호, 볼 값]
+    const MOVE = { 'carry-ones': [0, 'carryOut'], 'carry-tens': [1, 'carryOut'], 'borrow-tens': [0, 'borrowOut'], 'borrow-hundreds': [1, 'borrowOut'] };
+    const places = Number.isInteger(fig.a) && Number.isInteger(fig.b) ? columnSteps(fig.a, fig.b, fig.op).places : [];
+    frames.forEach((f, i) => {
+      if (frames.indexOf(f) !== i) errs.push(`${at}.frames: ${f}가 두 번 있음`);
+      if (f.startsWith('carry-') && fig.op !== '+') errs.push(`${at}.frames: ${f}는 op가 +일 때만`);
+      else if (f.startsWith('borrow-') && fig.op !== '-') errs.push(`${at}.frames: ${f}는 op가 -일 때만`);
+      else if (MOVE[f] && !places[MOVE[f][0]]?.[MOVE[f][1]]) errs.push(`${at}.frames: ${fig.a} ${fig.op} ${fig.b ?? '?'}에는 ${f}가 없음`);
+    });
+    // 십의 자리가 0이면 figs.js의 borrow-tens가 백까지 같이 푼다: 뒤에 borrow-hundreds가 또 오면 백을 두 번 푼다
+    if (Math.floor(fig.a / 10) % 10 === 0 && frames.indexOf('borrow-tens') >= 0 && frames.indexOf('borrow-tens') < frames.indexOf('borrow-hundreds')) errs.push(`${at}.frames: 십의 자리가 0이면 borrow-hundreds가 borrow-tens보다 먼저`);
   }
   if (fig.b == null) return;
   const m = SIMPLE.exec(check ?? '');
