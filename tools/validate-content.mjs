@@ -205,6 +205,17 @@ export function validateIssue(issue, { bookIds = new Set(), spare = false } = {}
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
+// 그림 교과 문제(그림 학습지 스펙 8.3·8.4): 이 주부터 과목마다 첫 문제에 그림, 하루 80%는 경고만
+export const PICTURE_FROM = '2027-01-04';
+export const hasPicture = (q, level) => !!q?.image || !!q?.optionImages?.length || (level === 'grade1' && q?.subject === '수학' && !!q?.things);
+export function problemWarnings(file, name) {
+  if (!(name >= PICTURE_FROM)) return [];
+  return Object.entries(file?.levels ?? {}).flatMap(([level, days]) => Object.entries(days ?? {}).flatMap(([date, items]) => {
+    const list = Array.isArray(items) ? items : [], n = list.filter(q => hasPicture(q, level)).length;
+    return list.length && n / list.length < 0.8 ? [`${level}.${date}: 그림 문제 ${n}/${list.length} (80% 아래)`] : [];
+  }));
+}
+
 // 교과 문제 한 주: { week, levels: { grade3: { <날짜>: [문제] }, grade1: {...} } } (2단계 4.4)
 export function validateProblems(file, curriculum, name) {
   const errs = [];
@@ -234,12 +245,23 @@ export function validateProblems(file, curriculum, name) {
           if (!Array.isArray(q.options) || q.options.length < 2 || !q.options.every(str)) errs.push(`${qa}.options: 2개 이상 필요`);
           else if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer >= q.options.length) errs.push(`${qa}.answer: options 범위 밖`);
         } else errs.push(`${qa}.type: ox나 choice여야 함`);
+        if (q.image != null) checkImage(q.image, `${qa}.image`, errs);
+        if (q.optionImages != null) {
+          if (q.type !== 'choice' || !Array.isArray(q.optionImages) || q.optionImages.length !== q.options?.length) errs.push(`${qa}.optionImages: choice 문제에서 보기 수만큼 사진`);
+          else q.optionImages.forEach((img, j) => checkImage(img, `${qa}.optionImages[${j}]`, errs));
+        }
+        if (q.fill != null && (q.type !== 'choice' || typeof q.fill !== 'string' || q.fill.split('___').length !== 2)) errs.push(`${qa}.fill: choice 문제에서 빈칸 ___이 꼭 하나`);
+        if (q.things != null && (level !== 'grade1' || q.subject !== '수학' || !str(q.things?.emoji) || !Number.isInteger(q.things?.n) || q.things.n < 1 || q.things.n > 20)) errs.push(`${qa}.things: 1학년 수학에서만, emoji와 n(1~20)`);
         if (q.check != null) {
           const want = evalCheck(q.check), got = q.type === 'choice' ? answerValue(q.options?.[q.answer]) : null;
           if (want == null || got == null || Math.abs(want - got) > 1e-9) errs.push(`${qa}.check: ${q.check} = ${want}인데 정답 보기는 ${q.options?.[q.answer]}`);
           else if (q.options.some((o, j) => j !== q.answer && (v => v != null && Math.abs(v - got) < 1e-9)(answerValue(o)))) errs.push(`${qa}.options: 정답과 같은 값(${got})인 보기가 또 있어 check로 맞는지 가릴 수 없음 — 보기마다 수를 다르게`);
         }
       });
+      if (name >= PICTURE_FROM) for (const sub of Object.keys(mix)) {
+        const first = list.find(q => q?.subject === sub);
+        if (first && !hasPicture(first, level)) errs.push(`${at}: ${sub} 첫 문제에 그림이 없음`);
+      }
     }
   }
   banned(file?.levels, 'levels', errs);
@@ -546,6 +568,10 @@ export function validateAll(root = 'site/content', curPath = 'tools/curriculum.j
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const errs = validateAll();
   for (const e of errs) console.log(e);
+  const pdir = 'site/content/problems';
+  if (existsSync(pdir)) for (const f of readdirSync(pdir).filter(f => f.endsWith('.json'))) {
+    try { for (const w of problemWarnings(JSON.parse(readFileSync(`${pdir}/${f}`, 'utf8')), f.slice(0, -5))) console.log(`경고: problems/${f} ${w}`); } catch {}   // 읽기 오류는 위 검사가 이미 알림
+  }
   console.log(`${errs.length} errors`);
   process.exitCode = errs.length ? 1 : 0;
 }

@@ -1,7 +1,8 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { answerValue, evalCheck, validateProblems, validateBooks, validateLibraryBook, validateCurriculum, validateAll, validateLesson, validateLessonIndex } from '../tools/validate-content.mjs';
+import { addDays } from '../site/js/logic/dates.js';
+import { answerValue, evalCheck, validateProblems, PICTURE_FROM, problemWarnings, validateBooks, validateLibraryBook, validateCurriculum, validateAll, validateLesson, validateLessonIndex } from '../tools/validate-content.mjs';
 
 const S = id => ({ sources: ['https://a.example/1', 'https://b.example/2'], units: [{ id, title: '단원', standards: [], concepts: ['개념'] }] });
 const cur = () => ({
@@ -16,6 +17,13 @@ const good = () => ({ week: '2026-12-07', levels: {
   grade1: Object.fromEntries(DAYS.map(d => [d, day('grade1', { 국어: 5, 수학: 5 })])),
 } });
 const change = f => { const g = good(); f(g); return g; };
+// 그림 규칙이 켜진 주(PICTURE_FROM)의 같은 도우미: 문제 모두에 큰 사진
+const IMG = { src: 'https://upload.wikimedia.org/a.jpg', page: 'https://commons.wikimedia.org/wiki/File:A.jpg', credit: '누구 / CC BY-SA 4.0' };
+const curP = () => { const c = cur(); c.weeks[0].monday = PICTURE_FROM; return c; };
+const goodP = () => { const g = good(); g.week = PICTURE_FROM;
+  for (const lv of Object.keys(g.levels)) g.levels[lv] = Object.fromEntries(Object.values(g.levels[lv]).map((qs, i) => [addDays(PICTURE_FROM, i), qs.map(q => ({ ...q, image: IMG }))]));
+  return g; };
+const changeP = f => { const g = goodP(); f(g); return g; };
 
 test('answerValue: 숫자·단위·분수·대분수·시간', () => {
   assert.equal(answerValue('24개'), 24); assert.equal(answerValue('36 cm'), 36); assert.equal(answerValue('2.5 cm'), 2.5);
@@ -238,4 +246,30 @@ test('수업 파일: 잘못된 칸이 있어도 던지지 않고 오류로 알�
   assert.doesNotThrow(() => validateLesson(null, { units: UNITS }));
   const cu = cur(); cu.levels.grade3.수학.units.push(null);
   assert.doesNotThrow(() => validateLessonIndex({ math3: [null, { unit: 'm3-1', lessons: 'x' }] }, cu));
+});
+
+test('그림 문제 칸', () => {
+  const D = addDays(PICTURE_FROM, 1);
+  assert.deepEqual(validateProblems(goodP(), curP(), PICTURE_FROM), []);
+  const one = f => validateProblems(changeP(g => f(g.levels.grade3[D][0])), curP(), PICTURE_FROM).join();
+  assert.match(one(q => { q.optionImages = [IMG]; }), /optionImages/);                         // 보기 2개인데 사진 1장
+  assert.match(one(q => { q.optionImages = [IMG, { ...IMG, src: 'http://x/a.jpg' }]; }), /upload\.wikimedia\.org/);
+  assert.match(one(q => { q.fill = '펭귄이 걸어요.'; }), /fill/);                                // 빈칸 없음
+  assert.match(one(q => { q.fill = '___이 ___ 걸어요.'; }), /fill/);                             // 빈칸 둘
+  assert.equal(one(q => { q.fill = '펭귄이 ___ 걸어요.'; }), '');
+  assert.match(one(q => { q.things = { emoji: '🍎', n: 7 }; }), /things/);                     // 3학년 국어에는 못 씀
+});
+test('과목 첫 문제에는 그림', () => {
+  const D = addDays(PICTURE_FROM, 1);
+  const errs = validateProblems(changeP(g => { delete g.levels.grade3[D][0].image; }), curP(), PICTURE_FROM);
+  assert.match(errs.join(), /국어 첫 문제에 그림이 없음/);
+  assert.deepEqual(validateProblems(changeP(g => { delete g.levels.grade3[D][1].image; }), curP(), PICTURE_FROM), []);   // 둘째 문제는 오류 아님
+  assert.deepEqual(validateProblems(change(g => { delete g.levels.grade3['2026-12-08'][0].image; }), cur(), '2026-12-07'), []);   // 예전 주는 그대로
+});
+test('그림 80% 아래는 경고만', () => {
+  const D = addDays(PICTURE_FROM, 1);
+  const g = changeP(x => x.levels.grade3[D].forEach((q, i, all) => { if (all.findIndex(o => o.subject === q.subject) !== i) delete q.image; }));
+  assert.deepEqual(validateProblems(g, curP(), PICTURE_FROM), []);
+  assert.match(problemWarnings(g, PICTURE_FROM).join(), /grade3\.\d{4}-\d{2}-\d{2}: 그림 문제 \d+\/10/);
+  assert.deepEqual(problemWarnings(goodP(), PICTURE_FROM), []);
 });
