@@ -423,3 +423,21 @@ a.tile:focus-visible { outline: 3px solid var(--news); outline-offset: 3px; }
 .coin-board .out { display: inline-flex; flex-wrap: wrap; position: relative; opacity: .55; }
 .coin-board .out::after { content: ''; position: absolute; inset: 45% -2px auto; border-top: 3px solid var(--stamp); transform: rotate(-12deg); }
 .coin-board .empty { display: inline-block; width: 30px; height: 30px; border: 2px dashed var(--muted); border-radius: 50%; }
+
+/* 학습지 틀 (그림 학습지 스펙 5.1, 시안 C) */
+.ws-top { display: flex; align-items: center; gap: 14px; padding: 14px 20px; border-bottom: 2px solid var(--rule); }
+.ws-top h1 { font-size: 28px; margin: 0; flex: 1; }
+.ws-head { margin-left: auto; font: 20px var(--display); color: var(--muted); }
+.ws-strip { display: flex; gap: 6px; flex: 1; justify-content: center; }
+.ws-strip button { width: 44px; height: 44px; min-height: 0; padding: 0; border-radius: 50%; font: 20px var(--display); border: 2px solid var(--rule); background: var(--paper); color: var(--muted); }
+.ws-strip button.done { background: var(--ink); border-color: var(--ink); color: #fff; }
+.ws-strip button.now { background: var(--marker); border-color: var(--ink); color: var(--ink); }
+.ws-clock { display: block; text-align: right; padding: 4px 20px 0; color: var(--muted); }
+.ws-box { padding: 20px 28px; }
+.ws-grade { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; list-style: none; padding: 0 28px; }
+.ws-grade li { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 10px; font: 24px var(--display); }
+.ws-grade li b { color: var(--stamp); font-size: 28px; width: 28px; }
+.ws-grade .x { background: var(--marker-soft); }
+.ws-grade .x b { color: var(--ink); }
+.ws-grade li button { margin-left: auto; min-height: 44px; font-size: 18px; }
+.stamp100 { width: 120px; height: 120px; margin: 16px auto; display: grid; place-items: center; border: 6px solid var(--stamp); border-radius: 50%; color: var(--stamp); font: 48px var(--display); transform: rotate(-12deg); }
