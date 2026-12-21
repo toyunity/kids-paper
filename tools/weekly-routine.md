@@ -136,7 +136,7 @@
   ```
 - 하루 문제 수(`site/js/logic/study.js`의 `STUDY_MIX`): 3학년 국어 3·수학 3·과학 2·사회 2, 1학년 국어 5·수학 5. 그 주 평일 5일 모두 만든다(3학년 50, 1학년 50).
   - **`tools/curriculum.json`에 `mathLessonsFrom`(월요일 날짜)이 있으면, 그 주부터 3학년은 국어 3·과학 2·사회 2만 만든다(`LESSON_MIX`, 하루 7문제, 한 주 35문제).** 3학년 수학은 앱 수업이 맡으므로 수학 문제를 만들지 않는다. 1학년은 그대로다.
-- 문제 하나: `{"subject","unit","type":"ox"|"choice","q","options"?,"answer","explain","check"?}`
+- 문제 하나: `{"subject","unit","type":"ox"|"choice","q","options"?,"answer","explain","check","image"?,"optionImages"?,"fill"?,"things"?}` (그림 칸은 4-2)
   - `unit`은 그 주 `weeks`에 적힌 그 과목 단원 id와 같아야 한다. 문제 내용은 `curriculum.json`의 그 단원 `concepts` 안에서 낸다.
   - `ox`의 `answer`는 true/false, `choice`의 `answer`는 정답 보기 번호(0부터). 보기는 3~4개.
   - `explain`은 틀렸을 때 보여 줄 풀이 한 줄.
@@ -144,6 +144,41 @@
 - **수학 계산 문제는 `check`가 필수다.** 숫자와 `+ - × ÷ ( )`만 쓴 계산식이고, 검사기가 계산해서 정답 보기의 값과 같은지 본다(보기는 `45`, `1시간 20분`, `3시 30분`, `3 cm 6 mm`, `3/4`, `2와 1/3`처럼 쓴다. 시각은 0시부터 센 분, 겹친 길이는 작은 단위로 계산한다: `3시 30분` = `3 × 60 + 30`, `3 cm 6 mm` = `36`). 다른 보기 가운데 정답과 같은 값이 있으면 거절된다: 어림 문제처럼 보기에 글이 붙어도 보기마다 수가 달라야 한다. 쓰기 전에 `node -e "console.log(<식>)"`으로 직접 계산해 정답을 확인한다.
 - 같은 날 같은 정답 번호가 4번 넘게 이어지지 않게 섞는다.
 - 1학년 문제는 아이가 듣고 풀 수 있게 짧게 쓴다(질문 한 문장, 보기는 낱말이나 숫자).
+
+## 4-2. 그림 교과 문제 (2027-01-04 주부터, `tools/validate-content.mjs`의 `PICTURE_FROM`)
+아이는 글만 있는 문제를 보면 하기 싫어한다. 이 주부터는 그림을 보고 푸는 문제를 중심으로 쓴다.
+- **과목마다 그날 첫 문제는 그림 문제로 쓴다.** 그림이 없으면 검사기가 파일을 거절한다.
+- 하루 문제의 80% 이상을 그림 문제로 쓴다. 맞는 사진이 없는 문제(예: 문단 짜임, 높임 표현)는 억지로 넣지 않는다. 80%에 못 미치면 검사기가 `경고:`를 찍지만 실패가 아니다(파일은 통과한다).
+- 그림은 문제를 푸는 데 쓰여야 한다. 꾸미기용 사진·이모지는 그림 문제로 치지 않는다.
+- 질문은 한 줄로 쓴다(3학년 40자 안팎). 긴 지문 문제는 하루 과목당 1개까지다.
+- 그림 칸(모두 선택, 사진 모양은 3-1의 `image`와 같다)
+  - `image`: 큰 사진 한 장.
+  - `optionImages`: `choice`에서만. 보기 수만큼 사진. 4장이면 보기 사진, 2장이면 사진 두 장 비교.
+  - `fill`: `choice`에서만. `___`(밑줄 세 개)가 꼭 하나 있는 문장. `options`가 낱말 카드가 된다(3~4개).
+  - `things`: 1학년 수학에서만. `{ "emoji": "🍎", "n": 7 }`(n은 1~20). 세기 그림이다.
+- 1학년 수학도 사진을 적극적으로 쓴다: 모양 단원은 상자·둥근기둥·공 모양 물건 사진, 시계와 길이 단원은 시계·자 사진, 세기 문제는 `things`.
+- 예시(그대로 베끼지 말고 모양만 따른다. `unit`과 내용은 그 주 단원으로)
+  - 보기 사진(`optionImages` 4장)
+    ```json
+    {"subject":"과학","unit":"s3-1","type":"choice","q":"물처럼 흐르는 것은 어느 것일까요?","options":["얼음","수돗물","조약돌","떡"],"answer":1,"explain":"수돗물은 그릇에 따라 모양이 바뀌며 흘러요.","optionImages":[{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Ice_cubes_openphoto.jpg/500px-Ice_cubes_openphoto.jpg","page":"https://commons.wikimedia.org/wiki/File:Ice_cubes_openphoto.jpg","credit":"<지은이> / <라이선스>"},{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Washing_hands_with_soap_%281%29.jpg/960px-Washing_hands_with_soap_%281%29.jpg","page":"https://commons.wikimedia.org/wiki/File:Washing_hands_with_soap_(1).jpg","credit":"<지은이> / <라이선스>"},{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Smooth_pebbles_on_the_beach.jpg/500px-Smooth_pebbles_on_the_beach.jpg","page":"https://commons.wikimedia.org/wiki/File:Smooth_pebbles_on_the_beach.jpg","credit":"<지은이> / <라이선스>"},{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Tteok.jpg/960px-Tteok.jpg","page":"https://commons.wikimedia.org/wiki/File:Tteok.jpg","credit":"<지은이> / <라이선스>"}]}
+    ```
+  - 사진 두 장 비교(`optionImages` 2장, `explain`에 옛날과 오늘날을 한 줄로)
+    ```json
+    {"subject":"사회","unit":"o3-2","type":"choice","q":"옛날에 콩이나 곡식을 갈 때 쓰던 도구는?","options":["맷돌","믹서기"],"answer":0,"explain":"맷돌은 손으로 돌려서 갈아요. 오늘날에는 믹서기가 전기로 같은 일을 해요.","optionImages":[{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Maetdol_%28Korean_millstone%29.jpg/500px-Maetdol_%28Korean_millstone%29.jpg","page":"https://commons.wikimedia.org/wiki/File:Maetdol_(Korean_millstone).jpg","credit":"<지은이> / <라이선스>"},{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Blender_%28AM_2023.43.1-1%29.jpg/500px-Blender_%28AM_2023.43.1-1%29.jpg","page":"https://commons.wikimedia.org/wiki/File:Blender_(AM_2023.43.1-1).jpg","credit":"<지은이> / <라이선스>"}]}
+    ```
+  - 빈칸 낱말 카드(`image` + `fill` + `options`)
+    ```json
+    {"subject":"국어","unit":"k3-1","type":"choice","q":"빈칸에 어울리는 흉내 내는 말은?","fill":"펭귄이 ___ 걸어요.","options":["뒤뚱뒤뚱","훨훨","살랑살랑"],"answer":0,"explain":"펭귄은 몸을 좌우로 흔들며 걸어서 뒤뚱뒤뚱이 어울려요.","image":{"src":"https://upload.wikimedia.org/wikipedia/commons/a/a3/Aptenodytes_forsteri_-Snow_Hill_Island%2C_Antarctica_-adults_and_juvenile-8.jpg","page":"https://commons.wikimedia.org/wiki/File:Aptenodytes_forsteri_-Snow_Hill_Island,_Antarctica_-adults_and_juvenile-8.jpg","credit":"<지은이> / <라이선스>"}}
+    ```
+  - 1학년 수학 세기(`things`)
+    ```json
+    {"subject":"수학","unit":"m1-1","type":"choice","q":"사과는 모두 몇 개일까요?","options":["6개","7개","8개"],"answer":1,"explain":"하나씩 세면 일곱 개예요.","things":{"emoji":"🍎","n":7},"check":"7"}
+    ```
+- 사진 고르기
+  - 3-1의 공용 API 방법을 쓴다. 요청 사이에 `sleep 2`를 둔다. User-Agent는 `kids-paper-weekly/1.0`로 보낸다(`curl -A 'kids-paper-weekly/1.0' …`).
+  - "too many requests"(429)가 오면 60초 쉬고 한 번만 다시 해 본다. 그래도 안 되면 그 문제는 글 문제로 쓴다(과목 첫 문제는 사진이 맞는 다른 문제로 바꾼다).
+  - 고른 사진은 내려받아 **직접 열어 보고** 보기 글과 맞는지 확인한다. 3-1의 라이선스·안전 규칙을 그대로 지킨다. `credit`에는 실제 지은이와 라이선스를 쓴다.
+  - 한 주 안에서 같은 사진을 다시 써도 된다.
 
 ## 5. 쓰기 규칙
 - 직접 새로 쓴다. 기사나 다른 신문 글을 베끼지 않는다. 실제 어린이 신문의 이름, 꼭지 이름, 캐릭터는 쓰지 않는다.
