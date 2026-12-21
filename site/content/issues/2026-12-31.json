@@ -156,5 +156,10 @@
   ],
   "sources": [
     "https://www.khan.co.kr/article/202612132026015"
-  ]
+  ],
+  "image": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/FRBR_240726_Bombardier_Global_8000_N100BD_03.jpg/960px-FRBR_240726_Bombardier_Global_8000_N100BD_03.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:FRBR_240726_Bombardier_Global_8000_N100BD_03.jpg",
+    "credit": "Oren Rozen / CC BY-SA 4.0"
+  }
 }

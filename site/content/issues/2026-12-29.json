@@ -157,5 +157,10 @@
     "우리 가족은 서로에게 어떤 도움이 되고 있을까?",
     "쓸모없어 보였는데 알고 보니 도움이 된 일이 있었을까?"
   ],
-  "sources": []
+  "sources": [],
+  "image": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/A_dandelion_flower_and_seed_head_-_geograph.org.uk_-_7517587.jpg/960px-A_dandelion_flower_and_seed_head_-_geograph.org.uk_-_7517587.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:A_dandelion_flower_and_seed_head_-_geograph.org.uk_-_7517587.jpg",
+    "credit": "Walter Baxter / CC BY-SA 2.0"
+  }
 }

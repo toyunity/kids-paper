@@ -160,5 +160,10 @@
   ],
   "sources": [
     "https://www.khan.co.kr/article/202612151256001"
-  ]
+  ],
+  "image": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Less_coarsely_grounded_coffee_beans_in_white_bowl_with_intact_roasted_bean.png/960px-Less_coarsely_grounded_coffee_beans_in_white_bowl_with_intact_roasted_bean.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Less_coarsely_grounded_coffee_beans_in_white_bowl_with_intact_roasted_bean.png",
+    "credit": "Alorin / CC BY 4.0"
+  }
 }

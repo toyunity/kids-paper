@@ -207,7 +207,7 @@ export function validateIssue(issue, { bookIds = new Set(), spare = false } = {}
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 // 그림 교과 문제(그림 학습지 스펙 8.3·8.4): 이 주부터 과목마다 첫 문제에 그림, 하루 80%는 경고만
-export const PICTURE_FROM = '2027-01-04';
+export const PICTURE_FROM = '2026-12-28';
 export const hasPicture = (q, level) => !!q?.image || !!q?.optionImages?.length || (level === 'grade1' && q?.subject === '수학' && !!q?.things);
 export function problemWarnings(file, name) {
   if (!(name >= PICTURE_FROM)) return [];

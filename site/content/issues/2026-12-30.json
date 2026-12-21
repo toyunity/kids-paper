@@ -153,5 +153,10 @@
     "동물원에서 본 동물 가운데 몸의 생김새가 신기했던 동물은 무엇이었니?",
     "우리 몸도 사는 곳에 맞게 바뀐 곳이 있을까?"
   ],
-  "sources": []
+  "sources": [],
+  "image": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Camel_in_Gobi_Desert_01.jpg/960px-Camel_in_Gobi_Desert_01.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Camel_in_Gobi_Desert_01.jpg",
+    "credit": "Bernard Gagnon / CC0"
+  }
 }
