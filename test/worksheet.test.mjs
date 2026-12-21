@@ -98,3 +98,12 @@ test('수준을 바꾼 아이: 그 학년 단계 목록에 없는 단계면 첫 
   assert.deepEqual([g1.level, g1.streak, g1.history.length], ['split10', 0, 1]);
   assert.equal(worksheetOf(rec, 'grade3'), rec.worksheet);
 });
+import { markRedo } from '../site/js/logic/stamps.js';
+import { sheetDayDone } from '../site/js/logic/worksheet.js';
+test('그날 학습지 끝: 장 수가 아니라 할 일 기록으로 (장수 낮춤·다시 하기)', () => {
+  const lowered = { days: {}, worksheet: { level: 'add0', streak: 0, perDay: 1, history: [], daily: { '2026-12-22': 1 } } };
+  assert.equal(sheetDayDone(lowered, '2026-12-22', 'muldiv'), false);
+  let rec = recordSheet({ days: {}, worksheet: { level: 'add0', streak: 0, perDay: 1, history: [], daily: {} } }, 'grade3', '2026-12-22', 'muldiv', { correct: 10, total: 10, ms: 1 }, 'x');
+  assert.equal(sheetDayDone(rec, '2026-12-22', 'muldiv'), true);
+  assert.equal(sheetDayDone(markRedo(rec, '2026-12-22', 'muldiv'), '2026-12-22', 'muldiv'), false);
+});

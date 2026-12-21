@@ -36,3 +36,7 @@ test('가르기·10 만들기는 일의 자리 한 칸, 1학년 판은 크게', 
   assert.match(coinBoard({ op: '+', a: 9, b: 4, answer: 13 }, 'full'), /class="coin-board big"/);
   assert.doesNotMatch(coinBoard({ op: '+', a: 247, b: 135, answer: 382 }, 'full'), /coin-board big/);
 });
+test('3학년 곱셈·나눗셈 판은 크게 하지 않는다 (나눗셈 판이 화면을 넘지 않게)', () => {
+  assert.doesNotMatch(coinBoard({ op: '÷', a: 42, b: 7, answer: { q: 6, r: 0 } }, 'full'), /coin-board big/);
+  assert.doesNotMatch(coinBoard({ op: '×', a: 23, b: 3, answer: 69 }, 'full'), /coin-board big/);
+});

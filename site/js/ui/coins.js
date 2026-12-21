@@ -66,5 +66,5 @@ export function coinBoard(it, show) {
       : coins(1, it.a).join('') + (show === 'full' ? '<span class="empty"></span>'.repeat(10 - it.a) : ''))));
   }
   const head = places.map(([, v, name, color]) => `<th scope="col" style="background:${color}">${name}<small>${v}원</small></th>`).join('');
-  return `<table class="coin-board${small ? ' big' : ''}"><tr><th></th>${head}</tr>${rows.join('')}</table>`;
+  return `<table class="coin-board${small && it.op !== '×' && it.op !== '÷' ? ' big' : ''}"><tr><th></th>${head}</tr>${rows.join('')}</table>`;
 }

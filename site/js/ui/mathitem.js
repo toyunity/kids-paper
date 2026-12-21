@@ -16,16 +16,21 @@ export const mathRowText = (it, v) => {
   return `${it.a}${OP[it.op]}${it.b}=${v ?? ''}`;
 };
 
+// 답 칸: 세로셈은 답의 자릿수, 가로식은 두 칸 이상, 나눗셈은 몫·나머지 자릿수(나머지 칸은 나머지가 있을 때만)
+export const answerFields = it => (it.op === '÷'
+  ? [{ len: String(it.answer.q).length, ans: it.answer.q }, ...(it.answer.r ? [{ len: String(it.answer.r).length, ans: it.answer.r }] : [])]
+  : [{ len: it.layout === 'vertical' ? String(it.answer).length : Math.max(2, String(it.answer).length), ans: it.answer, rtl: it.layout === 'vertical' }]
+).map(f => ({ ...f, value: '' }));
+
+export const hintNote = (it, mode) => (mode === 'hint' ? (coinable(it) ? '동전을 보고 다시 해 봐요' : '식을 천천히 다시 살펴봐요')
+  : mode === 'reveal' ? '흐린 숫자를 따라 넣어 봐요' : '');
+
 export function renderMathItem(box, it, { mode, given, answer }) {
   const vertical = it.layout === 'vertical';
-  const len = s => String(s).length;
-  const fields = it.op === '÷'
-    ? [{ len: 2, ans: it.answer.q }, ...(it.answer.r ? [{ len: 1, ans: it.answer.r }] : [])]
-    : [{ len: vertical ? len(it.answer) : Math.max(2, len(it.answer)), ans: it.answer, rtl: vertical }];
-  fields.forEach(f => { f.value = ''; });
+  const fields = answerFields(it);
   let active = 0;
   const show = mode === 'solve' ? it.show : coinable(it) ? 'full' : 'none';
-  const note = mode === 'hint' ? '동전을 보고 다시 해 봐요' : mode === 'reveal' ? '흐린 숫자를 따라 넣어 봐요' : '';
+  const note = hintNote(it, mode);
 
   const slots = (f, idx) => {
     const g = mode === 'reveal' ? (f.rtl ? String(f.ans).padStart(f.len) : String(f.ans).padEnd(f.len)) : '';
@@ -55,7 +60,8 @@ export function renderMathItem(box, it, { mode, given, answer }) {
       const k = e.target.closest('[data-k]')?.dataset.k, f = fields[active];
       if (!k) return;
       if (k === 'ok') {
-        if (fields.some(x => x.value === '')) return;
+        const empty = fields.findIndex(x => x.value === '');
+        if (empty >= 0) { active = empty; return draw(); }   // 빈 칸으로 데려간다
         const val = x => (x.rtl ? [...x.value].reverse().join('') : x.value);
         return answer(it.op === '÷' ? { q: val(fields[0]), r: fields[1] ? val(fields[1]) : '' } : val(fields[0]));
       }

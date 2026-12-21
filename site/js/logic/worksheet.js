@@ -121,6 +121,8 @@ export function setWorksheet(ws, { level, perDay } = {}) {
 }
 
 export const sheetsDone = (kidRec, date) => kidRec.worksheet?.daily?.[date] ?? 0;
+// 그날 학습지가 끝났는지는 할 일 기록으로 본다(부모가 장수를 낮추거나 '다시 해 볼까?'를 누른 날은 한 장 더 풀어야 끝)
+export const sheetDayDone = (kidRec, date, taskId) => !!kidRec.days?.[date]?.tasks?.[taskId]?.done;
 
 // 한 장을 마칠 때마다 저장한다(중간에 나가도 끝낸 장은 남는다). 그날 장수를 채우면 할 일 끝.
 export function recordSheet(kidRec, kidLevel, date, taskId, result, at) {
