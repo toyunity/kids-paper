@@ -1,12 +1,12 @@
-// 토요일 복습: 그 주 월~금 신문의 퀴즈와 그 주에 틀린 교과 문제를 다시 푼다. 만점이면 보너스 도장 후보.
+// 토요일 복습: 그 주 월~금 신문의 퀴즈와 그 주에 틀린 교과 문제를 학습지 틀(그림 학습지 스펙 8.2)로 다시 푼다. 만점이면 보너스 도장 후보.
+// 고치기 두 번째에 신문 문제는 근거 문장, 교과 문제는 풀이를 보여 준다(ui/picitem.js).
 import { reviewItems } from '../logic/extras.js';
 import { reviewStudyItems } from '../logic/study.js';
 import { issueFor, loadIndex, getJson } from '../logic/content.js';
 import { addDays } from '../logic/dates.js';
-import { mountQuiz } from '../ui/quiz.js';
-import { wireSay } from '../ui/media.js';
+import { mountSheet } from '../ui/sheet.js';
+import { renderPicItem, picIsRight, picRowText } from '../ui/picitem.js';
 import { complete } from '../ui/complete.js';
-import { esc } from '../ui/dom.js';
 
 export async function render(el, ctx) {
   const date = ctx.params.date, wrap = document.createElement('div');
@@ -27,20 +27,17 @@ export async function render(el, ctx) {
   if (!wrap.isConnected) return;
   if (!items.length) return void (page.innerHTML = '<p>이번 주에는 복습할 문제가 없어요.</p>');
 
-  page.innerHTML = `<section class="sheet quiz"><h2>이번 주 신문, 기억나요?</h2></section><p class="fb" id="msg" aria-live="polite"></p>`;
-  mountQuiz(page.querySelector('.quiz'), items, {
-    onWrong: (q, i, qi) => {
-      qi.querySelector(`[data-v="${q.type === 'ox' ? (q.answer ? 1 : 0) : q.answer}"]`)?.classList.add('right');
-      const hint = qi.querySelector('.hint-box');
-      hint.hidden = false;
-      hint.innerHTML = q.evidence ? `<span>근거 문장: <mark>${esc(q.evidence)}</mark></span>` : `<span>풀이: ${esc(q.explain)}</span>`;
-    },
-    onGraded: async ({ correct, total }) => {
-      const perfect = correct === total;
-      const ok = await complete(ctx, date, 'review', { correct, total, perfect });
-      page.querySelector('#msg').textContent = !ok ? '저장하지 못했어요. 부모님께 알려 주세요.'
-        : perfect ? '만점! 부모님께 보너스 도장을 받을 수 있어요.' : '잘했어요! 틀린 문제는 근거 문장이나 풀이를 다시 읽어 봐요.';
-    },
-  });
-  wireSay(wrap);
+  let markSaved;   // 100 도장 때 바로 저장, [다음 ▶]은 저장이 끝난 뒤 끝 문구로
+  const saved = new Promise(r => { markSaved = r; });
+  const result = await mountSheet(el, { items, head: '이번 주 복습',
+    render: (box, q, c) => renderPicItem(box, q, { ...c, readAll: ctx.kid.level === 'grade1' }), isRight: picIsRight, rowText: picRowText,
+    onExit: () => ctx.go('#/'),
+    onNext: () => saved.then(ok => {
+      page.innerHTML = `<p class="fb">${!ok ? '저장하지 못했어요. 부모님께 알려 주세요.'
+        : result.correct === result.total ? '만점! 부모님께 보너스 도장을 받을 수 있어요.' : '잘했어요! 틀린 문제는 근거 문장이나 풀이를 다시 읽어 봐요.'}</p><button type="button" class="primary" id="back">홈으로</button>`;
+      page.querySelector('#back').onclick = () => ctx.go('#/');
+      el.replaceChildren(wrap);
+    }) });
+  const { correct, total } = result;
+  markSaved(complete(ctx, date, 'review', { correct, total, perfect: correct === total }));
 }

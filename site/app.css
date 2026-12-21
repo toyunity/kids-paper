@@ -429,7 +429,7 @@ a.tile:focus-visible { outline: 3px solid var(--news); outline-offset: 3px; }
 .ws-top { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding: 14px 20px; border-bottom: 2px solid var(--rule); }
 .ws-top h1 { font-size: 28px; margin: 0; flex: 1; }
 .ws-head { margin-left: auto; font: 20px var(--display); color: var(--muted); }
-.ws-strip { display: flex; gap: 6px; flex: 1; justify-content: center; }
+.ws-strip { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; justify-content: center; }   /* 복습은 20문제가 넘어 줄을 넘김 */
 .ws-strip button { width: 56px; height: 56px; min-height: 0; padding: 0; border-radius: 50%; font: 20px var(--display); border: 2px solid var(--rule); background: var(--paper); color: var(--muted); }
 .ws-strip button.done { background: var(--ink); border-color: var(--ink); color: #fff; }
 .ws-strip button.now { background: var(--marker); border-color: var(--ink); color: var(--ink); }
