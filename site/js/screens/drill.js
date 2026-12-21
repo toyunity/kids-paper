@@ -1,11 +1,11 @@
-// 연산 화면: times(구구단 3분), muldiv(3학년 연산: 덧셈·뺄셈 10 또는 곱셈 10 + 나눗셈 5, 세로셈), calc(1학년·유아 셈하기)
-import { makeRng, pickTimesFact, recordTimes, isMastered, sessionPlan, updateLevels, lockStage } from '../logic/drills.js';
+// 연산 화면: times(구구단 3분), calc(유아 셈하기). 3학년 muldiv와 1학년 calc는 학습지(screens/worksheet.js)로 보낸다.
+import { makeRng, pickTimesFact, recordTimes, isMastered, sessionPlan, updateLevels } from '../logic/drills.js';
 import { doneTask } from '../logic/stamps.js';
 import { todayStr } from '../logic/dates.js';
 import { esc } from '../ui/dom.js';
 import { enqueueDay } from '../sync.js';
 
-const TITLE = { times: '구구단', muldiv: '연산', calc: '셈하기' };
+const TITLE = { times: '구구단', calc: '셈하기' };
 const TIMES_MS = 3 * 60 * 1000;
 const SHAPE_SVG = {
   동그라미: '<circle cx="60" cy="60" r="48"/>',
@@ -15,6 +15,7 @@ const SHAPE_SVG = {
 
 export function render(el, ctx) {
   const kind = ctx.params.kind;
+  if (ctx.kid && (kind === 'muldiv' || (kind === 'calc' && ctx.kid.level === 'grade1'))) return ctx.go(`#/worksheet/${ctx.params.date ?? todayStr()}`);
   if (!TITLE[kind] || !ctx.kid) return ctx.go('#/');
   const kid = ctx.kid, rec = ctx.state.records[kid.id];
   const rng = makeRng(Date.now() % 2147483647);
@@ -31,21 +32,18 @@ export function render(el, ctx) {
 
   let stats = rec.drills.times?.stats ?? {};
   const plan = kind === 'times' ? null : sessionPlan(kid.level, rec.drills, rng);
-  let i = 0, correct = 0, total = 0, mulOk = 0, divOk = 0, busy = false, finished = false;
+  let i = 0, correct = 0, total = 0, busy = false, finished = false;
   let cur, fields, active, t0;
   const deadline = Date.now() + TIMES_MS;
 
-  // 입력 칸: rtl은 오른쪽(일의 자리)부터 채운다(세로셈)
-  const field = (len, rtl = false) => ({ len, rtl, value: '' });
+  const field = len => ({ len, value: '' });
 
   function next() {
     if (!alive()) return;
     if (kind === 'times' ? Date.now() >= deadline : i >= plan.length) return finish();
     cur = kind === 'times' ? { kind: 'times', ...pickTimesFact(stats, rng) } : plan[i];
     if (kind !== 'times') $('#meta').textContent = `${i + 1} / ${plan.length}`;
-    fields = cur.kind === 'mul' || cur.kind === 'addsub' ? [field(String(cur.answer).length, true)]
-      : cur.kind === 'div' ? (rec.drills.div?.level === 'd2r' ? [field(2), field(1)] : [field(2)])
-      : cur.choices ? [] : [field(cur.kind === 'times' ? 2 : 3)];
+    fields = cur.choices ? [] : [field(cur.kind === 'times' ? 2 : 3)];
     active = 0; t0 = Date.now();
     $('#fb').textContent = ''; $('#fb').className = 'fb';
     $('#pad').hidden = !fields.length;
@@ -54,18 +52,13 @@ export function render(el, ctx) {
 
   const box = (f, idx) => {
     const n = f.len, cells = [];
-    for (let j = 0; j < n; j++) cells.push(f.rtl ? f.value[n - 1 - j] ?? '' : f.value[j] ?? '');
+    for (let j = 0; j < n; j++) cells.push(f.value[j] ?? '');
     return `<button class="slots ${idx === active ? 'on' : ''}" data-f="${idx}" aria-label="답 칸">${cells.map(c => `<span>${c}</span>`).join('')}</button>`;
   };
-  const digits = n => String(n).split('').map(d => `<span>${d}</span>`).join('');
 
   function draw() {
     const q = $('#q'), p = cur;
     if (p.kind === 'times') q.innerHTML = `<div class="big">${p.a} × ${p.b} = ${box(fields[0], 0)}</div>`;
-    else if (p.kind === 'mul' || p.kind === 'addsub') q.innerHTML = `<div class="vert">
-        <div class="vrow">${digits(p.a)}</div><div class="vrow"><span class="op">${{ mul: '×', '+': '+', '-': '−' }[p.op ?? p.kind]}</span>${digits(p.b)}</div>
-        <div class="vline"></div><div class="vrow">${box(fields[0], 0)}</div></div>`;
-    else if (p.kind === 'div') q.innerHTML = `<div class="big">${p.a} ÷ ${p.b} = ${box(fields[0], 0)}${fields[1] ? ` <span class="small">나머지</span> ${box(fields[1], 1)}` : ''}</div>`;
     else q.innerHTML = `<p class="prompt">${esc(p.prompt)}</p>${visual(p)}${p.choices
       ? `<div class="choices">${p.choices.map((c, k) => `<button data-c="${k}">${esc(c)}</button>`).join('')}</div>`
       : `<div class="big">${box(fields[0], 0)}</div>`}`;
@@ -93,15 +86,12 @@ export function render(el, ctx) {
 
   function check(choice) {
     const p = cur, num = s => (s === '' ? NaN : Number(s));
-    if (p.kind === 'mul' || p.kind === 'addsub') return fields[0].value.split('').reverse().join('') === String(p.answer);
-    if (p.kind === 'div') return num(fields[0].value) === p.answer.q && (!fields[1] || num(fields[1].value) === p.answer.r);
     if (p.choices) return typeof p.choices[0] === 'number' ? p.choices[choice] === p.answer : choice === p.answer;
     return num(fields[0].value) === (p.kind === 'times' ? p.a * p.b : p.answer);
   }
   function answerText() {
     const p = cur;
     if (p.kind === 'times') return p.a * p.b;
-    if (p.kind === 'div') return p.answer.r ? `${p.answer.q}, 나머지 ${p.answer.r}` : p.answer.q;
     if (p.choices && typeof p.choices[0] !== 'number') return p.choices[p.answer];
     return p.answer;
   }
@@ -112,8 +102,6 @@ export function render(el, ctx) {
     busy = true;
     const ok = check(choice);
     total++; if (ok) correct++;
-    if (ok && cur.kind === 'mul') mulOk++;
-    if (ok && cur.kind === 'div') divOk++;
     if (cur.kind === 'times') stats = recordTimes(stats, cur.key, ok, Date.now() - t0);
     const fb = $('#fb');
     fb.textContent = ok ? '맞았어요!' : `정답은 ${answerText()}`;
@@ -126,9 +114,7 @@ export function render(el, ctx) {
     finished = true;
     let drills = rec.drills;
     if (kind === 'times') drills = { ...drills, times: { ...drills.times, stats } };
-    else if (kind === 'muldiv') drills = updateLevels(drills, plan[0].kind === 'addsub' ? { addsub: correct / total } : { mul: mulOk / 10, div: divOk / 5 });
     else drills = updateLevels(drills, { calc: correct / Math.max(1, total) });
-    if (kid.level === 'grade3') drills = lockStage(drills);   // 섞기 통과 + 별 8개가 된 순간을 남긴다 (구구단 쪽에서 별을 채워도)
     const kidRec = doneTask({ ...rec, drills }, ctx.params.date ?? todayStr(), kind, { correct, total }, new Date().toISOString());
     const date = ctx.params.date ?? todayStr();
     await ctx.save(enqueueDay({ ...ctx.state, records: { ...ctx.state.records, [kid.id]: kidRec } }, kid.id, date));

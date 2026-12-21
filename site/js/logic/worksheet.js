@@ -93,7 +93,8 @@ export function mathAnswerOk(item, value) {
 
 const OLD = { carry1: 'addC1', carry2: 'addC2', borrow1: 'subB1', borrow2: 'subB2', zero: 'subZero', mix: 'mixAS' };
 export function worksheetOf(kidRec, kidLevel) {
-  if (kidRec?.worksheet) return kidRec.worksheet;
+  const list = kidLevel === 'grade1' ? G1_LEVELS : G3_LEVELS, ws = kidRec?.worksheet;
+  if (ws) return list.includes(ws.level) ? ws : { ...ws, level: list[0], streak: 0 };   // 부모가 수준(학년)을 바꾼 아이
   const d = kidRec?.drills ?? {};
   const level = kidLevel === 'grade1' ? G1_LEVELS[0] : d.stage === 'muldiv' ? 'muldiv' : OLD[d.addsub?.level] ?? G3_LEVELS[0];
   return { level, streak: 0, perDay: 2, history: [], daily: {}, mul: { level: d.mul?.level ?? MUL_LEVELS[0] }, div: { level: d.div?.level ?? DIV_LEVELS[0] } };

@@ -92,3 +92,9 @@ test('곱셈·나눗셈 장: 나눗셈 3문제도 그림이 줄어든다', () =>
   assert.deepEqual(s.slice(7).map(x => x.show), ['full', 'coins', 'none']);
   assert.deepEqual(s.slice(0, 7).map(x => x.show), ['full', 'full', 'full', 'coins', 'coins', 'none', 'none']);
 });
+test('수준을 바꾼 아이: 그 학년 단계 목록에 없는 단계면 첫 단계로', () => {
+  const rec = { worksheet: { level: 'subB1', streak: 2, perDay: 2, history: [{ level: 'subB1' }], daily: {} } };
+  const g1 = worksheetOf(rec, 'grade1');
+  assert.deepEqual([g1.level, g1.streak, g1.history.length], ['split10', 0, 1]);
+  assert.equal(worksheetOf(rec, 'grade3'), rec.worksheet);
+});

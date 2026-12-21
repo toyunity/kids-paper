@@ -8,7 +8,8 @@ import { applyStamp, markRedo, weekComplete, addBonus, dayComplete, stampCount }
 import { issueFor, loadIndex, loadIssue, levelView, getJson } from '../logic/content.js';
 import { todayStr, weekday, addDays } from '../logic/dates.js';
 import { exportBackup, importBackup } from '../logic/backup.js';
-import { ADDSUB_LEVELS, ADDSUB_LABEL, drillChoice, setDrillStage, isMastered } from '../logic/drills.js';
+import { isMastered } from '../logic/drills.js';
+import { G3_LEVELS, G1_LEVELS, LEVEL_NAME, worksheetOf, setWorksheet } from '../logic/worksheet.js';
 import { getMedia } from '../store.js';
 import { flushNow, enqueueState, enqueueDay, restoreFromDrive } from '../sync.js';
 import { resetPenSeen } from '../ui/pad.js';
@@ -19,7 +20,8 @@ import { TITLE } from '../ui/activities.js';
 const DAY = ['일', '월', '화', '수', '목', '금', '토'];
 const WEEK = [1, 2, 3, 4, 5, 6, 0];
 const TABS = [['day', '하루 확인'], ['rewards', '리워드'], ['kids', '아이 설정'], ['books', '책'], ['next', '다음 주 신문'], ['device', '기기·백업']];
-const TASK_NAME = { paper: '신문', study: '교과 문제', lesson: '수학 수업', trace: '따라 쓰기', times: '구구단', muldiv: '연산', calc: '셈하기', review: '복습 퀴즈' };
+const clock = ms => `${Math.floor(ms / 60000)}:${String(Math.floor(ms / 1000) % 60).padStart(2, '0')}`;   // 학습지 걸린 시간
+const TASK_NAME = { paper: '신문', study: '교과 문제', lesson: '수학 수업', trace: '따라 쓰기', times: '구구단', muldiv: '학습지(연산)', calc: '셈하기', review: '복습 퀴즈' };
 const OLD_NAME = { recorder: '리코더', reading: '책 읽기' };   // 없앤 할 일: 지난 기록에만 보인다
 const INPUTS = [['pen', '펜'], ['keyboard', '글자'], ['voice', '말']];
 const FACE = { fun: '😊 재미있었어요', wow: '😮 신기했어요', meh: '😐 그저 그랬어요' };
@@ -116,7 +118,7 @@ async function dayTab(box, ctx, redraw) {
     if (!r?.done) return { text: day.redo.includes(t) ? '다시 하는 중' : '아직 안 했어요', more: '' };
     if (t === 'paper') return { text: `퀴즈 ${d.quiz?.correct}/${d.quiz?.total}`, more: (issue?.activities ?? []).map((a, i) => `<div class="ans"><span class="small">${esc(a.prompt ?? a.q ?? TITLE[a.type] ?? a.type)}</span>${actAnswer(a, d.answers?.[i])}</div>`).join('') + (d.read ? `<div class="ans"><span class="small">소리 내서 읽기</span>${answerHtml(d.read)}</div>` : '') };
     if (t === 'trace') return { text: '', more: answerHtml(d.answers) };
-    if (['times', 'muldiv', 'calc'].includes(t)) return { text: `${d.correct}/${d.total}개 맞힘`, more: '' };
+    if (['times', 'muldiv', 'calc'].includes(t)) return { text: `${d.correct}/${d.total}개 맞힘`, more: (d.sheets ?? []).map((h, i) => `<div class="ans"><span class="small">학습지 ${i + 1}장 · ${esc(LEVEL_NAME[h.level] ?? h.level)}</span>처음 ${h.correct}/${h.total} · ${clock(h.ms)} · ${h.pass ? '통과' : '다시'}</div>`).join('') };
     if (isStudy(t)) return { text: `${d.correct}/${d.total}개 맞힘`, more: (d.wrong ?? []).map(q => `<div class="ans"><span class="small">${esc(q.subject)} · 틀린 문제</span>${esc(q.q)}<span>정답: ${esc(answerText(q))}</span><span class="small">풀이: ${esc(q.explain)}</span></div>`).join('') };
     if (t === 'lesson') return { text: `${esc(d.title)} · 혼자 풀기 ${d.practice?.correct}/${d.practice?.total} · 확인 ${d.check?.correct}/${d.check?.total} · ${d.passed ? '통과' : '한 번 더'}`, more:
       (d.wrong ?? []).map(wrongView).map(w => `<div class="ans"><span class="small">${w.where} · 틀린 문제</span>${esc(w.q)}<span>아이 답: ${esc(w.given) || '없음'} → 정답: ${esc(w.answer)}</span><span class="small">풀이: ${esc(w.explain)}</span></div>`).join('')
@@ -195,14 +197,18 @@ function rewardsTab(box, ctx) {
 async function kidsTab(box, ctx, redraw) {
   const kid = ctx.state.kids.find(k => k.id === view.kidId);
   const radios = (name, list, cur) => `<div class="choice">${list.map(([v, l]) => `<input type="radio" name="${name}" id="${name}-${v}" value="${v}" ${v === cur ? 'checked' : ''}><label for="${name}-${v}">${l}</label>`).join('')}</div>`;
-  // 3학년 연산 단계 (스펙 6.5): 구몬에서 이미 한 단계를 건너뛸 때 부모가 고른다
+  // 학습지 (그림 학습지 스펙 5.2): 지금 단계·하루 장수·최근 5장. 3학년·1학년만
   const lessonIndex = kid.level === 'grade3' ? await loadLessonIndex() : null;
   if (!box.isConnected) return;
   const drills = ctx.state.records[kid.id]?.drills ?? {};
   const stars = [2, 3, 4, 5, 6, 7, 8, 9].filter(d => isMastered(drills.times?.stats ?? {}, d)).length;
-  const drillHtml = kid.level !== 'grade3' ? '' : `<h3>연산 단계</h3>
-      <label>지금 단계 <select name="drill">${[...ADDSUB_LEVELS.map(l => [l, ADDSUB_LABEL[l]]), ['muldiv', '곱셈·나눗셈']].map(([v, l]) => `<option value="${v}" ${v === drillChoice(drills) ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
-      <p class="small">두 번 연달아 90% 이상 맞히면 다음 단계로 가요. 덧셈·뺄셈 '섞기'를 통과하고 구구단 별 8개를 모으면 곱셈·나눗셈으로 넘어가요. 지금 별 ${stars}개.</p>`;
+  const ws = ['grade3', 'grade1'].includes(kid.level) ? worksheetOf(ctx.state.records[kid.id], kid.level) : null;
+  const drillHtml = !ws ? '' : `<h3>학습지</h3>
+      <div class="row"><label>지금 단계 <select name="wsLevel">${(kid.level === 'grade1' ? G1_LEVELS : G3_LEVELS).map(l => `<option value="${l}" ${l === ws.level ? 'selected' : ''}>${LEVEL_NAME[l]}</option>`).join('')}</select></label>
+        <label>하루 장수 <select name="wsPerDay">${[1, 2, 3].map(n => `<option value="${n}" ${n === ws.perDay ? 'selected' : ''}>${n}장</option>`).join('')}</select></label></div>
+      <p class="small">한 장에서 9개 이상, 목표 시간 안에 3장 연속 풀면 다음 단계로 가요. 지금 연속 ${ws.streak}장.${kid.level === 'grade3' ? ` 구구단 별 ${stars}개.` : ''}</p>
+      ${ws.history.length ? `<div class="table-wrap"><table class="sched"><thead><tr><th>날짜</th><th>단계</th><th>처음 맞은 수</th><th>걸린 시간</th><th>통과</th></tr></thead>
+        <tbody>${ws.history.slice(-5).reverse().map(h => `<tr><td>${esc(h.date)}</td><td>${esc(LEVEL_NAME[h.level] ?? h.level)}</td><td>${h.correct}/${h.total}</td><td>${clock(h.ms)}</td><td>${h.pass ? '○' : '✕'}</td></tr>`).join('')}</tbody></table></div>` : ''}`;
   // 수학 수업 (3학년만): 지금 수업, 목표 진도, 도움 표시, 통과로 표시, 서술형 풀이 쓰기 방식
   const lessonHtml = () => {
     if (kid.level !== 'grade3') return '';
@@ -294,12 +300,12 @@ async function kidsTab(box, ctx, redraw) {
     const val = n => box.querySelector(`[name=${n}]:checked`).value;
     const schedule = Object.fromEntries(WEEK.map(d => [d, Object.keys(TASK_NAME).filter(t => box.querySelector(`[data-t="${t}"][data-d="${d}"]`).checked)]));
     const next = { ...kid, level: val('level'), input: val('input'), schedule };
-    const rec = ctx.state.records[kid.id], pick = box.querySelector('[name=drill]')?.value;
-    const nextDrills = pick ? setDrillStage(rec.drills ?? {}, pick) : rec.drills;   // 같은 단계면 같은 객체: 기록을 지우지 않음
+    const rec = ctx.state.records[kid.id], wl = box.querySelector('[name=wsLevel]')?.value;
+    const nextWs = wl && setWorksheet(worksheetOf(rec, kid.level), { level: wl, perDay: Number(box.querySelector('[name=wsPerDay]').value) });   // 같은 단계면 연속 통과 수를 그대로 둔다
     const mode = box.querySelector('[name=wordMode]')?.value;
     const nextRec = mode && mode !== progressOf(rec).wordMode ? setWordMode(rec, mode) : rec;   // 바뀐 것만
     const st = setKid(ctx, next);
-    const merged = nextDrills === rec.drills && nextRec === rec ? rec : { ...nextRec, drills: nextDrills };
+    const merged = nextWs ? { ...nextRec, worksheet: nextWs } : nextRec;
     await ctx.save(enqueueState(merged === rec ? st : { ...st, records: { ...st.records, [kid.id]: merged } }, kid.id));
     box.querySelector('#msg').textContent = '저장했어요.';
   };
