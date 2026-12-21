@@ -1,12 +1,10 @@
 // 교과 문제: 홈의 과목 칸(?s=국어)이면 그 과목만 풀고 study:<과목>으로, 과목이 없으면(예전 기록·인터넷 없음 한 칸) 그날 전체를 study로 저장한다.
-// 틀리면 풀이를 보여 주고, 1학년은 보기까지 읽어 준다.
+// 학습지 틀(그림 학습지 스펙 5.1)로 한 문제씩 풀고 한 장 채점 → 고쳐서 100점. 기록은 처음 푼 결과, 1학년은 보기까지 읽어 준다.
 import { loadProblems, studyFor } from '../logic/study.js';
-import { mountQuiz } from '../ui/quiz.js';
-import { wireSay } from '../ui/media.js';
+import { mountSheet } from '../ui/sheet.js';
+import { renderPicItem, picIsRight, picRowText } from '../ui/picitem.js';
 import { complete } from '../ui/complete.js';
 import { esc } from '../ui/dom.js';
-
-const sayAll = q => (q.type === 'ox' ? `${q.q} 맞으면 오, 틀리면 엑스를 눌러요.` : `${q.q} ${q.options.map((o, i) => `${i + 1}번, ${o}`).join('. ')}`);
 
 export async function render(el, ctx) {
   const date = ctx.params.date, subj = ctx.params.s, kid = ctx.kid, wrap = document.createElement('div');
@@ -21,27 +19,15 @@ export async function render(el, ctx) {
   const items = studyFor(file, kid.level, date)?.filter(q => !subj || q.subject === subj);
   if (!items?.length) return void (page.innerHTML = `<p>이날은 ${esc(title)}가 없어요.</p>`);
 
-  page.innerHTML = `<section class="sheet quiz"><h2>오늘의 ${esc(title)}</h2></section><p class="fb" id="msg" aria-live="polite"></p><button type="button" class="primary" id="back" hidden>홈으로</button>`;
-  const box = page.querySelector('.quiz');
-  mountQuiz(box, items, {
-    onWrong: (q, i, qi) => {
-      qi.querySelector(`[data-v="${q.type === 'ox' ? (q.answer ? 1 : 0) : q.answer}"]`)?.classList.add('right');
-      const hint = qi.querySelector('.hint-box');
-      hint.hidden = false;
-      hint.innerHTML = `<span>풀이: ${esc(q.explain)}</span>`;
-    },
-    onGraded: async ({ correct, total, wrong }) => {
-      const ok = await complete(ctx, date, subj ? `study:${subj}` : 'study', { correct, total, wrong: wrong.map(i => items[i]) });
-      page.querySelector('#msg').textContent = !ok ? '저장하지 못했어요. 부모님께 알려 주세요.'
-        : correct === total ? '다 맞혔어요!' : '잘했어요! 틀린 문제는 풀이를 읽어 봐요. 토요일 복습에 다시 나와요.';
-      page.querySelector('#back').hidden = false;
-    },
-  });
-  items.forEach((q, i) => {
-    const qi = box.querySelector(`[data-q="${i}"]`);
-    qi.querySelector('p').insertAdjacentHTML('afterbegin', `<span class="subj">${esc(q.subject)}</span> `);
-    if (kid.level === 'grade1') qi.querySelector('[data-say]').dataset.say = sayAll(q);   // 1학년은 보기까지 읽어 준다
-  });
-  page.querySelector('#back').onclick = () => ctx.go('#/');
-  wireSay(wrap);
+  let markSaved;   // 100 도장 때 바로 저장, [다음 ▶]은 저장이 끝난 뒤 끝 문구로
+  const saved = new Promise(r => { markSaved = r; });
+  const finish = (ok, { correct, total }) => {
+    page.innerHTML = `<p class="fb">${!ok ? '저장하지 못했어요. 부모님께 알려 주세요.' : correct === total ? '다 맞혔어요!' : '잘했어요! 틀린 문제는 토요일 복습에 다시 나와요.'}</p><button type="button" class="primary" id="back">홈으로</button>`;
+    page.querySelector('#back').onclick = () => ctx.go('#/');
+    el.replaceChildren(wrap);
+  };
+  const result = await mountSheet(el, { items, head: subj ? `<span class="subj">${esc(subj)}</span>` : esc(title),
+    render: (box, q, c) => renderPicItem(box, q, { ...c, readAll: kid.level === 'grade1' }), isRight: picIsRight, rowText: picRowText,
+    onExit: () => ctx.go('#/'), onNext: () => saved.then(ok => finish(ok, result)) });
+  markSaved(complete(ctx, date, subj ? `study:${subj}` : 'study', { correct: result.correct, total: result.total, wrong: result.wrong.map(i => items[i]) }));
 }

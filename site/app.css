@@ -463,21 +463,22 @@ a.tile:focus-visible { outline: 3px solid var(--news); outline-offset: 3px; }
 .pic-note { margin: 0; padding: 6px 14px; border-radius: 10px; background: var(--marker-soft); font: 20px var(--display); justify-self: start; }
 .pic-item .hint-box { grid-column: auto; }
 .pic-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.pic-opt { display: flex; flex-direction: column; padding: 0; overflow: hidden; border: 3px solid var(--ink); border-radius: 14px; background: #fff; color: var(--ink); }
+.pic-opt { display: flex; flex-direction: column; align-items: stretch; padding: 0; overflow: hidden; border: 3px solid var(--ink); border-radius: 14px; background: #fff; color: var(--ink); }
 .pic-opt img { width: 100%; height: min(26vh, 220px); object-fit: cover; display: block; background: #F3F7FC; }
 .pic-opts.n2 .pic-opt img { height: min(42vh, 340px); }
+.pic-item:has(.hint-box) .pic-opt img { height: min(19vh, 160px); }   /* 풀이가 나오면 사진을 줄여 한 화면에 */
 .pic-opt b { font: 400 22px var(--display); padding: 4px 0; border-top: 2px solid var(--ink); }
 .pic-opt small { font-size: 11px; color: var(--muted); padding-bottom: 4px; }
 .pic-opt[aria-pressed=true], .pic-card[aria-pressed=true] { box-shadow: 0 0 0 5px var(--marker); }
 .pic-item .dim { opacity: .35; }
 .pic-item .right { box-shadow: 0 0 0 5px var(--stamp); }
-.pic-big { margin: 0; max-width: 560px; }
+.pic-big { margin: 0 auto; max-width: 560px; }
+.pic-plain { justify-content: center; }
 .pic-big .thumb-img { aspect-ratio: 4 / 3; max-height: 46vh; }
 .pic-fill { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: center; }
 .fill-line { font: 30px/1.6 var(--display); margin: 0 0 18px; }
 .blank { display: inline-block; min-width: 5em; border-bottom: 4px solid var(--news); text-align: center; color: var(--news); }
 .pic-cards { display: flex; flex-wrap: wrap; gap: 12px; }
 .pic-card { font: 24px var(--display); border: 3px solid var(--ink); border-radius: 14px; padding: 6px 16px; background: #fff; color: var(--ink); box-shadow: 3px 3px 0 var(--ink); min-height: 56px; }
-.things { display: flex; flex-wrap: wrap; gap: 6px; font-size: 44px; max-width: 560px; }
-.pic-plain .opt, .pic-plain .emoji-btn { min-height: 56px; }
-@media (orientation: portrait) { .pic-fill { grid-template-columns: 1fr; } .pic-opt img { height: min(18vh, 200px); } }
+.pic-plain .opt, .pic-plain .emoji-btn { min-height: 64px; min-width: 96px; font-size: 24px; }
+@media (orientation: portrait) { .pic-fill { grid-template-columns: 1fr; } .pic-opt img { height: min(22vh, 260px); } }
