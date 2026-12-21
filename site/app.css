@@ -482,3 +482,9 @@ a.tile:focus-visible { outline: 3px solid var(--news); outline-offset: 3px; }
 .pic-card { font: 24px var(--display); border: 3px solid var(--ink); border-radius: 14px; padding: 6px 16px; background: #fff; color: var(--ink); box-shadow: 3px 3px 0 var(--ink); min-height: 56px; }
 .pic-plain .opt, .pic-plain .emoji-btn { min-height: 64px; min-width: 96px; font-size: 24px; }
 @media (orientation: portrait) { .pic-fill { grid-template-columns: 1fr; } .pic-opt img { height: min(22vh, 260px); } }
+
+/* 지난 신문·문제 */
+.past-link { justify-self: start; }
+.past-list { max-width: 900px; gap: 10px; }
+.past-row { flex-wrap: wrap; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px dashed var(--rule); }
+.past-date { min-width: 150px; font-size: 20px; }

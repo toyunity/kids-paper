@@ -20,11 +20,14 @@ async function bookLink(el, id) {
   el.innerHTML = `<a class="btn primary" href="#/book/${encodeURIComponent(b.library)}">📖 앱에서 읽기: ${esc(b.title)}</a>`;
 }
 
+// 지난 신문·문제에서 연 신문(?view=past)은 읽기만 하고 목록으로 돌아간다
+const backOf = ctx => (ctx.params.view === 'past' ? ['#/past', '목록으로'] : ['#/', '홈으로']);
+
 export async function render(el, ctx) {
   const date = ctx.params.date, wrap = document.createElement('div');
-  wrap.innerHTML = '<header class="topbar"><button id="home">홈으로</button></header><div class="page"><p>신문을 가져오고 있어요…</p></div>';
+  wrap.innerHTML = '<header class="topbar"><button id="home">' + backOf(ctx)[1] + '</button></header><div class="page"><p>신문을 가져오고 있어요…</p></div>';
   el.replaceChildren(wrap);
-  wrap.querySelector('#home').onclick = () => ctx.go('#/');
+  wrap.querySelector('#home').onclick = () => ctx.go(backOf(ctx)[0]);
   let issue;
   try { issue = await loadIssue(date); } catch (e) { console.error(e); issue = undefined; }
   if (!wrap.isConnected) return;
@@ -97,7 +100,8 @@ function renderPaper(wrap, ctx, v, issue, date) {
       </div>
     </section>`;
   const $ = s => wrap.querySelector(s), $$ = s => [...wrap.querySelectorAll(s)];
-  $('#home').onclick = () => ctx.go('#/');
+  $('#home').onclick = () => ctx.go(backOf(ctx)[0]);
+  if (ctx.params.view === 'past') $('#home').textContent = '목록으로';
   if (v.section === '책' && v.book) bookLink($('#book-link'), v.book);
 
   // 앞면·뒷면 넘기기 (한 번 그린 것을 숨겼다 보였다 해서 쓴 내용이 남는다)

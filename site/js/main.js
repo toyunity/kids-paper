@@ -16,6 +16,7 @@ const SCREENS = {
   lesson: () => import('./screens/lesson.js'),
   book: () => import('./screens/book.js'),
   parent: () => import('./screens/parent.js'),
+  past: () => import('./screens/past.js'),
 };
 
 let state, ctx;

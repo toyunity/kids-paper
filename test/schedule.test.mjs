@@ -1,6 +1,6 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
 import { localDateStr, weekday, addDays } from '../site/js/logic/dates.js';
-import { defaultSchedule, tasksFor, openDates, bookPagesFor, dayTasks } from '../site/js/logic/schedule.js';
+import { defaultSchedule, tasksFor, openDates, pastDates, bookPagesFor, dayTasks } from '../site/js/logic/schedule.js';
 import { addKid, emptyState } from '../site/js/logic/state.js';
 
 test('현지 날짜 (Review Focus 1)', () => {
@@ -69,4 +69,12 @@ test('dayTasks: study 한 줄을 그날 과목 할 일로 바꿔 끼움', () => 
   assert.deepEqual(dayTasks(k, '2027-01-11', true, ['study:국어', 'study:과학']), ['paper', 'study:국어', 'study:과학', 'lesson', 'times', 'muldiv']);
   assert.deepEqual(dayTasks(k, '2027-01-11', true, []), ['paper', 'lesson', 'times', 'muldiv']);
   assert.deepEqual(dayTasks(k, '2027-01-11', true), ['paper', 'study', 'lesson', 'times', 'muldiv']);
+});
+
+test('pastDates: 그제부터 4주 전까지 평일, 최근 것부터', () => {
+  const ds = pastDates('2026-12-21');   // 월요일: 어제(일)·오늘은 홈 칸이 맡는다
+  assert.equal(ds[0], '2026-12-18');
+  assert.ok(ds.every(d => d < '2026-12-20' && d >= addDays('2026-12-21', -28) && weekday(d) % 6));
+  assert.deepEqual(ds.slice(0, 6), ['2026-12-18', '2026-12-17', '2026-12-16', '2026-12-15', '2026-12-14', '2026-12-11']);
+  assert.equal(ds.length, 20);   // 4주 × 평일 5일 (11-23 ~ 12-18)
 });

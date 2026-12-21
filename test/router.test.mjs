@@ -16,3 +16,5 @@ test('parseRoute', () => {
   assert.deepEqual(parseRoute('#/recorder'), { name: 'home', params: {} });
   assert.deepEqual(parseRoute('#/paper/2027-01-11?only=trace'), { name: 'paper', params: { date: '2027-01-11', only: 'trace' } });
 });
+
+test('지난 신문·문제 화면', () => assert.deepEqual(parseRoute('#/past'), { name: 'past', params: {} }));

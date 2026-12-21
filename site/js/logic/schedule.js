@@ -18,6 +18,8 @@ export function tasksFor(kid, date) {
 }
 
 export const openDates = today => [addDays(today, -1), today];
+// 지난 신문·문제 칸: 그제부터 4주 전까지 평일, 최근 것부터 (어제·오늘은 홈 칸이 맡는다)
+export const pastDates = today => Array.from({ length: 27 }, (_, i) => addDays(today, -(i + 2))).filter(d => weekday(d) % 6);
 
 export function bookPagesFor(book, date) {
   const { from, to, start, end, weekdays, doneTo = 0 } = book;

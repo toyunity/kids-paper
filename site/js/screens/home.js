@@ -118,6 +118,7 @@ export async function render(el, ctx) {
             ? `<div class="row"><h2>오늘 할 일</h2><span class="small">${counted}개 중 ${counted - left}개 했어요</span></div><div class="tiles">${tiles(today)}</div>`
             : '<h2>오늘은 쉬는 날이에요</h2><p>푹 쉬고 내일 또 만나요.</p>'}
         </section>
+        <a class="btn past-link" href="#/past">📚 지난 신문·문제 다시 보기</a>
       </div>
       <aside class="sheet board">
         <div class="row" style="justify-content:space-between;align-items:flex-end"><h2>도장판</h2><span class="j count">${count}<span>개</span></span></div>
