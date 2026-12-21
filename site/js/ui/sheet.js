@@ -34,9 +34,9 @@ export function mountSheet(el, { items, head = '', render, isRight, rowText, onE
       const show = () => {
         const done = ok.every(Boolean);
         el.innerHTML = `${top('<h1>한 장 다 풀었어요!</h1>')}
-          <p class="small">걸린 시간 ${clock(ms)} · ${first.total}문제 중 ${first.correct}개 맞혔어요</p>
-          <ol class="ws-grade">${items.map((it, i) => `<li class="${ok[i] ? 'o' : 'x'}"><b>${ok[i] ? '○' : '✕'}</b> ${esc(rowText(it, answers[i]))}${ok[i] ? '' : ` <button type="button" data-fix="${i}">고치기</button>`}</li>`).join('')}</ol>
-          ${done ? '<div class="stamp100" aria-label="100점">100</div><button type="button" class="primary" id="ws-next">다음 ▶</button>' : ''}`;
+          <p class="small ws-sum">걸린 시간 ${clock(ms)} · ${first.total}문제 중 ${first.correct}개 맞혔어요</p>
+          <ol class="ws-grade">${items.map((it, i) => `<li class="${ok[i] ? 'o' : 'x'}"><i>${i + 1}</i><b>${ok[i] ? '○' : '✕'}</b> ${esc(rowText(it, answers[i]))}${ok[i] ? '' : ` <button type="button" data-fix="${i}">고치기</button>`}</li>`).join('')}</ol>
+          ${done ? '<div class="ws-done"><div class="stamp100" aria-label="100점">100</div><button type="button" class="primary" id="ws-next">다음 ▶</button></div>' : ''}`;
         el.querySelector('#ws-home').onclick = home;
         el.querySelectorAll('[data-fix]').forEach(b => { b.onclick = () => fix(Number(b.dataset.fix)); });
         if (done) el.querySelector('#ws-next').onclick = () => resolve(result);

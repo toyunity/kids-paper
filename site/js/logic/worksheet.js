@@ -1,6 +1,7 @@
 // 학습지(구몬 대신, 그림 학습지 스펙 5.2·8.1): 잘게 나눈 단계, 한 장 10문제, 3장 연속 통과하면 다음 단계.
 // 기록은 kidRec.worksheet. 예전 연산 기록(kidRec.drills)은 지우지 않고, 처음 한 번 시작 단계를 정하는 데만 쓴다.
 import { mulProblem, divProblem, MUL_LEVELS, DIV_LEVELS } from './drills.js';
+import { doneTask } from './stamps.js';
 import { columnSteps } from '../ui/figs.js';
 import { coinable } from '../ui/coins.js';
 
@@ -66,6 +67,8 @@ export function problemFor(level, rng) {
 }
 
 const SHOW = ['full', 'full', 'full', 'full', 'coins', 'coins', 'coins', 'none', 'none', 'none'];
+// 곱셈·나눗셈 장은 곱셈 7문제와 나눗셈 3문제가 따로 그림을 줄인다(나눗셈도 그림을 보고 시작한다)
+const SHOW_MD = ['full', 'full', 'full', 'coins', 'coins', 'none', 'none', 'full', 'coins', 'none'];
 export function makeSheet(ws, rng) {
   const items = ws.level === 'muldiv'
     ? [...Array.from({ length: 7 }, () => ({ op: '×', ...mulProblem(ws.mul?.level ?? MUL_LEVELS[0], rng) })),
@@ -74,7 +77,7 @@ export function makeSheet(ws, rng) {
   const g3 = G3_LEVELS.includes(ws.level);
   return items.map((it, i) => ({
     ...it,
-    show: coinable(it) ? SHOW[i] : 'none',
+    show: coinable(it) ? (ws.level === 'muldiv' ? SHOW_MD : SHOW)[i] : 'none',
     layout: it.op === '÷' || it.op === 'split' || it.op === 'make10' ? 'row' : g3 || it.a >= 10 ? 'vertical' : 'row',
   }));
 }
@@ -114,4 +117,17 @@ export function setWorksheet(ws, { level, perDay } = {}) {
   if (level != null && level !== ws.level) Object.assign(out, { level, streak: 0 });
   if (perDay != null) out.perDay = Math.min(3, Math.max(1, perDay | 0));
   return out;
+}
+
+export const sheetsDone = (kidRec, date) => kidRec.worksheet?.daily?.[date] ?? 0;
+
+// 한 장을 마칠 때마다 저장한다(중간에 나가도 끝낸 장은 남는다). 그날 장수를 채우면 할 일 끝.
+export function recordSheet(kidRec, kidLevel, date, taskId, result, at) {
+  const ws = afterSheet(worksheetOf(kidRec, kidLevel), result, date);
+  ws.daily = { ...ws.daily, [date]: (ws.daily?.[date] ?? 0) + 1 };
+  const out = { ...kidRec, worksheet: ws };
+  if (ws.daily[date] < ws.perDay) return out;
+  const sheets = ws.history.filter(h => h.date === date);
+  const sum = k => sheets.reduce((n, h) => n + h[k], 0);
+  return doneTask(out, date, taskId, { correct: sum('correct'), total: sum('total'), sheets }, at);
 }

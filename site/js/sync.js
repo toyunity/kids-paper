@@ -25,6 +25,7 @@ function dayJson(state, kid, date) {
     stamps: (rec?.stamps ?? []).filter(s => s.date === date),
     reading: (rec?.reading ?? []).filter(r => r.date === date),
     drills: rec?.drills ?? {},
+    worksheet: rec?.worksheet ?? null,   // 학습지 단계·기록
   });
 }
 

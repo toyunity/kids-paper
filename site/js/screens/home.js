@@ -8,6 +8,7 @@ import { loadLessonIndex, hasLessonOn, currentLesson } from '../logic/lessons.js
 import { splitSentences } from '../ui/media.js';
 import { esc, photoHtml } from '../ui/dom.js';
 import { enqueueDay } from '../sync.js';
+import { worksheetOf, sheetsDone, LEVEL_NAME } from '../logic/worksheet.js';
 
 const DAY = ['일', '월', '화', '수', '목', '금', '토'];
 const OWL = '<svg width="52" height="52" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 15 L13 4 L19 12 Z" fill="#8A5A3C"/><path d="M40 15 L35 4 L29 12 Z" fill="#8A5A3C"/><ellipse cx="24" cy="27" rx="17" ry="18" fill="#8A5A3C"/><ellipse cx="24" cy="33" rx="10" ry="10.5" fill="#F3E2C7"/><circle cx="17" cy="20" r="7" fill="#fff"/><circle cx="31" cy="20" r="7" fill="#fff"/><circle cx="18" cy="21" r="3.3" fill="#1E2B4A"/><circle cx="30" cy="21" r="3.3" fill="#1E2B4A"/><path d="M21.5 26 L26.5 26 L24 30.5 Z" fill="#F08A24"/></svg>';
@@ -16,7 +17,7 @@ const CHECK = '<svg class="tick" width="34" height="34" viewBox="0 0 24 24" fill
 const STAMP = '<svg width="58" height="58" viewBox="0 0 58 58" aria-hidden="true"><circle cx="29" cy="29" r="26.5" fill="none" stroke="#D93A2B" stroke-width="3"/><circle cx="29" cy="29" r="22" fill="none" stroke="#D93A2B" stroke-width="1.2"/><text x="29" y="27" text-anchor="middle" font-family="Jua" font-size="15" fill="#D93A2B">참 잘</text><text x="29" y="41" text-anchor="middle" font-family="Jua" font-size="13" fill="#D93A2B">했어요</text></svg>';
 const TASK = {
   paper: ['📰', '신문', '읽고 활동하기'], study: ['🧠', '교과 문제', '10문제'], lesson: ['📐', '수학 수업', ''], trace: ['✏️', '따라 쓰기', '오늘의 단어'],
-  times: ['✖️', '구구단', '3분 도전'], muldiv: ['🧮', '연산', '세로셈 계산'], calc: ['➕', '셈하기', '10문제'],
+  times: ['✖️', '구구단', '3분 도전'], muldiv: ['📒', '학습지', ''], calc: ['➕', '셈하기', '10문제'],
   review: ['📝', '복습 퀴즈', '이번 주 신문'],
 };
 const SUBJ_ICON = { 국어: '📘', 수학: '🔢', 과학: '🔬', 사회: '🌏' };   // 교과 문제 과목별 칸 (재미 활동 스펙 3.3)
@@ -26,8 +27,11 @@ const syncDot = st => (['bad-code', 'restore-first'].includes(st.sync?.status) ?
 const dotHtml = st => { const [cls, label] = syncDot(st); return `<i class="${cls}" aria-hidden="true"></i><span class="${cls === 'bad' ? '' : 'sr-only'}">${label}</span>`; };
 
 const dateLabel = d => { const [, m, day] = d.split('-').map(Number); return `${m}월 ${day}일 ${DAY[weekday(d)]}요일`; };
-const hrefOf = (t, d, today) => {
+const SHEET = ['📒', '학습지', ''];   // 구몬 대신 학습지: 3학년 muldiv, 1학년 calc 자리 (그림 학습지 스펙 5.2)
+const isSheet = (t, level) => t === 'muldiv' || (t === 'calc' && level === 'grade1');
+const hrefOf = (t, d, today, level) => {
   const q = d === today ? '' : `?date=${d}`;
+  if (isSheet(t, level)) return `#/worksheet/${d}`;
   if (t.startsWith('study:')) return `#/study/${d}?s=${encodeURIComponent(t.slice(6))}`;
   return { paper: `#/paper/${d}`, study: `#/study/${d}`, lesson: `#/lesson/${d}`, trace: `#/paper/${d}?only=trace`, review: `#/review/${d}` }[t] ?? `#/drill/${t}${q}`;
 };
@@ -66,13 +70,14 @@ export async function render(el, ctx) {
         ${done ? `<span class="tsub">부모님 확인 기다려요</span>${CHECK}` : `<button type="button" data-book="${esc(book.id)}" data-date="${d}">다 했어요</button>`}</div>`;
     }
     const subj = t.startsWith('study:') && t.slice(6);
-    const [ico, name, sub] = subj ? [SUBJ_ICON[subj] ?? '🧠', esc(subj), ''] : TASK[t];
+    const [ico, name, sub] = subj ? [SUBJ_ICON[subj] ?? '🧠', esc(subj), ''] : isSheet(t, kid.level) ? SHEET : TASK[t];
     const n = (t === 'study' || subj) && studyFor(probs[mondayOf(d)], kid.level, d)?.filter(q => !subj || q.subject === subj).length;
     const what = t === 'paper' ? issues[d]?.title : t === 'trace' ? issues[d] && `'${issues[d].word.term}' 따라 쓰기`
-      : n ? `${n}문제` : t === 'lesson' ? (done ? rec.days[d].tasks.lesson.data?.title : currentLesson(lessons, rec)?.title) : null;
-    return `<a class="tile ${done ? 'done' : ''}" href="${hrefOf(t, d, today)}"><span class="ico" aria-hidden="true">${ico}</span>
+      : n ? `${n}문제` : isSheet(t, kid.level) ? sheetSub(d) : t === 'lesson' ? (done ? rec.days[d].tasks.lesson.data?.title : currentLesson(lessons, rec)?.title) : null;
+    return `<a class="tile ${done ? 'done' : ''}" href="${hrefOf(t, d, today, kid.level)}"><span class="ico" aria-hidden="true">${ico}</span>
       <span><span class="j tname">${name}</span><span class="tsub">${redo ? '한 번 더 해요' : esc(what ?? sub)}</span></span>${done && !redo ? CHECK : ''}</a>`;
   }
+  function sheetSub(d) { const ws = worksheetOf(rec, kid.level); return `${LEVEL_NAME[ws.level]} · ${sheetsDone(rec, d)}/${ws.perDay}장`; }
   const tiles = d => tasksOf(d).map(t => tile(d, t)).join('');
 
   const todayTasks = tasksOf(today);

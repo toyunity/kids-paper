@@ -30,3 +30,9 @@ test('동전으로 그리기 어려운 문제', () => {
   assert.equal(coinable({ op: '×', a: 23, b: 3, answer: 69 }), true);
   assert.equal(coinable({ op: '÷', a: 84, b: 4, answer: { q: 21, r: 0 } }), true);
 });
+test('가르기·10 만들기는 일의 자리 한 칸, 1학년 판은 크게', () => {
+  const html = coinBoard({ op: 'split', a: 7, b: 3, answer: 4 }, 'full');
+  assert.equal(html.includes('data-place="t"'), false);
+  assert.match(coinBoard({ op: '+', a: 9, b: 4, answer: 13 }, 'full'), /class="coin-board big"/);
+  assert.doesNotMatch(coinBoard({ op: '+', a: 247, b: 135, answer: 382 }, 'full'), /coin-board big/);
+});

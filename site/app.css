@@ -422,22 +422,37 @@ a.tile:focus-visible { outline: 3px solid var(--news); outline-offset: 3px; }
 .coin-board .loop em { position: absolute; top: -20px; left: -4px; font: 13px/1 var(--display); font-style: normal; color: var(--stamp); white-space: nowrap; background: #fff; padding: 2px 4px; border-radius: 6px; }
 .coin-board .out { display: inline-flex; flex-wrap: wrap; position: relative; opacity: .55; }
 .coin-board .out::after { content: ''; position: absolute; inset: 45% -2px auto; border-top: 3px solid var(--stamp); transform: rotate(-12deg); }
+.coin-board.big { zoom: 1.5; }
 .coin-board .empty { display: inline-block; width: 30px; height: 30px; border: 2px dashed var(--muted); border-radius: 50%; }
 
 /* 학습지 틀 (그림 학습지 스펙 5.1, 시안 C) */
-.ws-top { display: flex; align-items: center; gap: 14px; padding: 14px 20px; border-bottom: 2px solid var(--rule); }
+.ws-top { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding: 14px 20px; border-bottom: 2px solid var(--rule); }
 .ws-top h1 { font-size: 28px; margin: 0; flex: 1; }
 .ws-head { margin-left: auto; font: 20px var(--display); color: var(--muted); }
 .ws-strip { display: flex; gap: 6px; flex: 1; justify-content: center; }
-.ws-strip button { width: 44px; height: 44px; min-height: 0; padding: 0; border-radius: 50%; font: 20px var(--display); border: 2px solid var(--rule); background: var(--paper); color: var(--muted); }
+.ws-strip button { width: 56px; height: 56px; min-height: 0; padding: 0; border-radius: 50%; font: 20px var(--display); border: 2px solid var(--rule); background: var(--paper); color: var(--muted); }
 .ws-strip button.done { background: var(--ink); border-color: var(--ink); color: #fff; }
 .ws-strip button.now { background: var(--marker); border-color: var(--ink); color: var(--ink); }
 .ws-clock { display: block; text-align: right; padding: 4px 20px 0; color: var(--muted); }
 .ws-box { padding: 20px 28px; }
-.ws-grade { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; list-style: none; padding: 0 28px; }
-.ws-grade li { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 10px; font: 24px var(--display); }
+.ws-grade { columns: 2; column-gap: 24px; list-style: none; padding: 0 28px; }   /* 1~5 왼쪽, 6~10 오른쪽 */
+.ws-sum { padding: 0 28px; }
+.ws-grade li { display: flex; align-items: center; gap: 10px; padding: 8px 12px; margin-bottom: 8px; border-radius: 10px; font: 24px var(--display); break-inside: avoid; }
+.ws-grade li i { font-style: normal; color: var(--muted); font-size: 18px; width: 26px; }
 .ws-grade li b { color: var(--stamp); font-size: 28px; width: 28px; }
 .ws-grade .x { background: var(--marker-soft); }
 .ws-grade .x b { color: var(--ink); }
-.ws-grade li button { margin-left: auto; min-height: 44px; font-size: 18px; }
+.ws-grade li button { margin-left: auto; min-height: 56px; font-size: 20px; }
+.ws-done { display: grid; justify-items: center; gap: 12px; padding-bottom: 28px; }
 .stamp100 { width: 120px; height: 120px; margin: 16px auto; display: grid; place-items: center; border: 6px solid var(--stamp); border-radius: 50%; color: var(--stamp); font: 48px var(--display); transform: rotate(-12deg); }
+
+/* 학습지 수학 문제 한 칸 (시안 C 왼쪽: 동전 자리판 | 식과 숫자판) */
+.math-item { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+.math-item.solo { grid-template-columns: minmax(0, 460px); justify-content: center; }
+.math-item .coins-side { overflow-x: auto; }
+.math-item .calc-side { display: grid; gap: 16px; }
+.math-item .expr { min-height: 220px; display: grid; place-items: center; }
+.math-item .big { font-size: 52px; }
+.math-item .slots .ghost { color: var(--muted); opacity: .35; }
+.ws-note { margin: 0; padding: 8px 14px; border-radius: 10px; background: var(--marker-soft); font: 22px var(--display); }
+@media (orientation: portrait) { .math-item { grid-template-columns: minmax(0, 1fr); } .ws-strip { order: 3; flex-basis: 100%; } }

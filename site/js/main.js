@@ -8,6 +8,7 @@ const SCREENS = {
   setup: () => import('./screens/setup.js'),
   kids: () => import('./screens/kids.js'),
   drill: () => import('./screens/drill.js'),
+  worksheet: () => import('./screens/worksheet.js'),
   paper: () => import('./screens/paper.js'),
   home: () => import('./screens/home.js'),
   review: () => import('./screens/review.js'),

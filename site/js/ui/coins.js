@@ -22,7 +22,8 @@ export const coinable = it => Math.max(it.a, it.b, big(it)) < 1000 && !(it.op ==
 const coins = (value, n, markFrom = n) => Array.from({ length: n }, (_, k) => coinSvg(value, k >= markFrom));
 
 export function coinBoard(it, show) {
-  const places = PLACE.slice(Math.max(it.a, it.b, big(it)) < 100 ? 1 : 0);   // 1학년(두 자리까지)은 십·일 두 칸
+  const small = Math.max(it.a, it.b, big(it)) < 100;   // 1학년(두 자리까지): 십·일 두 칸, 동전을 크게
+  const places = PLACE.slice(it.op === 'split' || it.op === 'make10' ? 2 : small ? 1 : 0);   // 가르기·10 만들기는 일의 자리만
   const idx = p => 2 - PLACE.findIndex(x => x[0] === p);                       // o 0, t 1, h 2
   const cells = fill => places.map(([p, v, , , bg]) => `<td data-place="${p}" style="background:${bg}">${fill(p, v, idx(p))}</td>`).join('');
   const row = (key, label, fill) => `<tr data-row="${key}"><th class="lab" scope="row">${label}</th>${cells(fill)}</tr>`;
@@ -65,5 +66,5 @@ export function coinBoard(it, show) {
       : coins(1, it.a).join('') + (show === 'full' ? '<span class="empty"></span>'.repeat(10 - it.a) : ''))));
   }
   const head = places.map(([, v, name, color]) => `<th scope="col" style="background:${color}">${name}<small>${v}원</small></th>`).join('');
-  return `<table class="coin-board"><tr><th></th>${head}</tr>${rows.join('')}</table>`;
+  return `<table class="coin-board${small ? ' big' : ''}"><tr><th></th>${head}</tr>${rows.join('')}</table>`;
 }
