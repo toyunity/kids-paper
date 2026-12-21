@@ -442,7 +442,7 @@ a.tile:focus-visible { outline: 3px solid var(--news); outline-offset: 3px; }
 .ws-grade li b { color: var(--stamp); font-size: 28px; width: 28px; }
 .ws-grade .x { background: var(--marker-soft); }
 .ws-grade .x b { color: var(--ink); }
-.ws-grade li button { margin-left: auto; min-height: 56px; font-size: 20px; }
+.ws-grade li button { margin-left: auto; min-height: 56px; font-size: 20px; flex: none; white-space: nowrap; }   /* 교과 문제는 줄 글이 길어 버튼이 눌리지 않게 */
 .ws-done { display: grid; justify-items: center; gap: 12px; padding-bottom: 28px; }
 .stamp100 { width: 120px; height: 120px; margin: 16px auto; display: grid; place-items: center; border: 6px solid var(--stamp); border-radius: 50%; color: var(--stamp); font: 48px var(--display); transform: rotate(-12deg); }
 
