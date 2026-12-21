@@ -26,3 +26,7 @@ test('정답 확인과 채점 줄', () => {
   assert.equal(picIsRight({ type: 'ox', answer: false }, false), true);
   assert.equal(picRowText(photoQ, 1), '물처럼 흐르는 것은? → 수돗물');
 });
+test('1학년 읽어 주기에 빈칸 문장도 넣는다', () => {
+  const fill = { type: 'choice', q: '어울리는 말은?', fill: '펭귄이 ___ 걸어요.', options: ['뒤뚱뒤뚱', '훨훨'], answer: 0, explain: '…' };
+  assert.match(picItemHtml(fill, { mode: 'solve', readAll: true }), /data-say="어울리는 말은\? 펭귄이 빈칸 걸어요\. 1번, 뒤뚱뒤뚱/);
+});

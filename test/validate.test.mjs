@@ -273,3 +273,12 @@ test('그림 80% 아래는 경고만', () => {
   assert.match(problemWarnings(g, PICTURE_FROM).join(), /grade3\.\d{4}-\d{2}-\d{2}: 그림 문제 \d+\/10/);
   assert.deepEqual(problemWarnings(goodP(), PICTURE_FROM), []);
 });
+test('그림 칸: 자리표시 출처와 같이 못 쓰는 칸', () => {
+  const D = addDays(PICTURE_FROM, 1);
+  const one = (lv, i, f) => validateProblems(changeP(g => f(g.levels[lv][D][i])), curP(), PICTURE_FROM).join();
+  assert.match(one('grade3', 0, q => { q.image = { ...IMG, credit: '<지은이> / <라이선스>' }; }), /자리표시/);
+  assert.match(one('grade3', 0, q => { q.fill = '펭귄이 ___ 걸어요.'; q.optionImages = [IMG, IMG]; }), /같이/);
+  assert.match(one('grade3', 0, q => { q.optionImages = [IMG, IMG]; }), /같이/);                    // image와 optionImages
+  assert.match(one('grade1', 5, q => { q.things = { emoji: '🍎', n: 3 }; q.fill = '사과 ___개'; }), /같이/);   // 1학년 수학
+  assert.equal(one('grade1', 5, q => { delete q.image; q.things = { emoji: '🍎', n: 3 }; }), '');
+});

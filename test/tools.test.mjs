@@ -26,5 +26,5 @@ test('설정 링크는 앱의 설정 화면이 읽는 형식', async () => {
 
 test('주간 작업 안내에 그림 문제 규칙이 있다', async () => {
   const md = await readFile(new URL('../tools/weekly-routine.md', import.meta.url), 'utf8');
-  for (const k of ['optionImages', 'fill', 'things', '첫 문제', '80%', 'sleep 2']) assert.ok(md.includes(k), k);
+  for (const k of ['optionImages', 'fill', 'things', '첫 문제', '80%', 'sleep 2', '"explain","check"?']) assert.ok(md.includes(k), k);
 });

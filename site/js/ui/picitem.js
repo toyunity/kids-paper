@@ -5,7 +5,7 @@ import { sayBtn } from './quiz.js';
 import { wireSay } from './media.js';
 
 const key = (q, v) => (q.type === 'ox' ? (v ? '1' : '0') : String(v));
-const sayAll = q => (q.type === 'ox' ? `${q.q} 맞으면 오, 틀리면 엑스를 눌러요.` : `${q.q} ${q.options.map((o, i) => `${i + 1}번, ${o}`).join('. ')}`);
+const sayAll = q => { const q1 = q.fill ? `${q.q} ${q.fill.replace('___', '빈칸')}` : q.q; return q.type === 'ox' ? `${q1} 맞으면 오, 틀리면 엑스를 눌러요.` : `${q1} ${q.options.map((o, i) => `${i + 1}번, ${o}`).join('. ')}`; };
 
 export const picIsRight = (q, v) => v === q.answer;
 export const picRowText = (q, v) => `${q.q.length > 16 ? `${q.q.slice(0, 16)}…` : q.q} → ${q.type === 'ox' ? (v ? 'O' : 'X') : q.options?.[v]}`;

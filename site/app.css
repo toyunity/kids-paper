@@ -470,7 +470,7 @@ a.tile:focus-visible { outline: 3px solid var(--news); outline-offset: 3px; }
 .pic-opt b { font: 400 22px var(--display); padding: 4px 0; border-top: 2px solid var(--ink); }
 .pic-opt small { font-size: 11px; color: var(--muted); padding-bottom: 4px; }
 .pic-opt[aria-pressed=true], .pic-card[aria-pressed=true] { box-shadow: 0 0 0 5px var(--marker); }
-.pic-item .dim { opacity: .35; }
+.pic-item button:disabled, .pic-item .opts button:disabled { opacity: .35; }   /* 고치기: 고른 틀린 답·정답 아닌 보기 (.opts button:disabled보다 세게) */
 .pic-item .right { box-shadow: 0 0 0 5px var(--stamp); }
 .pic-big { margin: 0 auto; max-width: 560px; }
 .pic-plain { justify-content: center; }

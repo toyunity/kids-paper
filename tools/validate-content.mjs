@@ -30,6 +30,7 @@ const banned = (v, at, errs) => { const texts = []; walkText(v, at, texts); for 
 function checkImage(img, at, errs) {
   const host = u => { try { return new URL(u).protocol === 'https:' && new URL(u).host; } catch { return null; } };
   if (host(img?.src) !== 'upload.wikimedia.org' || host(img?.page) !== 'commons.wikimedia.org' || !str(img?.credit)) errs.push(`${at}: src는 upload.wikimedia.org, page는 commons.wikimedia.org, credit이 필요`);
+  else if (/[<>]|지은이|라이선스/.test(img.credit)) errs.push(`${at}.credit: 자리표시 그대로임 — 사진 페이지의 실제 지은이와 라이선스를 써야 함`);
 }
 
 // 계산식: 숫자와 + - × ÷ * / ( ) . 만. 계산이 안 되거나 끝없는 수면 null.
@@ -251,6 +252,7 @@ export function validateProblems(file, curriculum, name) {
           else q.optionImages.forEach((img, j) => checkImage(img, `${qa}.optionImages[${j}]`, errs));
         }
         if (q.fill != null && (q.type !== 'choice' || typeof q.fill !== 'string' || q.fill.split('___').length !== 2)) errs.push(`${qa}.fill: choice 문제에서 빈칸 ___이 꼭 하나`);
+        if ([q.optionImages, q.fill, q.things].filter(v => v != null).length > 1 || (q.image != null && q.optionImages != null)) errs.push(`${qa}: optionImages·fill·things는 하나만 쓰고, image와 optionImages도 같이 못 씀`);
         if (q.things != null && (level !== 'grade1' || q.subject !== '수학' || !str(q.things?.emoji) || !Number.isInteger(q.things?.n) || q.things.n < 1 || q.things.n > 20)) errs.push(`${qa}.things: 1학년 수학에서만, emoji와 n(1~20)`);
         if (q.check != null) {
           const want = evalCheck(q.check), got = q.type === 'choice' ? answerValue(q.options?.[q.answer]) : null;
