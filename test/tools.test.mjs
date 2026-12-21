@@ -26,5 +26,15 @@ test('설정 링크는 앱의 설정 화면이 읽는 형식', async () => {
 
 test('주간 작업 안내에 그림 문제 규칙이 있다', async () => {
   const md = await readFile(new URL('../tools/weekly-routine.md', import.meta.url), 'utf8');
-  for (const k of ['optionImages', 'fill', 'things', '첫 문제', '80%', 'sleep 2', '"explain","check"?']) assert.ok(md.includes(k), k);
+  for (const k of ['optionImages', 'fill', 'things', '첫 문제', '80%', 'sleep 2', '"explain","check"?', 'tools/photo-library.json']) assert.ok(md.includes(k), k);
+});
+
+test('사진 목록: 사람이 확인한 위키미디어 사진만, 무엇이 찍혔는지 이름이 있다', async () => {
+  const { checkImage } = await import('../tools/validate-content.mjs');
+  const { photos } = JSON.parse(await readFile(new URL('../tools/photo-library.json', import.meta.url), 'utf8'));
+  assert.ok(photos.length >= 100);
+  const errs = [];
+  photos.forEach((p, i) => { checkImage(p, `photos[${i}]`, errs); if (!p.file) errs.push(`photos[${i}]: file 없음`); });
+  assert.deepEqual(errs, []);
+  assert.equal(new Set(photos.map(p => p.src)).size, photos.length);
 });

@@ -1,0 +1,1286 @@
+{
+ "note": "사람(과 작업자)이 내려받아 눈으로 확인한 위키미디어 공용 사진. 주간 작업은 여기서 먼저 고른다. file은 공용 파일 이름(무엇이 찍혔는지), ko는 보기 이름으로 쓴 말, used는 쓴 곳.",
+ "photos": [
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Anas_platyrhynchos_male_female_quadrat.jpg/960px-Anas_platyrhynchos_male_female_quadrat.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Anas_platyrhynchos_male_female_quadrat.jpg",
+   "credit": "Richard Bartz / CC BY-SA 2.5",
+   "file": "Anas platyrhynchos male female quadrat",
+   "ko": [
+    "오리",
+    "뒤뚱뒤뚱 - 귀로 듣기"
+   ],
+   "used": [
+    "grade3 국어 k3-1",
+    "grade1 국어 k1-0",
+    "grade1 국어 k1-2"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Homemade_white_marshmallows.jpg/960px-Homemade_white_marshmallows.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Homemade_white_marshmallows.jpg",
+   "credit": "P1898 / CC BY 4.0",
+   "file": "Homemade white marshmallows",
+   "ko": [
+    "말랑말랑 - 손으로 만지기"
+   ],
+   "used": [
+    "grade3 국어 k3-1"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/%EC%84%9C%EC%9A%B8_%EB%8F%84%EC%84%9C%EA%B4%80_%EB%82%B4%EB%B6%80.jpg/960px-%EC%84%9C%EC%9A%B8_%EB%8F%84%EC%84%9C%EA%B4%80_%EB%82%B4%EB%B6%80.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:%EC%84%9C%EC%9A%B8_%EB%8F%84%EC%84%9C%EA%B4%80_%EB%82%B4%EB%B6%80.jpg",
+   "credit": "Jocelyndurrey / CC BY-SA 4.0",
+   "file": "서울 도서관 내부",
+   "ko": [
+    "도서관",
+    "책을 빌리고 읽을 수 있어요."
+   ],
+   "used": [
+    "grade3 국어 k3-1",
+    "grade3 사회 o3-1"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Collapsing_can_2.jpg/960px-Collapsing_can_2.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Collapsing_can_2.jpg",
+   "credit": "Teetee taw / CC BY-SA 4.0",
+   "file": "Collapsing can 2",
+   "ko": [
+    "깡통 찌그러뜨리기"
+   ],
+   "used": [
+    "grade3 과학 s3-1"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Person_pushing_a_stroller_%28Unsplash%29.jpg/960px-Person_pushing_a_stroller_%28Unsplash%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Person_pushing_a_stroller_(Unsplash).jpg",
+   "credit": "david clarke davidclarke / CC0",
+   "file": "Person pushing a stroller (Unsplash)",
+   "ko": [
+    "수레 밀기"
+   ],
+   "used": [
+    "grade3 과학 s3-1"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Pressing_elevator_down_button.jpg/960px-Pressing_elevator_down_button.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Pressing_elevator_down_button.jpg",
+   "credit": "SelenaJKruse / CC BY-SA 4.0",
+   "file": "Pressing elevator down button",
+   "ko": [
+    "버튼 누르기"
+   ],
+   "used": [
+    "grade3 과학 s3-1"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Pulling_the_rope_game_03.jpg/960px-Pulling_the_rope_game_03.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Pulling_the_rope_game_03.jpg",
+   "credit": "Denis kasozi / CC BY 4.0",
+   "file": "Pulling the rope game 03",
+   "ko": [
+    "줄다리기"
+   ],
+   "used": [
+    "grade3 과학 s3-1"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Policemen%2C_pushing_a_car_%284243639889%29.jpg/960px-Policemen%2C_pushing_a_car_%284243639889%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Policemen,_pushing_a_car_(4243639889).jpg",
+   "credit": "Daisuke FUJII / CC BY 2.0",
+   "file": "Policemen, pushing a car (4243639889)",
+   "ko": [
+    "자동차 밀기"
+   ],
+   "used": [
+    "grade3 과학 s3-1"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/YeongcheonTraditionalMarket.jpg/960px-YeongcheonTraditionalMarket.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:YeongcheonTraditionalMarket.jpg",
+   "credit": "MonasteryInwang / CC0",
+   "file": "YeongcheonTraditionalMarket",
+   "ko": [
+    "시장"
+   ],
+   "used": [
+    "grade3 사회 o3-1"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Child_flying_a_kite_on_the_beach_at_sunset.jpg/960px-Child_flying_a_kite_on_the_beach_at_sunset.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Child_flying_a_kite_on_the_beach_at_sunset.jpg",
+   "credit": "M&A / CC BY 4.0",
+   "file": "Child flying a kite on the beach at sunset",
+   "ko": [
+    "바닷가",
+    "연 날리기"
+   ],
+   "used": [
+    "grade3 국어 k3-1",
+    "grade3 국어 k3-2"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Field_of_red_tulips_in_bloom_-_49746213246.jpg/960px-Field_of_red_tulips_in_bloom_-_49746213246.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Field_of_red_tulips_in_bloom_-_49746213246.jpg",
+   "credit": "Alabama Extension / CC0",
+   "file": "Field of red tulips in bloom - 49746213246",
+   "ko": [
+    "꽃밭"
+   ],
+   "used": [
+    "grade3 국어 k3-1",
+    "grade3 국어 k3-2"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/FullMoon2010.jpg/960px-FullMoon2010.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:FullMoon2010.jpg",
+   "credit": "Gregory H. Revera / CC BY-SA 3.0",
+   "file": "FullMoon2010",
+   "ko": [
+    "밤하늘의 달",
+    "달"
+   ],
+   "used": [
+    "grade3 국어 k3-1",
+    "grade1 국어 k1-0",
+    "grade1 국어 k1-2"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Walking_alone_in_the_Rain_with_Umbrella.jpg/960px-Walking_alone_in_the_Rain_with_Umbrella.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Walking_alone_in_the_Rain_with_Umbrella.jpg",
+   "credit": "Vovogov90 / CC0",
+   "file": "Walking alone in the Rain with Umbrella",
+   "ko": [
+    "비 오는 길"
+   ],
+   "used": [
+    "grade3 국어 k3-1",
+    "grade3 국어 k3-2"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Snow-Covered_Patio_Furniture_in_a_Winter_Garden.jpg/960px-Snow-Covered_Patio_Furniture_in_a_Winter_Garden.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Snow-Covered_Patio_Furniture_in_a_Winter_Garden.jpg",
+   "credit": "Spinarak / CC0",
+   "file": "Snow-Covered Patio Furniture in a Winter Garden",
+   "used": [
+    "grade3 국어 k3-1"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Up_and_down.jpg/960px-Up_and_down.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Up_and_down.jpg",
+   "credit": "Roberto Picco from Sacile (PN), Italy / CC BY 2.0",
+   "file": "Up and down",
+   "used": [
+    "grade3 과학 s3-1"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Versuch_Knet-Drittelung.jpg/960px-Versuch_Knet-Drittelung.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Versuch_Knet-Drittelung.jpg",
+   "credit": "Rhetos / CC0",
+   "file": "Versuch Knet-Drittelung",
+   "used": [
+    "grade3 과학 s3-1"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Eunpyeong_Fire_Station_in_Seoul%2C_Korea_20200913_001.jpg/960px-Eunpyeong_Fire_Station_in_Seoul%2C_Korea_20200913_001.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Eunpyeong_Fire_Station_in_Seoul,_Korea_20200913_001.jpg",
+   "credit": "Mobius6 / CC BY-SA 4.0",
+   "file": "Eunpyeong Fire Station in Seoul, Korea 20200913 001",
+   "used": [
+    "grade3 사회 o3-1"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/3/36/%EC%84%9C%EC%9D%BC%EB%AC%B8%ED%99%94%EC%98%88%EC%88%A0%EA%B3%A0%EB%93%B1%ED%95%99%EA%B5%90_%ED%95%99%EA%B5%90%EC%A0%84%EA%B2%BD.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:%EC%84%9C%EC%9D%BC%EB%AC%B8%ED%99%94%EC%98%88%EC%88%A0%EA%B3%A0%EB%93%B1%ED%95%99%EA%B5%90_%ED%95%99%EA%B5%90%EC%A0%84%EA%B2%BD.jpg",
+   "credit": "행복티처 / CC BY 4.0",
+   "file": "서일문화예술고등학교 학교전경",
+   "ko": [
+    "가"
+   ],
+   "used": [
+    "grade3 사회 o3-1"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Seoul_Aerial_Shot_03.jpg/960px-Seoul_Aerial_Shot_03.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Seoul_Aerial_Shot_03.jpg",
+   "credit": "Republic of Korea / CC BY-SA 2.0",
+   "file": "Seoul Aerial Shot 03",
+   "ko": [
+    "나"
+   ],
+   "used": [
+    "grade3 사회 o3-1"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Feuilles_d%27arbre_en_%C3%A9t%C3%A9.JPG/960px-Feuilles_d%27arbre_en_%C3%A9t%C3%A9.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:Feuilles_d%27arbre_en_%C3%A9t%C3%A9.JPG",
+   "credit": "Musicaline / CC BY-SA 4.0",
+   "file": "Feuilles d'arbre en été",
+   "used": [
+    "grade3 국어 k3-1"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Baby_Cat_and_Duke.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Baby_Cat_and_Duke.jpg",
+   "credit": "Absoluteterritori / CC0",
+   "file": "Baby Cat and Duke",
+   "used": [
+    "grade3 국어 k3-1"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Maltipoo_female_dog_running_%2890701%29.jpg/960px-Maltipoo_female_dog_running_%2890701%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Maltipoo_female_dog_running_(90701).jpg",
+   "credit": "Rhododendrites / CC BY-SA 4.0",
+   "file": "Maltipoo female dog running (90701)",
+   "ko": [
+    "멍멍 - 귀로 듣기",
+    "달리는 강아지"
+   ],
+   "used": [
+    "grade3 국어 k3-1",
+    "grade3 국어 k3-2"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Spring_scale._Made_in_USSR.jpg/960px-Spring_scale._Made_in_USSR.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Spring_scale._Made_in_USSR.jpg",
+   "credit": "Bestalex / CC0",
+   "file": "Spring scale. Made in USSR",
+   "used": [
+    "grade3 과학 s3-1"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Mairie_de_Boinville-le-Gaillard_4.jpg/960px-Mairie_de_Boinville-le-Gaillard_4.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Mairie_de_Boinville-le-Gaillard_4.jpg",
+   "credit": "Lionel Allorge / CC BY-SA 3.0",
+   "file": "Mairie de Boinville-le-Gaillard 4",
+   "used": [
+    "grade3 과학 s3-1"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/%EC%82%BC%EC%9D%BC%EA%B3%B5%EC%9B%90_2.jpg/960px-%EC%82%BC%EC%9D%BC%EA%B3%B5%EC%9B%90_2.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:%EC%82%BC%EC%9D%BC%EA%B3%B5%EC%9B%90_2.jpg",
+   "credit": "씽푸미니 / CC BY 4.0",
+   "file": "삼일공원 2",
+   "ko": [
+    "뛰어놀고 쉴 수 있어요."
+   ],
+   "used": [
+    "grade3 사회 o3-1"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Sogong-dong_traffic_2.jpg/960px-Sogong-dong_traffic_2.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Sogong-dong_traffic_2.jpg",
+   "credit": "kallerna / CC BY-SA 4.0",
+   "file": "Sogong-dong traffic 2",
+   "ko": [
+    "가"
+   ],
+   "used": [
+    "grade3 사회 o3-1"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Watermelons.jpg/960px-Watermelons.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Watermelons.jpg",
+   "credit": "Steve Evans / CC BY 2.0",
+   "file": "Watermelons",
+   "ko": [
+    "수박"
+   ],
+   "used": [
+    "grade3 국어 k3-1",
+    "grade1 국어 k1-0",
+    "grade1 국어 k1-2"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Broken_Crayons_%28221013349%29.jpeg/960px-Broken_Crayons_%28221013349%29.jpeg",
+   "page": "https://commons.wikimedia.org/wiki/File:Broken_Crayons_(221013349).jpeg",
+   "credit": "Elissa Capelle Vaughn / CC0",
+   "file": "Broken Crayons (221013349)",
+   "used": [
+    "grade3 국어 k3-1"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Cat_in_the_mirror.jpg/960px-Cat_in_the_mirror.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Cat_in_the_mirror.jpg",
+   "credit": "Albarubescens / CC BY-SA 4.0",
+   "file": "Cat in the mirror",
+   "used": [
+    "grade3 국어 k3-1"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Silhouette_goalkeeper_catching_the_ball_%28Unsplash%29.jpg/960px-Silhouette_goalkeeper_catching_the_ball_%28Unsplash%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Silhouette_goalkeeper_catching_the_ball_(Unsplash).jpg",
+   "credit": "david clarke davidclarke / CC0",
+   "file": "Silhouette goalkeeper catching the ball (Unsplash)",
+   "used": [
+    "grade3 과학 s3-1"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Playground_seesaw.jpg/960px-Playground_seesaw.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Playground_seesaw.jpg",
+   "credit": "Killarnee / CC BY-SA 4.0",
+   "file": "Playground seesaw",
+   "used": [
+    "grade3 과학 s3-1"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/202403_Seoul_Bus_Stop_Seobinggo_Station.jpg/960px-202403_Seoul_Bus_Stop_Seobinggo_Station.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:202403_Seoul_Bus_Stop_Seobinggo_Station.jpg",
+   "credit": "MNXANL / CC BY-SA 4.0",
+   "file": "202403 Seoul Bus Stop Seobinggo Station",
+   "used": [
+    "grade3 사회 o3-1"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Seoul_Mapo_Fire_Station_Gongdeok_Fire_House.jpg/960px-Seoul_Mapo_Fire_Station_Gongdeok_Fire_House.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Seoul_Mapo_Fire_Station_Gongdeok_Fire_House.jpg",
+   "credit": "95016maphack / CC0",
+   "file": "Seoul Mapo Fire Station Gongdeok Fire House",
+   "ko": [
+    "소방서"
+   ],
+   "used": [
+    "grade3 사회 o3-1"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Korea_Post_Jangan-dong_Post_Office.jpg/960px-Korea_Post_Jangan-dong_Post_Office.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Korea_Post_Jangan-dong_Post_Office.jpg",
+   "credit": "Zhou Guanhuai / CC0",
+   "file": "Korea Post Jangan-dong Post Office",
+   "ko": [
+    "우체국"
+   ],
+   "used": [
+    "grade3 사회 o3-1"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/%EC%9D%B8%EC%B2%9C%EA%B4%91%EC%97%AD%EC%8B%9C_%EB%AF%B8%EC%B6%94%ED%99%80%EA%B5%AC_%EC%A3%BC%EC%95%88%EC%84%9C%EB%A1%9C_25_%EB%AF%B8%EC%B6%94%ED%99%80%EA%B5%AC%EB%B3%B4%EA%B1%B4%EC%86%8C.jpg/960px-%EC%9D%B8%EC%B2%9C%EA%B4%91%EC%97%AD%EC%8B%9C_%EB%AF%B8%EC%B6%94%ED%99%80%EA%B5%AC_%EC%A3%BC%EC%95%88%EC%84%9C%EB%A1%9C_25_%EB%AF%B8%EC%B6%94%ED%99%80%EA%B5%AC%EB%B3%B4%EA%B1%B4%EC%86%8C.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:%EC%9D%B8%EC%B2%9C%EA%B4%91%EC%97%AD%EC%8B%9C_%EB%AF%B8%EC%B6%94%ED%99%80%EA%B5%AC_%EC%A3%BC%EC%95%88%EC%84%9C%EB%A1%9C_25_%EB%AF%B8%EC%B6%94%ED%99%80%EA%B5%AC%EB%B3%B4%EA%B1%B4%EC%86%8C.jpg",
+   "credit": "Narubaru7 / CC BY 4.0",
+   "file": "인천광역시 미추홀구 주안서로 25 미추홀구보건소",
+   "ko": [
+    "보건소"
+   ],
+   "used": [
+    "grade3 사회 o3-1"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Footprints_in_the_snow%2C_Munich_2021_01.jpg/960px-Footprints_in_the_snow%2C_Munich_2021_01.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Footprints_in_the_snow,_Munich_2021_01.jpg",
+   "credit": "Kritzolina / CC BY-SA 4.0",
+   "file": "Footprints in the snow, Munich 2021 01",
+   "ko": [
+    "눈 위의 발자국"
+   ],
+   "used": [
+    "grade3 국어 k3-1"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/2023_Elektroniczna_waga_kuchenna.jpg/960px-2023_Elektroniczna_waga_kuchenna.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2023_Elektroniczna_waga_kuchenna.jpg",
+   "credit": "Jacek Halicki / CC BY-SA 4.0",
+   "file": "2023 Elektroniczna waga kuchenna",
+   "used": [
+    "grade3 과학 s3-1"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Bottle_opener_keychain.jpg/960px-Bottle_opener_keychain.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Bottle_opener_keychain.jpg",
+   "credit": "Santeri Viinamäki / CC BY-SA 4.0",
+   "file": "Bottle opener keychain",
+   "used": [
+    "grade3 과학 s3-1"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Seoul_Aerial_Shot_07.jpg/960px-Seoul_Aerial_Shot_07.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Seoul_Aerial_Shot_07.jpg",
+   "credit": "Republic of Korea / CC BY-SA 2.0",
+   "file": "Seoul Aerial Shot 07",
+   "used": [
+    "grade3 사회 o3-1"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/2020-08-17_things_places_in_south_korea_IMG_0786.jpg/960px-2020-08-17_things_places_in_south_korea_IMG_0786.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2020-08-17_things_places_in_south_korea_IMG_0786.jpg",
+   "credit": "Choi Kwang-mo / CC0",
+   "file": "2020-08-17 things places in south korea IMG 0786",
+   "used": [
+    "grade3 사회 o3-1"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Banana-Single.jpg/960px-Banana-Single.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Banana-Single.jpg",
+   "credit": "Evan-Amos / CC BY-SA 3.0",
+   "file": "Banana-Single",
+   "ko": [
+    "바나나"
+   ],
+   "used": [
+    "grade1 국어 k1-0",
+    "grade1 수학 m1-1",
+    "grade1 국어 k1-2"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/2010-kodiak-bear-1.jpg/960px-2010-kodiak-bear-1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2010-kodiak-bear-1.jpg",
+   "credit": "Yathin S Krishnappa / CC BY-SA 3.0",
+   "file": "2010-kodiak-bear-1",
+   "ko": [
+    "곰"
+   ],
+   "used": [
+    "grade1 국어 k1-0",
+    "grade1 국어 k1-2"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Monarch_In_May.jpg/960px-Monarch_In_May.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Monarch_In_May.jpg",
+   "credit": "Kenneth Dwain Harrelson / CC BY-SA 3.0",
+   "file": "Monarch In May",
+   "ko": [
+    "나비"
+   ],
+   "used": [
+    "grade1 국어 k1-0",
+    "grade1 국어 k1-2"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Books_HD_%288314929977%29.jpg/960px-Books_HD_%288314929977%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Books_HD_(8314929977).jpg",
+   "credit": "Abhi Sharma from India / CC BY 2.0",
+   "file": "Books HD (8314929977)",
+   "ko": [
+    "책"
+   ],
+   "used": [
+    "grade1 국어 k1-0",
+    "grade1 국어 k1-2"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Kyoho-grape.jpg/960px-Kyoho-grape.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Kyoho-grape.jpg",
+   "credit": "Tomomarusan / CC BY 2.5",
+   "file": "Kyoho-grape",
+   "ko": [
+    "포도"
+   ],
+   "used": [
+    "grade1 국어 k1-0",
+    "grade1 국어 k1-2"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Milk_glass.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Milk_glass.jpg",
+   "credit": "Stefan Kühn / CC BY-SA 3.0",
+   "file": "Milk glass",
+   "ko": [
+    "우유"
+   ],
+   "used": [
+    "grade1 국어 k1-0",
+    "grade1 국어 k1-2"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Elephant_near_ndutu.jpg/960px-Elephant_near_ndutu.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Elephant_near_ndutu.jpg",
+   "credit": "nickandmel2006 / CC BY-SA 2.0",
+   "file": "Elephant near ndutu",
+   "used": [
+    "grade1 국어 k1-0"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Red_door.jpg/960px-Red_door.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Red_door.jpg",
+   "credit": "aimee castenell from atlanta, United States / CC BY-SA 2.0",
+   "file": "Red door",
+   "ko": [
+    "문"
+   ],
+   "used": [
+    "grade1 국어 k1-0",
+    "grade1 국어 k1-2"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Spielw%C3%BCrfel.jpg/960px-Spielw%C3%BCrfel.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Spielw%C3%BCrfel.jpg",
+   "credit": "Schlurcher / CC BY 4.0",
+   "file": "Spielwürfel",
+   "ko": [
+    "주사위"
+   ],
+   "used": [
+    "grade1 국어 k1-0",
+    "grade1 수학 m1-2"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Brown_gift_box_with_red_ribbon_and_bow.jpg/960px-Brown_gift_box_with_red_ribbon_and_bow.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Brown_gift_box_with_red_ribbon_and_bow.jpg",
+   "credit": "Shixart1985 / CC BY 2.0",
+   "file": "Brown gift box with red ribbon and bow",
+   "ko": [
+    "선물 상자"
+   ],
+   "used": [
+    "grade1 국어 k1-0",
+    "grade1 수학 m1-2"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Panthera_tigris_tigris.jpg/960px-Panthera_tigris_tigris.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Panthera_tigris_tigris.jpg",
+   "credit": "Hollingsworth, John and Karen, retouched by Zwoenitzer / Public domain",
+   "file": "Panthera tigris tigris",
+   "ko": [
+    "호랑이"
+   ],
+   "used": [
+    "grade1 국어 k1-0"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Red_Apple.jpg/960px-Red_Apple.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Red_Apple.jpg",
+   "credit": "Abhijit Tembhekar from Mumbai, India / CC BY 2.0",
+   "file": "Red Apple",
+   "ko": [
+    "사과"
+   ],
+   "used": [
+    "grade1 국어 k1-0",
+    "grade1 수학 m1-1",
+    "grade1 국어 k1-2"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Brindle_cat_on_roof_%282020%3B_cropped_2025%29.jpg/960px-Brindle_cat_on_roof_%282020%3B_cropped_2025%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Brindle_cat_on_roof_(2020;_cropped_2025).jpg",
+   "credit": "Shaamunensu / CC0",
+   "file": "Brindle cat on roof (2020; cropped 2025)",
+   "ko": [
+    "고양이"
+   ],
+   "used": [
+    "grade1 국어 k1-0",
+    "grade3 국어 k3-2"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Lion_waiting_in_Namibia.jpg/960px-Lion_waiting_in_Namibia.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Lion_waiting_in_Namibia.jpg",
+   "credit": "Kevin Pluck / CC BY 2.0",
+   "file": "Lion waiting in Namibia",
+   "used": [
+    "grade1 국어 k1-0"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/d/de/Nokota_Horses_cropped.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Nokota_Horses_cropped.jpg",
+   "credit": "François Marchal, Dana boomer / CC BY-SA 3.0",
+   "file": "Nokota Horses cropped",
+   "used": [
+    "grade1 국어 k1-0",
+    "grade1 국어 k1-2"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/b/bc/House.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:House.jpg",
+   "credit": "Ljh3822 / CC BY 3.0",
+   "file": "House",
+   "ko": [
+    "집"
+   ],
+   "used": [
+    "grade1 국어 k1-0",
+    "grade1 국어 k1-2"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Citrus_unshiu.jpg/960px-Citrus_unshiu.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Citrus_unshiu.jpg",
+   "credit": "국립국어원 / CC BY-SA 2.0 kr",
+   "file": "Citrus unshiu",
+   "ko": [
+    "귤"
+   ],
+   "used": [
+    "grade1 수학 m1-1",
+    "grade1 수학 m1-2"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Persimmons.jpg/960px-Persimmons.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Persimmons.jpg",
+   "credit": "Choe YongWoo / CC0",
+   "file": "Persimmons",
+   "ko": [
+    "감"
+   ],
+   "used": [
+    "grade1 수학 m1-1",
+    "grade1 국어 k1-2"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Gungoguma_%28roasted_sweet_potatoes%29.jpg/960px-Gungoguma_%28roasted_sweet_potatoes%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Gungoguma_(roasted_sweet_potatoes).jpg",
+   "credit": "국립국어원 / CC BY-SA 2.0 kr",
+   "file": "Gungoguma (roasted sweet potatoes)",
+   "used": [
+    "grade3 국어 k3-1"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Childs_hand_reaches_out_to_pet_a_sleeping_orange_cat_on_a_stone_in_a_backyard_during_the_day.jpg/960px-Childs_hand_reaches_out_to_pet_a_sleeping_orange_cat_on_a_stone_in_a_backyard_during_the_day.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Childs_hand_reaches_out_to_pet_a_sleeping_orange_cat_on_a_stone_in_a_backyard_during_the_day.jpg",
+   "credit": "Shixart1985 / CC BY 2.0",
+   "file": "Childs hand reaches out to pet a sleeping orange cat on a stone in a backyard during the day",
+   "used": [
+    "grade3 국어 k3-1"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Hands_old_and_small.jpeg/960px-Hands_old_and_small.jpeg",
+   "page": "https://commons.wikimedia.org/wiki/File:Hands_old_and_small.jpeg",
+   "credit": "Øyvind Holmstad / CC BY-SA 3.0",
+   "file": "Hands old and small",
+   "ko": [
+    "손을 꼭 잡은 모습"
+   ],
+   "used": [
+    "grade3 국어 k3-1",
+    "grade3 국어 k3-2"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Namdaemun_Market_Alley.jpg/960px-Namdaemun_Market_Alley.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Namdaemun_Market_Alley.jpg",
+   "credit": "Adbar / CC BY-SA 3.0",
+   "file": "Namdaemun Market Alley",
+   "used": [
+    "grade3 사회 o3-1"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Seoul_Jungbu_Police_Station.JPG/960px-Seoul_Jungbu_Police_Station.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:Seoul_Jungbu_Police_Station.JPG",
+   "credit": "Abasaa / Public domain",
+   "file": "Seoul Jungbu Police Station",
+   "ko": [
+    "길을 잃었을 때 도와줘요.",
+    "경찰서"
+   ],
+   "used": [
+    "grade3 사회 o3-1"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Seoul_Geumcheon_Post_office.JPG/960px-Seoul_Geumcheon_Post_office.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:Seoul_Geumcheon_Post_office.JPG",
+   "credit": "hyolee2 / CC BY-SA 3.0",
+   "file": "Seoul Geumcheon Post office",
+   "ko": [
+    "불이 났을 때 불을 꺼 줘요."
+   ],
+   "used": [
+    "grade3 사회 o3-1"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Several_marbles.jpg/960px-Several_marbles.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Several_marbles.jpg",
+   "credit": "Conrad 7 / CC0",
+   "file": "Several marbles",
+   "ko": [
+    "반짝반짝 - 눈으로 보기",
+    "구슬"
+   ],
+   "used": [
+    "grade3 국어 k3-1",
+    "grade1 국어 k1-0",
+    "grade1 수학 m1-2"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Daumen_hoch_90.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:Daumen_hoch_90.JPG",
+   "credit": "Pixman / CC BY-SA 3.0",
+   "file": "Daumen hoch 90",
+   "used": [
+    "grade3 국어 k3-1"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/9/99/Tennis_forehand_by_random_dave.jpeg",
+   "page": "https://commons.wikimedia.org/wiki/File:Tennis_forehand_by_random_dave.jpeg",
+   "credit": "Ben Lancaster from England / CC BY 2.0",
+   "file": "Tennis forehand by random dave",
+   "ko": [
+    "라켓으로 공 치기"
+   ],
+   "used": [
+    "grade3 과학 s3-1"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/9/99/Hefboom.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Hefboom.jpg",
+   "credit": "HansOosting at Dutch Wikipedia / CC BY-SA 3.0",
+   "file": "Hefboom",
+   "used": [
+    "grade3 과학 s3-1"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Seoul_Aerial_Shot_12.jpg/960px-Seoul_Aerial_Shot_12.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Seoul_Aerial_Shot_12.jpg",
+   "credit": "Republic of Korea / CC BY-SA 2.0",
+   "file": "Seoul Aerial Shot 12",
+   "used": [
+    "grade3 사회 o3-1"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/2014-11-15_Relay_race_on_the_Sports_day_of_Haikou_Elementary_School_%28Zhunan%29.jpg/960px-2014-11-15_Relay_race_on_the_Sports_day_of_Haikou_Elementary_School_%28Zhunan%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2014-11-15_Relay_race_on_the_Sports_day_of_Haikou_Elementary_School_(Zhunan).jpg",
+   "credit": "曾 成訓 / CC BY 2.0",
+   "file": "2014-11-15 Relay race on the Sports day of Haikou Elementary School (Zhunan)",
+   "used": [
+    "grade3 국어 k3-1"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Sharing_an_Umbrella%2C_Mid-City_New_Orleans_June_2020.jpg/960px-Sharing_an_Umbrella%2C_Mid-City_New_Orleans_June_2020.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Sharing_an_Umbrella,_Mid-City_New_Orleans_June_2020.jpg",
+   "credit": "Bart Everson / CC BY 2.0",
+   "file": "Sharing an Umbrella, Mid-City New Orleans June 2020",
+   "used": [
+    "grade3 국어 k3-1"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Cooked_white_rice.jpg/960px-Cooked_white_rice.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Cooked_white_rice.jpg",
+   "credit": "Calgary Reviews from Calgary, Canada / CC BY 2.0",
+   "file": "Cooked white rice",
+   "used": [
+    "grade3 국어 k3-1",
+    "grade1 국어 k1-2"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Miyeok-guk.jpg/960px-Miyeok-guk.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Miyeok-guk.jpg",
+   "credit": "국립국어원 / CC BY-SA 2.0 kr",
+   "file": "Miyeok-guk",
+   "used": [
+    "grade3 국어 k3-1"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/A_young_child_lies_on_the_floor%2C_focused_on_drawing_with_colorful_crayons_in_a_well-decorated_bedroom.jpg/960px-A_young_child_lies_on_the_floor%2C_focused_on_drawing_with_colorful_crayons_in_a_well-decorated_bedroom.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:A_young_child_lies_on_the_floor,_focused_on_drawing_with_colorful_crayons_in_a_well-decorated_bedroom.jpg",
+   "credit": "Shixart1985 / CC BY 2.0",
+   "file": "A young child lies on the floor, focused on drawing with colorful crayons in a well-decorated bedroom",
+   "used": [
+    "grade3 국어 k3-1",
+    "grade3 국어 k3-2"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Adventure_playground_in_Seok-ho_Park.jpg/960px-Adventure_playground_in_Seok-ho_Park.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Adventure_playground_in_Seok-ho_Park.jpg",
+   "credit": "Yeoncong323 / CC BY-SA 4.0",
+   "file": "Adventure playground in Seok-ho Park",
+   "used": [
+    "grade3 사회 o3-1"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Flock_of_sheep.jpg/960px-Flock_of_sheep.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Flock_of_sheep.jpg",
+   "credit": "Keith Weller / Public domain",
+   "file": "Flock of sheep",
+   "ko": [
+    "양"
+   ],
+   "used": [
+    "grade1 국어 k1-0",
+    "grade1 국어 k1-2"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Sunflower_from_Silesia2.jpg/960px-Sunflower_from_Silesia2.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Sunflower_from_Silesia2.jpg",
+   "credit": "Pudelek (Edit by Yzmo) / CC BY-SA 3.0",
+   "file": "Sunflower from Silesia2",
+   "ko": [
+    "해바라기"
+   ],
+   "used": [
+    "grade1 국어 k1-0"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Tomato_je.jpg/960px-Tomato_je.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Tomato_je.jpg",
+   "credit": "Softeis / CC BY-SA 3.0",
+   "file": "Tomato je",
+   "ko": [
+    "토마토"
+   ],
+   "used": [
+    "grade1 국어 k1-0"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Baseball_%28crop%29.jpg/960px-Baseball_%28crop%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Baseball_(crop).jpg",
+   "credit": "Tage Olsin / CC BY-SA 2.0",
+   "file": "Baseball (crop)",
+   "ko": [
+    "야구공"
+   ],
+   "used": [
+    "grade1 국어 k1-0",
+    "grade1 수학 m1-2"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/White-crowned_sparrow_singing_%2851101381677%29.jpg/960px-White-crowned_sparrow_singing_%2851101381677%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:White-crowned_sparrow_singing_(51101381677).jpg",
+   "credit": "USFWSAlaska / Public domain",
+   "file": "White-crowned sparrow singing (51101381677)",
+   "used": [
+    "grade3 국어 k3-2"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Domestic_Short_Hair_Cat.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Domestic_Short_Hair_Cat.jpg",
+   "credit": "Benjamin Carr / CC0",
+   "file": "Domestic Short Hair Cat",
+   "ko": [
+    "고양이"
+   ],
+   "used": [
+    "grade3 과학 s3-2"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Tree_Sparrow_August_2007_Osaka_Japan.jpg/960px-Tree_Sparrow_August_2007_Osaka_Japan.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Tree_Sparrow_August_2007_Osaka_Japan.jpg",
+   "credit": "Laitche / Public domain",
+   "file": "Tree Sparrow August 2007 Osaka Japan",
+   "ko": [
+    "참새"
+   ],
+   "used": [
+    "grade3 과학 s3-2"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Lapin_blanc.jpg/960px-Lapin_blanc.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Lapin_blanc.jpg",
+   "credit": "Fabien1309 / CC BY-SA 3.0",
+   "file": "Lapin blanc",
+   "ko": [
+    "토끼"
+   ],
+   "used": [
+    "grade3 과학 s3-2"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Fantail_Goldfish_Carrot.jpg/960px-Fantail_Goldfish_Carrot.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Fantail_Goldfish_Carrot.jpg",
+   "credit": "Ry362 / CC BY-SA 3.0",
+   "file": "Fantail Goldfish Carrot",
+   "ko": [
+    "금붕어"
+   ],
+   "used": [
+    "grade3 과학 s3-2"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Earthworm_01.jpg/960px-Earthworm_01.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Earthworm_01.jpg",
+   "credit": "Rob Hille / CC BY-SA 3.0",
+   "file": "Earthworm 01",
+   "used": [
+    "grade3 과학 s3-2"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Seoul_Red_Cross_Hospital.JPG/960px-Seoul_Red_Cross_Hospital.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:Seoul_Red_Cross_Hospital.JPG",
+   "credit": "Abasaa / Public domain",
+   "file": "Seoul Red Cross Hospital",
+   "ko": [
+    "병원"
+   ],
+   "used": [
+    "grade3 사회 o3-1"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Kitten_sleeping.jpg/960px-Kitten_sleeping.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Kitten_sleeping.jpg",
+   "credit": "Pixabay / CC0",
+   "file": "Kitten sleeping",
+   "used": [
+    "grade3 국어 k3-2"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Humpback_whale_%28Megaptera_novaeangliae%29_with_calf_Moorea_2.jpg/960px-Humpback_whale_%28Megaptera_novaeangliae%29_with_calf_Moorea_2.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Humpback_whale_(Megaptera_novaeangliae)_with_calf_Moorea_2.jpg",
+   "credit": "Charles J. Sharp / CC BY-SA 4.0",
+   "file": "Humpback whale (Megaptera novaeangliae) with calf Moorea 2",
+   "ko": [
+    "고래"
+   ],
+   "used": [
+    "grade3 과학 s3-2"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Male_mallard_duck_2.jpg/960px-Male_mallard_duck_2.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Male_mallard_duck_2.jpg",
+   "credit": "Acarpentier / CC BY 3.0",
+   "file": "Male mallard duck 2",
+   "ko": [
+    "오리"
+   ],
+   "used": [
+    "grade3 과학 s3-2"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Green_Sea_Turtle_swimming.jpg/960px-Green_Sea_Turtle_swimming.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Green_Sea_Turtle_swimming.jpg",
+   "credit": "RobertoCostaPinto / CC BY-SA 4.0",
+   "file": "Green Sea Turtle swimming",
+   "ko": [
+    "바다거북"
+   ],
+   "used": [
+    "grade3 과학 s3-2"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/U_S_Army_Firefighters_conduct_fast_water_supply_training_on_Mihail_Kog%C4%83lniceanu_Air_Base%2C_Romania_%289848345%29.jpg/960px-U_S_Army_Firefighters_conduct_fast_water_supply_training_on_Mihail_Kog%C4%83lniceanu_Air_Base%2C_Romania_%289848345%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:U_S_Army_Firefighters_conduct_fast_water_supply_training_on_Mihail_Kog%C4%83lniceanu_Air_Base,_Romania_(9848345).jpg",
+   "credit": "U.S. Army Reserve photo by Sgt. Alex Romanack / Public domain",
+   "file": "U S Army Firefighters conduct fast water supply training on Mihail Kogălniceanu Air Base, Romania (9848345)",
+   "used": [
+    "grade3 국어 k3-2"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/ASC_Leiden_-_van_de_Bruinhorst_Collection_-_Somaliland_2019_-_4658_-_Close_up_of_the_heads_of_three_dromedaries_with_long_eyelashes%2C_a_a_fourth_dromedary_with_markings_of_its_owner.jpg/960px-thumbnail.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:ASC_Leiden_-_van_de_Bruinhorst_Collection_-_Somaliland_2019_-_4658_-_Close_up_of_the_heads_of_three_dromedaries_with_long_eyelashes,_a_a_fourth_dromedary_with_markings_of_its_owner.jpg",
+   "credit": "Gerard van de Bruinhorst / CC BY-SA 4.0",
+   "file": "ASC Leiden - van de Bruinhorst Collection - Somaliland 2019 - 4658 - Close up of the heads of three dromedaries with long eyelashes, a a fourth dromedary with markings of its owner",
+   "used": [
+    "grade3 과학 s3-2"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Vulpes_lagopus_in_Iceland.jpg/960px-Vulpes_lagopus_in_Iceland.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Vulpes_lagopus_in_Iceland.jpg",
+   "credit": "Jonatan Pie (unsplash.com/@r3dmax) / CC0",
+   "file": "Vulpes lagopus in Iceland",
+   "ko": [
+    "북극여우"
+   ],
+   "used": [
+    "grade3 과학 s3-2"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Fennec_Fox_Vulpes_zerda.jpg/960px-Fennec_Fox_Vulpes_zerda.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Fennec_Fox_Vulpes_zerda.jpg",
+   "credit": "Drew Avery / CC BY 2.0",
+   "file": "Fennec Fox Vulpes zerda",
+   "ko": [
+    "사막여우"
+   ],
+   "used": [
+    "grade3 과학 s3-2"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Blue_Sky_with_Fluffy_Clouds.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blue_Sky_with_Fluffy_Clouds.jpg",
+   "credit": "Nandhini saminathan / CC BY-SA 4.0",
+   "file": "Blue Sky with Fluffy Clouds",
+   "used": [
+    "grade3 국어 k3-2"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Polar_Bear_AdF.jpg/960px-Polar_Bear_AdF.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Polar_Bear_AdF.jpg",
+   "credit": "Arturo de Frias Marques / CC BY-SA 4.0",
+   "file": "Polar Bear AdF",
+   "used": [
+    "grade3 과학 s3-2"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Grey_Reef_Shark_in_Bora_Bora.jpg/960px-Grey_Reef_Shark_in_Bora_Bora.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Grey_Reef_Shark_in_Bora_Bora.jpg",
+   "credit": "Dlloyd / CC BY-SA 3.0",
+   "file": "Grey Reef Shark in Bora Bora",
+   "ko": [
+    "상어"
+   ],
+   "used": [
+    "grade3 과학 s3-2"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/2007_Snow-Hill-Island_Luyten-De-Hauwere-Emperor-Penguin-84.jpg/960px-2007_Snow-Hill-Island_Luyten-De-Hauwere-Emperor-Penguin-84.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2007_Snow-Hill-Island_Luyten-De-Hauwere-Emperor-Penguin-84.jpg",
+   "credit": "Denis Luyten / Public domain",
+   "file": "2007 Snow-Hill-Island Luyten-De-Hauwere-Emperor-Penguin-84",
+   "used": [
+    "grade3 과학 s3-2"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Serbian_bread.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Serbian_bread.jpg",
+   "credit": "Срђан Весић / CC BY-SA 3.0",
+   "file": "Serbian bread",
+   "used": [
+    "grade1 국어 k1-2"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Adidas_MLS_Tango_12_soccer_ball.jpg/960px-Adidas_MLS_Tango_12_soccer_ball.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Adidas_MLS_Tango_12_soccer_ball.jpg",
+   "credit": "Empire-ants / CC BY-SA 4.0",
+   "file": "Adidas MLS Tango 12 soccer ball",
+   "ko": [
+    "축구공"
+   ],
+   "used": [
+    "grade1 수학 m1-2"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Can%2C_food_%28AM_2007.41.2-1%29.jpg/960px-Can%2C_food_%28AM_2007.41.2-1%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Can,_food_(AM_2007.41.2-1).jpg",
+   "credit": "Meredith Brothers Ltd / CC BY 4.0",
+   "file": "Can, food (AM 2007.41.2-1)",
+   "ko": [
+    "통조림 캔"
+   ],
+   "used": [
+    "grade1 수학 m1-2"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/TissueBOX.jpg/960px-TissueBOX.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:TissueBOX.jpg",
+   "credit": "Clarkkent1234 / CC BY-SA 4.0",
+   "file": "TissueBOX",
+   "ko": [
+    "휴지 상자"
+   ],
+   "used": [
+    "grade1 수학 m1-2"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/A_roll_of_white_embossed_toilet_paper..jpg/960px-A_roll_of_white_embossed_toilet_paper..jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:A_roll_of_white_embossed_toilet_paper..jpg",
+   "credit": "Sokolikmawwer0 / CC BY-SA 3.0",
+   "file": "A roll of white embossed toilet paper.",
+   "ko": [
+    "두루마리 휴지"
+   ],
+   "used": [
+    "grade1 수학 m1-2"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Isolated_basketball.png/960px-Isolated_basketball.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Isolated_basketball.png",
+   "credit": "User: MrX / CC BY-SA 3.0",
+   "file": "Isolated basketball",
+   "ko": [
+    "농구공"
+   ],
+   "used": [
+    "grade1 수학 m1-2"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/W%C3%BCrfel_--_2021_--_4262.jpg/960px-W%C3%BCrfel_--_2021_--_4262.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:W%C3%BCrfel_--_2021_--_4262.jpg",
+   "credit": "Dietmar Rabich / CC BY-SA 4.0",
+   "file": "Würfel -- 2021 -- 4262",
+   "used": [
+    "grade1 수학 m1-2"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Matterhorn_from_Domh%C3%BCtte_-_2.jpg/960px-Matterhorn_from_Domh%C3%BCtte_-_2.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Matterhorn_from_Domh%C3%BCtte_-_2.jpg",
+   "credit": "chil, Zacharie Grossen / CC BY-SA 3.0",
+   "file": "Matterhorn from Domhütte - 2",
+   "ko": [
+    "산"
+   ],
+   "used": [
+    "grade1 국어 k1-2"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Sv%C3%AD%C4%8Dka_v%C3%A1lec.JPG/960px-Sv%C3%AD%C4%8Dka_v%C3%A1lec.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:Sv%C3%AD%C4%8Dka_v%C3%A1lec.JPG",
+   "credit": "Dendrofil / CC BY-SA 3.0",
+   "file": "Svíčka válec",
+   "ko": [
+    "양초"
+   ],
+   "used": [
+    "grade1 수학 m1-2"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Various_game_and_sports_balls%2C_side_view.jpg/960px-Various_game_and_sports_balls%2C_side_view.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Various_game_and_sports_balls,_side_view.jpg",
+   "credit": "Classroom Camera (Cascade Canyon School) / CC BY 2.0",
+   "file": "Various game and sports balls, side view",
+   "used": [
+    "grade1 수학 m1-2"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Roasted_chestnuts.jpg/960px-Roasted_chestnuts.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Roasted_chestnuts.jpg",
+   "credit": "Fumikas Sagisavas / CC0",
+   "file": "Roasted chestnuts",
+   "used": [
+    "grade1 국어 k1-2"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/50304-Taishan_%2849055660366%29.jpg/960px-50304-Taishan_%2849055660366%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:50304-Taishan_(49055660366).jpg",
+   "credit": "xiquinhosilva / CC BY 2.0",
+   "file": "50304-Taishan (49055660366)",
+   "used": [
+    "신문 티끌 모아 태산"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Horseshoe_magnet_metal_shavings.jpg/960px-Horseshoe_magnet_metal_shavings.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Horseshoe_magnet_metal_shavings.jpg",
+   "credit": "Maciej J. Mrowinski / CC BY-SA 4.0",
+   "file": "Horseshoe magnet metal shavings",
+   "used": [
+    "신문 자석은 어떤 물건에 붙을까"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Black-winged_Myotis_imported_from_iNaturalist_photo_6268974_on_26_January_2022.jpg/960px-Black-winged_Myotis_imported_from_iNaturalist_photo_6268974_on_26_January_2022.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Black-winged_Myotis_imported_from_iNaturalist_photo_6268974_on_26_January_2022.jpg",
+   "credit": "Kim, Hyun-tae / CC BY 4.0",
+   "file": "Black-winged Myotis imported from iNaturalist photo 6268974 on 26 January 2022",
+   "used": [
+    "신문 12월의 멸종위기 동물, 붉은박쥐"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Less_coarsely_grounded_coffee_beans_in_white_bowl_with_intact_roasted_bean.png/960px-Less_coarsely_grounded_coffee_beans_in_white_bowl_with_intact_roasted_bean.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Less_coarsely_grounded_coffee_beans_in_white_bowl_with_intact_roasted_bean.png",
+   "credit": "Alorin / CC BY 4.0",
+   "file": "Less coarsely grounded coffee beans in white bowl with intact roasted bean",
+   "used": [
+    "신문 커피 찌꺼기가 튼튼한 종이로 다시 태어나요"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/A_dandelion_flower_and_seed_head_-_geograph.org.uk_-_7517587.jpg/960px-A_dandelion_flower_and_seed_head_-_geograph.org.uk_-_7517587.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:A_dandelion_flower_and_seed_head_-_geograph.org.uk_-_7517587.jpg",
+   "credit": "Walter Baxter / CC BY-SA 2.0",
+   "file": "A dandelion flower and seed head - geograph.org.uk - 7517587",
+   "used": [
+    "신문 책 이야기: 강아지똥"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Camel_in_Gobi_Desert_01.jpg/960px-Camel_in_Gobi_Desert_01.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Camel_in_Gobi_Desert_01.jpg",
+   "credit": "Bernard Gagnon / CC0",
+   "file": "Camel in Gobi Desert 01",
+   "used": [
+    "신문 사막과 바닷속 동물은 어떻게 생겼을까"
+   ]
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/FRBR_240726_Bombardier_Global_8000_N100BD_03.jpg/960px-FRBR_240726_Bombardier_Global_8000_N100BD_03.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:FRBR_240726_Bombardier_Global_8000_N100BD_03.jpg",
+   "credit": "Oren Rozen / CC BY-SA 4.0",
+   "file": "FRBR 240726 Bombardier Global 8000 N100BD 03",
+   "used": [
+    "신문 소리보다 빠르게 난 민간 비행기가 기록을 세웠어요"
+   ]
+  }
+ ]
+}

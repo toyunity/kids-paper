@@ -27,7 +27,7 @@ const https = v => typeof v === 'string' && /^https:\/\/\S+$/.test(v);
 const banned = (v, at, errs) => { const texts = []; walkText(v, at, texts); for (const [p, t] of texts) for (const b of BANNED) if (t.includes(b)) errs.push(`금지 낱말: ${b} (${p})`); };
 
 // 사진: 위키미디어 공용만 (2단계 4.6)
-function checkImage(img, at, errs) {
+export function checkImage(img, at, errs) {
   const host = u => { try { return new URL(u).protocol === 'https:' && new URL(u).host; } catch { return null; } };
   if (host(img?.src) !== 'upload.wikimedia.org' || host(img?.page) !== 'commons.wikimedia.org' || !str(img?.credit)) errs.push(`${at}: src는 upload.wikimedia.org, page는 commons.wikimedia.org, credit이 필요`);
   else if (/[<>]|지은이|라이선스/.test(img.credit)) errs.push(`${at}.credit: 자리표시 그대로임 — 사진 페이지의 실제 지은이와 라이선스를 써야 함`);
